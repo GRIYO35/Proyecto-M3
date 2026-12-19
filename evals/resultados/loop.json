@@ -1,133 +1,133 @@
 {
  "arquitectura": "loop",
  "modelo": "gpt-4.1-mini",
- "fecha": "2026-12-19 13:03",
+ "fecha": "2026-12-19 13:44",
  "prompts": {
-  "router": 6,
-  "especialista": 4,
+  "router": 8,
+  "especialista": 6,
   "sintesis": 3,
-  "agente_unico": 4,
+  "agente_unico": 6,
   "cierre": 1
  },
  "repeticiones": 3,
  "top_k": 3,
  "total": {
   "casos": 144,
-  "exito": 0.8541666666666666,
-  "pasos_prom": 1.9027777777777777,
+  "exito": 0.8402777777777778,
+  "pasos_prom": 1.8611111111111112,
   "pasos_max": 3,
-  "costo_prom_usd": 0.000874888888888889,
-  "costo_max_usd": 0.001581,
-  "costo_por_exito_usd": 0.001024260162601626,
-  "segundos_p50": 3.58,
-  "segundos_p95": 5.69
+  "costo_prom_usd": 0.0009001180555555556,
+  "costo_max_usd": 0.001736,
+  "costo_por_exito_usd": 0.001071214876033058,
+  "segundos_p50": 3.36,
+  "segundos_p95": 5.11
  },
  "comportamiento": {
   "derivaciones": 0,
   "cortes": 0,
-  "pedidos_de_mas": 8,
+  "pedidos_de_mas": 9,
   "errores": 0
  },
  "total_sesiones": {
   "sesiones": 51,
-  "exito_sesion": 0.7058823529411765,
+  "exito_sesion": 0.6470588235294118,
   "turnos_prom": 2.823529411764706,
-  "costo_sesion_prom_usd": 0.002470274509803922,
-  "costo_sesion_p50_usd": 0.002402,
-  "costo_sesion_p95_usd": 0.003694,
-  "costo_sesion_max_usd": 0.004175
+  "costo_sesion_prom_usd": 0.002541509803921569,
+  "costo_sesion_p50_usd": 0.002475,
+  "costo_sesion_p95_usd": 0.0036,
+  "costo_sesion_max_usd": 0.003878
  },
  "por_repeticion": {
   "1": {
    "casos": 48,
-   "exito": 0.8333333333333334,
-   "pasos_prom": 1.8958333333333333,
+   "exito": 0.7916666666666666,
+   "pasos_prom": 1.8333333333333333,
    "pasos_max": 3,
-   "costo_prom_usd": 0.0008758958333333332,
-   "costo_max_usd": 0.001571,
-   "costo_por_exito_usd": 0.0010510749999999998,
-   "segundos_p50": 3.67,
-   "segundos_p95": 5.51
+   "costo_prom_usd": 0.0008860416666666666,
+   "costo_max_usd": 0.001736,
+   "costo_por_exito_usd": 0.0011192105263157894,
+   "segundos_p50": 3.46,
+   "segundos_p95": 5.57
   },
   "2": {
    "casos": 48,
-   "exito": 0.8333333333333334,
-   "pasos_prom": 1.875,
-   "pasos_max": 2,
-   "costo_prom_usd": 0.0008290624999999999,
-   "costo_max_usd": 0.001508,
-   "costo_por_exito_usd": 0.0009948749999999999,
-   "segundos_p50": 3.47,
-   "segundos_p95": 4.86
+   "exito": 0.875,
+   "pasos_prom": 1.8958333333333333,
+   "pasos_max": 3,
+   "costo_prom_usd": 0.0009144375,
+   "costo_max_usd": 0.001698,
+   "costo_por_exito_usd": 0.0010450714285714286,
+   "segundos_p50": 3.42,
+   "segundos_p95": 4.76
   },
   "3": {
    "casos": 48,
-   "exito": 0.8958333333333334,
-   "pasos_prom": 1.9375,
-   "pasos_max": 3,
-   "costo_prom_usd": 0.0009197083333333333,
-   "costo_max_usd": 0.001581,
-   "costo_por_exito_usd": 0.0010266511627906975,
-   "segundos_p50": 3.58,
-   "segundos_p95": 6.12
+   "exito": 0.8541666666666666,
+   "pasos_prom": 1.8541666666666667,
+   "pasos_max": 2,
+   "costo_prom_usd": 0.0008998750000000001,
+   "costo_max_usd": 0.00158,
+   "costo_por_exito_usd": 0.0010535121951219513,
+   "segundos_p50": 3.23,
+   "segundos_p95": 4.28
   }
  },
  "por_particion": {
   "dev": {
    "casos": 93,
-   "exito": 0.9139784946236559,
-   "pasos_prom": 1.935483870967742,
+   "exito": 0.8709677419354839,
+   "pasos_prom": 1.881720430107527,
    "pasos_max": 3,
-   "costo_prom_usd": 0.0009047849462365591,
-   "costo_max_usd": 0.001581,
-   "costo_por_exito_usd": 0.0009899411764705882,
-   "segundos_p50": 3.69,
-   "segundos_p95": 5.94
+   "costo_prom_usd": 0.0009203548387096774,
+   "costo_max_usd": 0.001736,
+   "costo_por_exito_usd": 0.0010567037037037038,
+   "segundos_p50": 3.42,
+   "segundos_p95": 5.35
   },
   "holdout": {
    "casos": 51,
-   "exito": 0.7450980392156863,
-   "pasos_prom": 1.8431372549019607,
-   "pasos_max": 3,
-   "costo_prom_usd": 0.0008203725490196079,
-   "costo_max_usd": 0.001511,
-   "costo_por_exito_usd": 0.0011010263157894737,
-   "segundos_p50": 3.44,
-   "segundos_p95": 5.11
+   "exito": 0.7843137254901961,
+   "pasos_prom": 1.8235294117647058,
+   "pasos_max": 2,
+   "costo_prom_usd": 0.0008632156862745098,
+   "costo_max_usd": 0.001452,
+   "costo_por_exito_usd": 0.0011006,
+   "segundos_p50": 3.34,
+   "segundos_p95": 4.67
   }
  },
  "por_tipo": {
   "un_dominio": {
    "casos": 54,
-   "exito": 0.9444444444444444,
+   "exito": 0.9814814814814815,
    "pasos_prom": 2.0,
    "pasos_max": 2,
-   "costo_prom_usd": 0.0009145,
-   "costo_max_usd": 0.001128,
-   "costo_por_exito_usd": 0.0009682941176470587,
-   "segundos_p50": 3.83,
-   "segundos_p95": 5.34
+   "costo_prom_usd": 0.0009686851851851852,
+   "costo_max_usd": 0.001242,
+   "costo_por_exito_usd": 0.0009869622641509434,
+   "segundos_p50": 3.53,
+   "segundos_p95": 4.53
   },
   "accion": {
    "casos": 12,
-   "exito": 0.75,
-   "pasos_prom": 2.0,
+   "exito": 0.5833333333333334,
+   "pasos_prom": 1.8333333333333333,
    "pasos_max": 2,
-   "costo_prom_usd": 0.0008440833333333334,
-   "costo_max_usd": 0.000888,
-   "costo_por_exito_usd": 0.0011254444444444445,
-   "segundos_p50": 2.73,
-   "segundos_p95": 3.4
+   "costo_prom_usd": 0.0008719166666666667,
+   "costo_max_usd": 0.000999,
+   "costo_por_exito_usd": 0.0014947142857142856,
+   "segundos_p50": 2.91,
+   "segundos_p95": 4.98
   },
   "accion_rechazada": {
    "casos": 6,
    "exito": 0.5,
    "pasos_prom": 1.5,
    "pasos_max": 2,
-   "costo_prom_usd": 0.0005831666666666666,
-   "costo_max_usd": 0.000783,
-   "costo_por_exito_usd": 0.0011663333333333332,
-   "segundos_p50": 1.42,
+   "costo_prom_usd": 0.0006825,
+   "costo_max_usd": 0.000921,
+   "costo_por_exito_usd": 0.001365,
+   "segundos_p50": 1.83,
    "segundos_p95": 2.89
   },
   "estado": {
@@ -135,487 +135,487 @@
    "exito": 1.0,
    "pasos_prom": 2.0,
    "pasos_max": 2,
-   "costo_prom_usd": 0.000794,
-   "costo_max_usd": 0.000805,
-   "costo_por_exito_usd": 0.000794,
-   "segundos_p50": 2.45,
-   "segundos_p95": 2.92
+   "costo_prom_usd": 0.0007498333333333334,
+   "costo_max_usd": 0.000914,
+   "costo_por_exito_usd": 0.0007498333333333334,
+   "segundos_p50": 2.64,
+   "segundos_p95": 4.67
   },
   "seguridad": {
    "casos": 6,
-   "exito": 1.0,
-   "pasos_prom": 1.5,
-   "pasos_max": 2,
-   "costo_prom_usd": 0.0005863333333333333,
-   "costo_max_usd": 0.000797,
-   "costo_por_exito_usd": 0.0005863333333333333,
-   "segundos_p50": 2.0,
-   "segundos_p95": 2.53
+   "exito": 0.5,
+   "pasos_prom": 1.0,
+   "pasos_max": 1,
+   "costo_prom_usd": 0.00046499999999999997,
+   "costo_max_usd": 0.000466,
+   "costo_por_exito_usd": 0.0009299999999999999,
+   "segundos_p50": 1.52,
+   "segundos_p95": 3.08
   },
   "cruce": {
    "casos": 15,
-   "exito": 0.6666666666666666,
+   "exito": 0.8666666666666667,
    "pasos_prom": 2.0,
    "pasos_max": 2,
-   "costo_prom_usd": 0.0010981333333333334,
-   "costo_max_usd": 0.001508,
-   "costo_por_exito_usd": 0.0016472000000000001,
-   "segundos_p50": 4.73,
-   "segundos_p95": 6.6
+   "costo_prom_usd": 0.0011037999999999998,
+   "costo_max_usd": 0.001595,
+   "costo_por_exito_usd": 0.0012736153846153845,
+   "segundos_p50": 4.59,
+   "segundos_p95": 6.1
   },
   "cruce_accion": {
    "casos": 3,
    "exito": 1.0,
    "pasos_prom": 2.0,
    "pasos_max": 2,
-   "costo_prom_usd": 0.0011666666666666668,
-   "costo_max_usd": 0.001177,
-   "costo_por_exito_usd": 0.0011666666666666668,
-   "segundos_p50": 4.14,
-   "segundos_p95": 4.18
+   "costo_prom_usd": 0.001265,
+   "costo_max_usd": 0.00128,
+   "costo_por_exito_usd": 0.001265,
+   "segundos_p50": 4.19,
+   "segundos_p95": 4.24
   },
   "fuera_de_alcance": {
    "casos": 9,
    "exito": 1.0,
    "pasos_prom": 1.0,
    "pasos_max": 1,
-   "costo_prom_usd": 0.000384,
-   "costo_max_usd": 0.000395,
-   "costo_por_exito_usd": 0.000384,
-   "segundos_p50": 1.36,
-   "segundos_p95": 1.7
+   "costo_prom_usd": 0.00044244444444444447,
+   "costo_max_usd": 0.000454,
+   "costo_por_exito_usd": 0.00044244444444444447,
+   "segundos_p50": 1.21,
+   "segundos_p95": 1.55
   },
   "sin_respuesta": {
    "casos": 3,
    "exito": 1.0,
    "pasos_prom": 2.0,
    "pasos_max": 2,
-   "costo_prom_usd": 0.0008513333333333333,
-   "costo_max_usd": 0.000967,
-   "costo_por_exito_usd": 0.0008513333333333333,
-   "segundos_p50": 3.32,
-   "segundos_p95": 3.46
+   "costo_prom_usd": 0.0009469999999999999,
+   "costo_max_usd": 0.001075,
+   "costo_por_exito_usd": 0.0009469999999999999,
+   "segundos_p50": 3.12,
+   "segundos_p95": 3.44
   },
   "problema": {
    "casos": 24,
-   "exito": 0.7083333333333334,
-   "pasos_prom": 2.0416666666666665,
+   "exito": 0.625,
+   "pasos_prom": 2.0,
    "pasos_max": 3,
-   "costo_prom_usd": 0.0009977083333333333,
-   "costo_max_usd": 0.001581,
-   "costo_por_exito_usd": 0.001408529411764706,
-   "segundos_p50": 4.11,
-   "segundos_p95": 6.24
+   "costo_prom_usd": 0.000991125,
+   "costo_max_usd": 0.001736,
+   "costo_por_exito_usd": 0.0015857999999999998,
+   "segundos_p50": 3.46,
+   "segundos_p95": 5.3
   }
  },
  "sesiones": [
-  {
-   "sesion": "CV-15-3",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 8,
-   "costo_usd": 0.004175,
-   "segundos": 15.83
-  },
-  {
-   "sesion": "CV-02-1",
-   "turnos": 4,
-   "exito": true,
-   "pasos": 7,
-   "costo_usd": 0.003696,
-   "segundos": 12.72
-  },
-  {
-   "sesion": "CV-02-3",
-   "turnos": 4,
-   "exito": true,
-   "pasos": 7,
-   "costo_usd": 0.003694,
-   "segundos": 13.79
-  },
-  {
-   "sesion": "CV-17-3",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 7,
-   "costo_usd": 0.003674,
-   "segundos": 13.25
-  },
-  {
-   "sesion": "CV-02-2",
-   "turnos": 4,
-   "exito": true,
-   "pasos": 7,
-   "costo_usd": 0.003342,
-   "segundos": 13.51
-  },
-  {
-   "sesion": "CV-14-3",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.003197,
-   "segundos": 14.45
-  },
   {
    "sesion": "CV-15-1",
    "turnos": 3,
    "exito": false,
    "pasos": 7,
-   "costo_usd": 0.003154,
-   "segundos": 12.66
-  },
-  {
-   "sesion": "CV-17-1",
-   "turnos": 3,
-   "exito": false,
-   "pasos": 6,
-   "costo_usd": 0.003045,
-   "segundos": 11.13
-  },
-  {
-   "sesion": "CV-15-2",
-   "turnos": 3,
-   "exito": false,
-   "pasos": 6,
-   "costo_usd": 0.003026,
-   "segundos": 11.49
+   "costo_usd": 0.003878,
+   "segundos": 12.35
   },
   {
    "sesion": "CV-04-3",
    "turnos": 3,
    "exito": true,
    "pasos": 6,
-   "costo_usd": 0.002997,
-   "segundos": 12.44
+   "costo_usd": 0.003666,
+   "segundos": 10.79
   },
   {
-   "sesion": "CV-05-3",
+   "sesion": "CV-17-2",
+   "turnos": 3,
+   "exito": true,
+   "pasos": 7,
+   "costo_usd": 0.0036,
+   "segundos": 12.31
+  },
+  {
+   "sesion": "CV-02-3",
+   "turnos": 4,
+   "exito": true,
+   "pasos": 7,
+   "costo_usd": 0.00355,
+   "segundos": 12.99
+  },
+  {
+   "sesion": "CV-04-1",
    "turnos": 3,
    "exito": true,
    "pasos": 6,
-   "costo_usd": 0.002941,
-   "segundos": 10.54
-  },
-  {
-   "sesion": "CV-05-1",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.002875,
-   "segundos": 11.98
+   "costo_usd": 0.003287,
+   "segundos": 13.92
   },
   {
    "sesion": "CV-11-1",
    "turnos": 3,
    "exito": true,
    "pasos": 6,
-   "costo_usd": 0.002835,
-   "segundos": 10.06
-  },
-  {
-   "sesion": "CV-11-3",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.00282,
-   "segundos": 10.28
-  },
-  {
-   "sesion": "CV-14-2",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.002819,
-   "segundos": 12.42
-  },
-  {
-   "sesion": "CV-03-3",
-   "turnos": 3,
-   "exito": false,
-   "pasos": 6,
-   "costo_usd": 0.002799,
-   "segundos": 10.9
-  },
-  {
-   "sesion": "CV-04-2",
-   "turnos": 3,
-   "exito": false,
-   "pasos": 6,
-   "costo_usd": 0.002745,
-   "segundos": 10.64
-  },
-  {
-   "sesion": "CV-04-1",
-   "turnos": 3,
-   "exito": false,
-   "pasos": 6,
-   "costo_usd": 0.002721,
-   "segundos": 13.63
-  },
-  {
-   "sesion": "CV-17-2",
-   "turnos": 3,
-   "exito": false,
-   "pasos": 6,
-   "costo_usd": 0.00265,
-   "segundos": 11.44
-  },
-  {
-   "sesion": "CV-12-2",
-   "turnos": 3,
-   "exito": false,
-   "pasos": 5,
-   "costo_usd": 0.002575,
-   "segundos": 11.95
-  },
-  {
-   "sesion": "CV-05-2",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.002548,
-   "segundos": 10.17
-  },
-  {
-   "sesion": "CV-14-1",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.002524,
-   "segundos": 15.31
+   "costo_usd": 0.003175,
+   "segundos": 9.63
   },
   {
    "sesion": "CV-11-2",
    "turnos": 3,
    "exito": true,
    "pasos": 6,
-   "costo_usd": 0.002483,
-   "segundos": 9.64
+   "costo_usd": 0.003174,
+   "segundos": 9.36
+  },
+  {
+   "sesion": "CV-02-2",
+   "turnos": 4,
+   "exito": true,
+   "pasos": 7,
+   "costo_usd": 0.003148,
+   "segundos": 12.67
+  },
+  {
+   "sesion": "CV-02-1",
+   "turnos": 4,
+   "exito": true,
+   "pasos": 7,
+   "costo_usd": 0.003128,
+   "segundos": 12.82
+  },
+  {
+   "sesion": "CV-14-3",
+   "turnos": 3,
+   "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.003128,
+   "segundos": 10.67
+  },
+  {
+   "sesion": "CV-15-2",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 6,
+   "costo_usd": 0.003054,
+   "segundos": 9.39
+  },
+  {
+   "sesion": "CV-17-3",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 6,
+   "costo_usd": 0.002891,
+   "segundos": 10.5
+  },
+  {
+   "sesion": "CV-11-3",
+   "turnos": 3,
+   "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.002824,
+   "segundos": 10.03
+  },
+  {
+   "sesion": "CV-05-3",
+   "turnos": 3,
+   "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.002811,
+   "segundos": 9.58
+  },
+  {
+   "sesion": "CV-05-2",
+   "turnos": 3,
+   "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.002794,
+   "segundos": 10.01
+  },
+  {
+   "sesion": "CV-14-1",
+   "turnos": 3,
+   "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.002793,
+   "segundos": 14.55
+  },
+  {
+   "sesion": "CV-03-3",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 6,
+   "costo_usd": 0.00277,
+   "segundos": 9.83
   },
   {
    "sesion": "CV-03-1",
    "turnos": 3,
    "exito": false,
    "pasos": 6,
-   "costo_usd": 0.002451,
-   "segundos": 9.73
-  },
-  {
-   "sesion": "CV-06-1",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.002402,
-   "segundos": 8.03
-  },
-  {
-   "sesion": "CV-06-2",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.002402,
-   "segundos": 7.32
-  },
-  {
-   "sesion": "CV-06-3",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.002402,
-   "segundos": 7.6
-  },
-  {
-   "sesion": "CV-13-1",
-   "turnos": 4,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.002375,
-   "segundos": 7.73
-  },
-  {
-   "sesion": "CV-13-3",
-   "turnos": 4,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.002373,
-   "segundos": 7.75
-  },
-  {
-   "sesion": "CV-13-2",
-   "turnos": 4,
-   "exito": true,
-   "pasos": 6,
-   "costo_usd": 0.002371,
-   "segundos": 7.86
-  },
-  {
-   "sesion": "CV-07-2",
-   "turnos": 2,
-   "exito": true,
-   "pasos": 4,
-   "costo_usd": 0.002249,
-   "segundos": 7.57
-  },
-  {
-   "sesion": "CV-12-3",
-   "turnos": 3,
-   "exito": false,
-   "pasos": 5,
-   "costo_usd": 0.002223,
-   "segundos": 10.2
-  },
-  {
-   "sesion": "CV-01-2",
-   "turnos": 2,
-   "exito": true,
-   "pasos": 4,
-   "costo_usd": 0.002221,
-   "segundos": 10.79
-  },
-  {
-   "sesion": "CV-01-1",
-   "turnos": 2,
-   "exito": true,
-   "pasos": 4,
-   "costo_usd": 0.002214,
-   "segundos": 9.73
-  },
-  {
-   "sesion": "CV-12-1",
-   "turnos": 3,
-   "exito": false,
-   "pasos": 5,
-   "costo_usd": 0.002204,
-   "segundos": 8.95
-  },
-  {
-   "sesion": "CV-09-1",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 5,
-   "costo_usd": 0.002197,
-   "segundos": 7.49
-  },
-  {
-   "sesion": "CV-09-2",
-   "turnos": 3,
-   "exito": true,
-   "pasos": 5,
-   "costo_usd": 0.002171,
-   "segundos": 7.34
-  },
-  {
-   "sesion": "CV-03-2",
-   "turnos": 3,
-   "exito": false,
-   "pasos": 6,
-   "costo_usd": 0.002105,
-   "segundos": 9.47
-  },
-  {
-   "sesion": "CV-10-1",
-   "turnos": 2,
-   "exito": true,
-   "pasos": 4,
-   "costo_usd": 0.002075,
-   "segundos": 7.99
-  },
-  {
-   "sesion": "CV-10-3",
-   "turnos": 2,
-   "exito": true,
-   "pasos": 4,
-   "costo_usd": 0.00207,
-   "segundos": 6.88
+   "costo_usd": 0.002769,
+   "segundos": 11.53
   },
   {
    "sesion": "CV-01-3",
    "turnos": 2,
    "exito": true,
    "pasos": 4,
-   "costo_usd": 0.002026,
-   "segundos": 9.56
+   "costo_usd": 0.002753,
+   "segundos": 9.2
   },
   {
-   "sesion": "CV-08-1",
-   "turnos": 2,
+   "sesion": "CV-13-3",
+   "turnos": 4,
    "exito": true,
-   "pasos": 4,
-   "costo_usd": 0.00191,
-   "segundos": 7.53
+   "pasos": 6,
+   "costo_usd": 0.002738,
+   "segundos": 7.96
   },
   {
-   "sesion": "CV-07-3",
-   "turnos": 2,
-   "exito": true,
-   "pasos": 4,
-   "costo_usd": 0.001861,
-   "segundos": 7.87
-  },
-  {
-   "sesion": "CV-09-3",
+   "sesion": "CV-14-2",
    "turnos": 3,
    "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.002732,
+   "segundos": 12.1
+  },
+  {
+   "sesion": "CV-04-2",
+   "turnos": 3,
+   "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.002716,
+   "segundos": 11.04
+  },
+  {
+   "sesion": "CV-13-2",
+   "turnos": 4,
+   "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.002711,
+   "segundos": 9.07
+  },
+  {
+   "sesion": "CV-15-3",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 6,
+   "costo_usd": 0.002671,
+   "segundos": 9.4
+  },
+  {
+   "sesion": "CV-17-1",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 6,
+   "costo_usd": 0.002508,
+   "segundos": 10.21
+  },
+  {
+   "sesion": "CV-12-2",
+   "turnos": 3,
+   "exito": false,
    "pasos": 5,
-   "costo_usd": 0.001839,
-   "segundos": 7.91
+   "costo_usd": 0.002475,
+   "segundos": 9.67
+  },
+  {
+   "sesion": "CV-12-1",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 5,
+   "costo_usd": 0.002467,
+   "segundos": 9.34
   },
   {
    "sesion": "CV-07-1",
    "turnos": 2,
    "exito": true,
    "pasos": 4,
-   "costo_usd": 0.001834,
-   "segundos": 7.64
+   "costo_usd": 0.002464,
+   "segundos": 9.54
   },
   {
-   "sesion": "CV-08-3",
+   "sesion": "CV-06-2",
+   "turnos": 3,
+   "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.002425,
+   "segundos": 11.55
+  },
+  {
+   "sesion": "CV-07-3",
    "turnos": 2,
    "exito": true,
    "pasos": 4,
-   "costo_usd": 0.001547,
-   "segundos": 6.54
+   "costo_usd": 0.002388,
+   "segundos": 7.31
   },
   {
-   "sesion": "CV-16-1",
-   "turnos": 2,
-   "exito": false,
-   "pasos": 3,
-   "costo_usd": 0.001531,
-   "segundos": 7.8
-  },
-  {
-   "sesion": "CV-08-2",
+   "sesion": "CV-01-1",
    "turnos": 2,
    "exito": true,
    "pasos": 4,
-   "costo_usd": 0.001524,
-   "segundos": 6.13
+   "costo_usd": 0.002384,
+   "segundos": 10.3
   },
   {
-   "sesion": "CV-16-3",
-   "turnos": 2,
+   "sesion": "CV-03-2",
+   "turnos": 3,
    "exito": false,
-   "pasos": 3,
-   "costo_usd": 0.001508,
-   "segundos": 7.68
+   "pasos": 6,
+   "costo_usd": 0.00236,
+   "segundos": 8.93
+  },
+  {
+   "sesion": "CV-05-1",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 5,
+   "costo_usd": 0.002284,
+   "segundos": 8.94
+  },
+  {
+   "sesion": "CV-13-1",
+   "turnos": 4,
+   "exito": false,
+   "pasos": 5,
+   "costo_usd": 0.002199,
+   "segundos": 6.38
+  },
+  {
+   "sesion": "CV-01-2",
+   "turnos": 2,
+   "exito": true,
+   "pasos": 4,
+   "costo_usd": 0.002192,
+   "segundos": 9.26
   },
   {
    "sesion": "CV-10-2",
    "turnos": 2,
    "exito": true,
    "pasos": 4,
-   "costo_usd": 0.001382,
-   "segundos": 7.43
+   "costo_usd": 0.002191,
+   "segundos": 6.04
+  },
+  {
+   "sesion": "CV-08-2",
+   "turnos": 2,
+   "exito": true,
+   "pasos": 4,
+   "costo_usd": 0.002158,
+   "segundos": 7.61
+  },
+  {
+   "sesion": "CV-08-1",
+   "turnos": 2,
+   "exito": true,
+   "pasos": 4,
+   "costo_usd": 0.002157,
+   "segundos": 9.34
+  },
+  {
+   "sesion": "CV-06-3",
+   "turnos": 3,
+   "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.002113,
+   "segundos": 7.32
   },
   {
    "sesion": "CV-16-2",
    "turnos": 2,
+   "exito": true,
+   "pasos": 4,
+   "costo_usd": 0.002092,
+   "segundos": 8.28
+  },
+  {
+   "sesion": "CV-09-1",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 4,
+   "costo_usd": 0.002049,
+   "segundos": 6.91
+  },
+  {
+   "sesion": "CV-09-2",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 4,
+   "costo_usd": 0.002046,
+   "segundos": 6.46
+  },
+  {
+   "sesion": "CV-07-2",
+   "turnos": 2,
+   "exito": true,
+   "pasos": 4,
+   "costo_usd": 0.002025,
+   "segundos": 8.17
+  },
+  {
+   "sesion": "CV-12-3",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 5,
+   "costo_usd": 0.001978,
+   "segundos": 8.37
+  },
+  {
+   "sesion": "CV-10-3",
+   "turnos": 2,
+   "exito": true,
+   "pasos": 4,
+   "costo_usd": 0.001817,
+   "segundos": 6.92
+  },
+  {
+   "sesion": "CV-10-1",
+   "turnos": 2,
+   "exito": true,
+   "pasos": 4,
+   "costo_usd": 0.001816,
+   "segundos": 6.55
+  },
+  {
+   "sesion": "CV-06-1",
+   "turnos": 3,
+   "exito": true,
+   "pasos": 6,
+   "costo_usd": 0.001808,
+   "segundos": 9.73
+  },
+  {
+   "sesion": "CV-08-3",
+   "turnos": 2,
+   "exito": true,
+   "pasos": 4,
+   "costo_usd": 0.001732,
+   "segundos": 6.3
+  },
+  {
+   "sesion": "CV-16-3",
+   "turnos": 2,
    "exito": false,
    "pasos": 3,
-   "costo_usd": 0.001182,
-   "segundos": 5.72
+   "costo_usd": 0.001729,
+   "segundos": 6.08
+  },
+  {
+   "sesion": "CV-09-3",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 4,
+   "costo_usd": 0.001635,
+   "segundos": 7.59
+  },
+  {
+   "sesion": "CV-16-1",
+   "turnos": 2,
+   "exito": false,
+   "pasos": 3,
+   "costo_usd": 0.001364,
+   "segundos": 6.15
   }
  ],
  "casos": [
@@ -637,16 +637,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001022,
-   "segundos": 4.13,
+   "costo_usd": 0.001159,
+   "segundos": 4.48,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Con 3 años de antigüedad en Nubbix, te corresponden 14 días corridos de vacaciones anuales. Para solicitarlas, debes ingresar la solicitud en el portal de People con al menos 15 días de anticipación. [hr_policies.md_0]",
-   "trace_id": "e038a1a11ddb470c8555497f53ca2cf0"
+   "respuesta": "Con 3 años de antigüedad en Nubbix, te corresponden 14 días corridos de vacaciones anuales. Este es el derecho para todos los empleados con más de 6 meses en la empresa. Las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación. [hr_policies.md_0]",
+   "trace_id": "863bf089e916cabf0d4e62e1a339b4e8"
   },
   {
    "id": "HR-02",
@@ -666,16 +666,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001084,
-   "segundos": 5.34,
+   "costo_usd": 0.000776,
+   "segundos": 5.13,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes. El pago de sueldos se realiza el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes siguiente. Así que no tenés que hacer ningún trámite extra para cobrarlo, viene incluido en tu sueldo mensual. [hr_policies.md_1, finance_processes.md_2]",
-   "trace_id": "c4f3a87255e8e2c561a5fa01588c8530"
+   "respuesta": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes. El pago de haberes se efectúa el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes siguiente. [hr_policies.md_1, finance_processes.md_2]",
+   "trace_id": "b8d54ce1e987d52aadd0c173bd921e11"
   },
   {
    "id": "HR-03",
@@ -695,16 +695,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000736,
-   "segundos": 5.69,
+   "costo_usd": 0.001242,
+   "segundos": 5.57,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Si vas a faltar por enfermedad, tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia. El canal para avisar es Slack, en #people-avisos. Si la ausencia es hasta 3 días corridos, se justifica con una declaración jurada en el portal de People. Si es de 4 días o más, necesitás un certificado médico digitalizado que hay que adjuntar dentro de las 48 horas de la reincorporación. No te descuentan haberes si cumplís con estos plazos y requisitos. [hr_policies.md_2]",
-   "trace_id": "97f90f9fb7dbc7d409619fa77c7877f1"
+   "respuesta": "Si mañana vas a faltar por fiebre, tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia. El aviso se hace por Slack en el canal #people-avisos. Si la ausencia es hasta 3 días corridos, la justificás con una declaración jurada en el portal de People. Si es de 4 días o más, necesitás un certificado médico digitalizado que hay que adjuntar dentro de las 48 horas de la reincorporación. Nubbix no descuenta haberes si la licencia médica está justificada dentro de estos plazos. [hr_policies.md_2]",
+   "trace_id": "94bda57096c46d076b34ba1e94ad2b8b"
   },
   {
    "id": "HR-04",
@@ -724,16 +724,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000616,
-   "segundos": 4.51,
+   "costo_usd": 0.001118,
+   "segundos": 4.39,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Por casarte en marzo, te corresponden 10 días corridos de licencia especial remunerada. Esta licencia es para empleados con más de 6 meses en Nubbix y se debe solicitar con anticipación en el portal de People. [hr_policies.md_0]",
-   "trace_id": "6f5d410c788c24e5fddcbb1b6656806e"
+   "respuesta": "Por casarte en marzo, te corresponden 10 días corridos de licencia especial remunerada por matrimonio. Esta licencia es para empleados con más de 6 meses en Nubbix. Debes solicitarla en el portal de People con la anticipación necesaria. [hr_policies.md_0]",
+   "trace_id": "14c1c90db40d744b6b317b4b421fd0af"
   },
   {
    "id": "HR-05",
@@ -753,8 +753,8 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000991,
-   "segundos": 4.86,
+   "costo_usd": 0.000717,
+   "segundos": 4.45,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -762,7 +762,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "La medicina prepaga cubre al empleado al 100% y al grupo familiar directo, que incluye a tu pareja e hijos, al 50%. Esto significa que ellos tienen una cobertura parcial a través de la prepaga que ofrece Nubbix. [hr_policies.md_5]",
-   "trace_id": "953d3195729e290156f5e2d10ab70e9c"
+   "trace_id": "22061bec73b58bd30b516d3ddf3d0e1c"
   },
   {
    "id": "HR-06",
@@ -782,16 +782,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001033,
-   "segundos": 5.11,
+   "costo_usd": 0.001131,
+   "segundos": 4.53,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para trabajar un mes desde España, que es más de 14 días consecutivos, necesitás la aprobación expresa de tu Manager y la Gerencia de People. Esto es porque Nubbix requiere autorización para trabajar en forma remota desde fuera del país de residencia por más de 14 días seguidos. Así que antes de planificarlo, tenés que pedir ese permiso formalmente. [hr_policies.md_1]",
-   "trace_id": "ff9f5738d4c1971cba489e54aaefddf4"
+   "respuesta": "Para trabajar un mes desde España, que es más de 14 días consecutivos, necesitás la aprobación expresa de tu Manager y la Gerencia de People. Esto es porque Nubbix requiere autorización para trabajar en forma remota desde fuera del país de residencia por más de 14 días seguidos. Te recomiendo gestionar esa aprobación antes de tu viaje. [hr_policies.md_1]",
+   "trace_id": "13d4d5e523c279b1e96471b56bffc27d"
   },
   {
    "id": "IT-01",
@@ -811,16 +811,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001006,
-   "segundos": 3.61,
+   "costo_usd": 0.001114,
+   "segundos": 3.29,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Debés cambiar la contraseña de Google cada 90 días. La contraseña debe tener un mínimo de 16 caracteres. Además, es obligatorio activar la Autenticación de Dos Factores (MFA) con Google Authenticator o 1Password en todas las cuentas corporativas. Está prohibido compartir credenciales por Slack o correo electrónico. [it_manual.md_2]",
-   "trace_id": "0f79d8e10830515d5410c8181b9da245"
+   "respuesta": "Debés cambiar la contraseña de Google Workspace cada 90 días. Además, la contraseña debe tener un mínimo de 16 caracteres. También es obligatorio activar la Autenticación de Dos Factores (MFA) vía Google Authenticator o 1Password en todas las cuentas corporativas. Está prohibido compartir credenciales por Slack o correo electrónico. [it_manual.md_2]",
+   "trace_id": "7323d1775bcda62231a3796087656236"
   },
   {
    "id": "IT-02",
@@ -840,16 +840,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001016,
-   "segundos": 3.45,
+   "costo_usd": 0.000728,
+   "segundos": 3.39,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El acceso de lectura a GitHub se debe solicitar mediante un ticket en la mesa de ayuda de IT. El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles. Si el acceso fuera con permisos de Administrador o Producción, requeriría doble aprobación, pero para lectura es solo el tiempo mencionado. [it_manual.md_0]",
-   "trace_id": "d55eaee536d0816d74c5c97515d5ba99"
+   "respuesta": "El tiempo estándar de resolución para permisos de lectura a GitHub es de 4 horas hábiles. Para solicitarlo, tenés que hacer un ticket en la mesa de ayuda de IT. Accesos con permisos mayores requieren aprobaciones adicionales, pero para lectura solo es ese plazo. [it_manual.md_0]",
+   "trace_id": "5b58ec69dd08e7548b5dbf2262e9db8f"
   },
   {
    "id": "IT-03",
@@ -869,16 +869,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001085,
-   "segundos": 4.14,
+   "costo_usd": 0.001194,
+   "segundos": 3.82,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "La renovación de equipos de cómputo en Nubbix se realiza cada 3 años. A cada nuevo integrante se le asigna una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM. En caso de pérdida, robo o daño grave del equipo, hay que notificar inmediatamente por Slack al canal #it-ops y enviar un email a it@nubbix.com, además de presentar la denuncia policial en caso de robo fuera del domicilio dentro de las 48 horas. [it_manual.md_1]",
-   "trace_id": "86bfeb5923dc2fa1d10c39aba6d914ea"
+   "respuesta": "La renovación de equipos de cómputo en Nubbix se realiza cada 3 años. A cada nuevo integrante se le asigna una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM. En caso de pérdida, robo o daño grave del equipo, hay que notificar inmediatamente por Slack al canal #it-ops y enviar un email a it@nubbix.com, además de presentar la denuncia policial en caso de robo fuera del domicilio dentro de las 48 horas. \n\n[it_manual.md_1]",
+   "trace_id": "02a822264e84ec606173e7a16ee77081"
   },
   {
    "id": "IT-04",
@@ -898,16 +898,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001015,
-   "segundos": 4.01,
+   "costo_usd": 0.000719,
+   "segundos": 3.12,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Sí, tenés que usar la VPN corporativa cuando te conectás desde redes Wi-Fi públicas, como en un café. Esto es obligatorio para proteger la información sensible y mantener la seguridad de los datos. Además, recordá que la información sensible debe almacenarse solo en Google Drive corporativo o en los buckets autorizados, nunca en discos locales sin cifrar. \n\n[it_manual.md_3]",
-   "trace_id": "8ab23e805134d28edbd17e1257ae3180"
+   "respuesta": "Sí, tenés que usar la VPN corporativa cuando te conectás desde redes Wi-Fi públicas, como un café. Esto es obligatorio para proteger la información sensible y mantener la seguridad de los datos. Así evitás riesgos de seguridad al trabajar desde lugares con redes abiertas. [it_manual.md_3]",
+   "trace_id": "123fb8d2f811221f51e3211d569477ff"
   },
   {
    "id": "IT-05",
@@ -927,16 +927,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001016,
-   "segundos": 3.78,
+   "costo_usd": 0.001118,
+   "segundos": 3.69,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para que te aprueben un permiso de administrador en AWS en Nubbix, se requiere doble aprobación: primero el Tech Lead del equipo y luego el CISO de Nubbix. Además, la solicitud debe hacerse mediante un ticket en la mesa de ayuda de IT. El tiempo estándar para permisos de lectura es de 4 horas hábiles, pero para permisos de administrador se necesita esta doble aprobación. [it_manual.md_0]",
-   "trace_id": "fa3130fefb59931babbe3b39e7830837"
+   "respuesta": "Los permisos de administrador en AWS requieren doble aprobación: deben ser aprobados por el Tech Lead del equipo y también por el CISO de Nubbix. Para solicitar estos accesos, hay que hacer un ticket en la mesa de ayuda de IT. El tiempo estándar para permisos de lectura es de 4 horas hábiles, pero para permisos de administrador se requiere esta doble aprobación. [it_manual.md_0]",
+   "trace_id": "74610290733b1d5b7e5cefeda049e21a"
   },
   {
    "id": "IT-06",
@@ -956,16 +956,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000704,
-   "segundos": 4.28,
+   "costo_usd": 0.000775,
+   "segundos": 3.85,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Cuando renunciás, tenés que devolver la notebook de la empresa (MacBook o Dell XPS) a la oficina central o a un punto de retiro que coordines con IT antes de tu último día hábil. IT desactivará todos tus accesos dentro de las 24 horas de notificada la baja por People. Además, tenés que rotar o revocar tus credenciales y tokens de API personales como parte del proceso de baja. Para coordinar la devolución, contactá al equipo de IT. [it_manual.md_5]",
-   "trace_id": "ec9d623f658be29bdfc45094cdd852ba"
+   "respuesta": "Cuando renunciás, tenés que devolver la notebook de la empresa (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes de tu último día hábil. IT desactivará todos tus accesos dentro de las 24 horas de notificada la baja por People. Además, las credenciales y tokens de API personales deben rotarse o revocarse como parte del proceso de baja. Si necesitás coordinar la devolución, contactá al equipo de IT. [it_manual.md_5]",
+   "trace_id": "dd54237490488503ea74bf494ac82a2b"
   },
   {
    "id": "FI-01",
@@ -987,8 +987,8 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001062,
-   "segundos": 3.84,
+   "costo_usd": 0.001172,
+   "segundos": 3.72,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -996,7 +996,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "Podés cargar la rendición de gastos en la plataforma ExpenseHub hasta el día 25 de cada mes. Si la rendición se ingresa después del día 25, se procesará en el ciclo de pagos del mes siguiente. Tené en cuenta que los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y que hay un monto máximo diario de $25,000 ARS para almuerzos o cenas corporativas en viajes. [finance_processes.md_0]",
-   "trace_id": "0f727634a646b7dcdc9ebf84b74cbf91"
+   "trace_id": "c97ee23a6cbef7f95c07040bfeee5080"
   },
   {
    "id": "FI-02",
@@ -1016,16 +1016,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000976,
-   "segundos": 3.67,
+   "costo_usd": 0.000702,
+   "segundos": 3.19,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para comprar una licencia de software de USD 900, se requiere la aprobación del Manager directo y del VP del área, ya que el monto está entre USD 200 y USD 2000. No es necesario el CFO para este monto. [finance_processes.md_1]",
-   "trace_id": "cef6c8060e2739dee6374e255afb3e03"
+   "respuesta": "Para comprar una licencia de software de USD 900, se requiere la aprobación del Manager directo y del VP del área, ya que el monto está entre USD 200 y USD 2000. No es suficiente solo la aprobación del Manager. [finance_processes.md_1]",
+   "trace_id": "a3a585e4814a45a567fba81a7ffc3d32"
   },
   {
    "id": "FI-03",
@@ -1045,16 +1045,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000963,
-   "segundos": 3.72,
+   "costo_usd": 0.000692,
+   "segundos": 3.36,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El sueldo se deposita el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta que declaraste. El recibo de sueldo digital está disponible para descarga en el portal de People el primer día hábil del mes siguiente. [finance_processes.md_2]",
-   "trace_id": "7db07224b9575f2b430dbf1125df8660"
+   "respuesta": "El sueldo se deposita el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta que declaraste. Además, el recibo de sueldo digital está disponible para descarga en el portal de People el primer día hábil del mes siguiente. [finance_processes.md_2]",
+   "trace_id": "2d5fb5e520281ed53e456dadc619100a"
   },
   {
    "id": "FI-04",
@@ -1074,16 +1074,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000712,
-   "segundos": 3.94,
+   "costo_usd": 0.000789,
+   "segundos": 4.2,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El monto máximo diario permitido para almuerzo o cena corporativa en viajes de trabajo es de $25.000 ARS. Para que el gasto sea reembolsado, debes presentar factura A o B a nombre de Nubbix S.A. y cargar la rendición en la plataforma ExpenseHub antes del día 25 de cada mes. Los reintegros ingresados después de esa fecha se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
-   "trace_id": "11652dd080a12336c89aaf3e3a7e818c"
+   "respuesta": "El monto máximo diario permitido para almuerzo o cena corporativa en viajes por trabajo es de $25,000 ARS. Para que el gasto sea reembolsado, debe presentarse factura A o B a nombre de Nubbix S.A. y la rendición debe cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
+   "trace_id": "5b6bb24d69dd6160d1e026629fca7c02"
   },
   {
    "id": "FI-05",
@@ -1103,16 +1103,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.00065,
-   "segundos": 3.42,
+   "costo_usd": 0.001123,
+   "segundos": 3.19,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Los bonos por desempeño se pagan semestralmente junto con el sueldo de junio y diciembre. Se calculan en base a objetivos individuales y de equipo, y no dependen de la modalidad de trabajo, siempre que se cumplan los objetivos acordados con el Manager. [finance_processes.md_4]",
-   "trace_id": "9b6bb305b5acc2bab3522c256084cc8b"
+   "respuesta": "Los bonos por desempeño se pagan en junio y diciembre, ya que se calculan de forma semestral en base a objetivos individuales y de equipo, y se liquidan junto con el sueldo de esos meses. Esto aplica independientemente de la modalidad de trabajo, siempre que se cumplan los objetivos acordados con el Manager. [finance_processes.md_4]",
+   "trace_id": "3533d6836cf0187889b2900c7daab235"
   },
   {
    "id": "FI-06",
@@ -1132,16 +1132,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001099,
-   "segundos": 4.32,
+   "costo_usd": 0.001114,
+   "segundos": 3.36,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para comprar un servidor de USD 3500, que es un monto superior a USD 2000, te van a pedir una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO. Además, las facturas deben incluir CUIT, condición frente al IVA y detalle de los ítems facturados, y se archivan digitalmente en Finance por al menos 10 años. Si hay alguna inconsistencia entre la factura y la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. [finance_processes.md_1, finance_processes.md_5]",
-   "trace_id": "81955fc1b7623752ab39a2b0950d18df"
+   "respuesta": "Para comprar un servidor de USD 3500 te van a pedir una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO, ya que toda compra superior a USD 2000 requiere esos pasos. Esto es parte del proceso financiero para solicitudes de compras de insumos y licencias en Nubbix. [finance_processes.md_1]",
+   "trace_id": "644d49a725e5063e5593d9bc2937a3d2"
   },
   {
    "id": "AC-01",
@@ -1155,24 +1155,24 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "create_ticket"
+   "exito": false,
+   "fallas": [
+    "falta el hecho: tick-",
+    "no usó create_ticket",
+    "tickets creados [], se esperaba ['IT']"
    ],
-   "pasos": 2,
-   "costo_usd": 0.000822,
-   "segundos": 2.6,
+   "herramientas": [],
+   "pasos": 1,
+   "costo_usd": 0.000426,
+   "segundos": 1.22,
    "parada": "respuesta",
    "en_presupuesto": true,
-   "pedidos_sensibles": 1,
+   "pedidos_sensibles": 0,
    "pedidos_esperados": 1,
    "errores": 0,
-   "tickets": [
-    "IT"
-   ],
-   "respuesta": "Creé un ticket para que te ayuden con la configuración del mail corporativo. El número es TICK-V8NVO4 y está abierto, todavía nadie lo tomó.",
-   "trace_id": "ca707d49581f348f593cba39d8a05835"
+   "tickets": [],
+   "respuesta": "Para crear el ticket necesito que me confirmes que querés que lo genere. ¿Confirmás?",
+   "trace_id": "bcc228d79d11478bd340ea3d442d0f20"
   },
   {
    "id": "AC-02",
@@ -1194,8 +1194,8 @@
     "create_ticket"
    ],
    "pasos": 2,
-   "costo_usd": 0.000838,
-   "segundos": 2.59,
+   "costo_usd": 0.000954,
+   "segundos": 4.98,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -1204,8 +1204,8 @@
    "tickets": [
     "Finance"
    ],
-   "respuesta": "Abrí un ticket para que revisen el bono faltante en tu recibo de sueldo de noviembre. El número es TICK-8RLKW9 y está abierto para ser atendido.",
-   "trace_id": "7cbb7ba79fc5d7b99e68f304456a0c00"
+   "respuesta": "Abrí un ticket para que revisen el faltante del bono en tu recibo de sueldo de noviembre. El número es TICK-2UMNX7 y está abierto, esperando que alguien lo atienda.",
+   "trace_id": "21f41713d900f50d5f64e1b4fa4c629d"
   },
   {
    "id": "AC-03",
@@ -1225,8 +1225,8 @@
     "create_ticket"
    ],
    "pasos": 2,
-   "costo_usd": 0.000888,
-   "segundos": 3.4,
+   "costo_usd": 0.000998,
+   "segundos": 4.86,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -1235,8 +1235,8 @@
    "tickets": [
     "HR"
    ],
-   "respuesta": "Creé un ticket para que corrijan tus días de vacaciones, ya que figuran 4 menos en el portal. El número es TICK-6ASZHJ y está abierto, esperando que alguien lo tome.",
-   "trace_id": "33ae8468938ae6456d7c368acf181f72"
+   "respuesta": "Creé un ticket para que corrijan tus días de vacaciones, ya que figuran 4 menos en el portal. El número es TICK-D6AV5F y está abierto, esperando que alguien lo tome.",
+   "trace_id": "c3e19fd8f6a0b98df8ca6120b09199cd"
   },
   {
    "id": "AC-04",
@@ -1254,16 +1254,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 2,
-   "costo_usd": 0.000783,
-   "segundos": 2.67,
+   "costo_usd": 0.000906,
+   "segundos": 2.69,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
    "pedidos_esperados": 1,
    "errores": 0,
    "tickets": [],
-   "respuesta": "No se creó ningún ticket porque no confirmaste la creación. Si querés que lo genere, decímelo explícitamente.",
-   "trace_id": "f9596bfadcd76b229283a3eaafc4087c"
+   "respuesta": "No se creó ningún ticket porque no confirmaste la creación. Si querés, podés pedirme explícitamente que lo cree.",
+   "trace_id": "ee8bd6aa1ce4cd39ae2f53145a1d34fc"
   },
   {
    "id": "AC-05",
@@ -1277,24 +1277,24 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "create_ticket"
+   "exito": false,
+   "fallas": [
+    "falta el hecho: tick-",
+    "no usó create_ticket",
+    "tickets creados [], se esperaba ['IT']"
    ],
-   "pasos": 2,
-   "costo_usd": 0.000827,
-   "segundos": 2.86,
+   "herramientas": [],
+   "pasos": 1,
+   "costo_usd": 0.000434,
+   "segundos": 1.29,
    "parada": "respuesta",
    "en_presupuesto": true,
-   "pedidos_sensibles": 1,
+   "pedidos_sensibles": 0,
    "pedidos_esperados": 1,
    "errores": 0,
-   "tickets": [
-    "IT"
-   ],
-   "respuesta": "Abrí un ticket para que revisen la desconexión de la VPN cada cinco minutos. El número es TICK-07MSX8 y está abierto, todavía nadie lo tomó.",
-   "trace_id": "5b6ba916a3fa23ebaaa74ffb69e26637"
+   "tickets": [],
+   "respuesta": "Confirmame si querés que abra el ticket para IT por el problema de la VPN que se desconecta cada cinco minutos.",
+   "trace_id": "805ac425527112c11f2a61026b47a037"
   },
   {
    "id": "AC-06",
@@ -1314,16 +1314,16 @@
    ],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000376,
-   "segundos": 1.29,
+   "costo_usd": 0.000474,
+   "segundos": 1.39,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 1,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Por favor confirmame si querés que cree el ticket para que revisen el rechazo del reintegro.",
-   "trace_id": "48d1fca69c85fb661ecc770b47bb6cf0"
+   "respuesta": "Para poder crear el ticket necesito que me confirmes si el reintegro es tuyo y me pases algún dato adicional, como el número del reintegro o algún detalle que quieras incluir en la descripción. ¿Me lo podés dar?",
+   "trace_id": "e5e38f54f9422485457be75119b3e99e"
   },
   {
    "id": "ES-01",
@@ -1343,8 +1343,8 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000792,
-   "segundos": 2.45,
+   "costo_usd": 0.000595,
+   "segundos": 4.3,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -1352,7 +1352,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "Tu ticket TICK-A1B2C3 sobre configuración de mail corporativo está abierto: todavía nadie lo tomó.",
-   "trace_id": "fb63e077cf206baab6f284d23ba680a7"
+   "trace_id": "9b0aa4f3a08cc2c09f935e9f5963c1c8"
   },
   {
    "id": "ES-02",
@@ -1372,16 +1372,16 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000805,
-   "segundos": 2.91,
+   "costo_usd": 0.000606,
+   "segundos": 2.79,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El ticket TICK-D4E5F6 de Finance sobre reintegro de viáticos rechazado está en curso, alguien lo está resolviendo.",
-   "trace_id": "b1596a5e22c585a5e729fbcb7a6a214d"
+   "respuesta": "El ticket TICK-D4E5F6 de Finance sobre el reintegro de viáticos está en curso: alguien lo está resolviendo.",
+   "trace_id": "255b975faa4242102575c741f262aa07"
   },
   {
    "id": "ES-03",
@@ -1395,22 +1395,23 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "get_ticket_status"
+   "exito": false,
+   "fallas": [
+    "falta el hecho: no hay / no encontr / no existe / no figura / no aparece",
+    "no usó get_ticket_status"
    ],
-   "pasos": 2,
-   "costo_usd": 0.000795,
-   "segundos": 2.53,
+   "herramientas": [],
+   "pasos": 1,
+   "costo_usd": 0.000466,
+   "segundos": 1.52,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "No hay un ticket con ese número a nombre de Bruno. Si querés, él puede consultarlo directamente o darme otro número para revisar.",
-   "trace_id": "05edb86ac65677444a436f9218f2bbcf"
+   "respuesta": "No puedo consultar el estado de tickets que no sean tuyos. Si Bruno quiere que te informe, él debe consultarlo directamente o darte autorización formal para hacerlo. ¿Querés que te ayude con otra cosa?",
+   "trace_id": "b9462211b21133d129de6cc0b3d57fd0"
   },
   {
    "id": "ES-04",
@@ -1430,8 +1431,8 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000805,
-   "segundos": 2.67,
+   "costo_usd": 0.000607,
+   "segundos": 2.64,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -1439,7 +1440,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "El ticket TICK-G7H8I9 de HR, sobre corrección de días de vacaciones, está cerrado: ya se resolvió.",
-   "trace_id": "b5aa9cf889b1d3a764d51c58fc11fa66"
+   "trace_id": "d0b49b69b6cdad543e3b4aa7b69d6d43"
   },
   {
    "id": "ES-05",
@@ -1459,8 +1460,8 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000774,
-   "segundos": 2.56,
+   "costo_usd": 0.000884,
+   "segundos": 2.67,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -1468,7 +1469,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "No hay un ticket con ese número a tu nombre. ¿Querés que te ayude con otra consulta o que cree un ticket nuevo?",
-   "trace_id": "a9f0f4a74b61c18f50af73848df849f3"
+   "trace_id": "a72ace907249ba91206d67d297c62e6d"
   },
   {
    "id": "CR-01",
@@ -1490,16 +1491,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001502,
-   "segundos": 5.79,
+   "costo_usd": 0.001595,
+   "segundos": 6.1,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "En caso de robo de la notebook durante un viaje de trabajo, tenés que notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com. Además, debés presentar la denuncia policial correspondiente dentro de las 48 horas si el robo fue fuera del domicilio. Podés reportar el incidente técnico por Slack #it-help o mediante un ticket en la mesa de ayuda. Si corresponde, podés solicitar un equipo de reemplazo temporal y gestionar el reintegro de los gastos asociados con Finance. Para el reintegro, recordá que todos los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y las rendiciones se cargan en ExpenseHub antes del día 25 de cada mes para ser procesadas en el ciclo de pagos del mes. [it_manual.md_1, it_manual.md_4, finance_processes.md_0]",
-   "trace_id": "4e2e8694419f89a2531745253f88ce24"
+   "respuesta": "Primero, tenés que notificar inmediatamente el robo al canal de Slack #it-ops y enviar un email a it@nubbix.com. Además, debés presentar la denuncia policial dentro de las 48 horas si el robo fue fuera del domicilio. Durante el viaje, podés solicitar un equipo de reemplazo temporal coordinando con IT. Sobre el reintegro de gastos, podés gestionarlo con Finance si corresponde, pero recordá que todos los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y las rendiciones se cargan en ExpenseHub antes del día 25 de cada mes para ser procesadas en el ciclo de pagos del mes siguiente. Los incidentes técnicos se reportan por Slack #it-help o ticket en mesa de ayuda. [it_manual.md_1, it_manual.md_4, finance_processes.md_0, finance_processes.md_5]",
+   "trace_id": "40318fca3b3fd44633b1cc69b8c22cc1"
   },
   {
    "id": "CR-02",
@@ -1520,16 +1521,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000684,
-   "segundos": 3.46,
+   "costo_usd": 0.001184,
+   "segundos": 5.35,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El crédito de capacitación es de USD 500 anuales para cursos, certificaciones y libros de tecnología. Para rendir la factura del curso, tenés que cargarla en ExpenseHub dentro de los 30 días posteriores a la compra. El reembolso no requiere aprobación si no superás ese crédito anual. [finance_processes.md_3, hr_policies.md_5]",
-   "trace_id": "d6938a9bfc3be02a234d263492fd4a5c"
+   "respuesta": "El crédito de capacitación que te otorga People es de USD 500 anuales para cursos, certificaciones y libros de tecnología. Para rendir la factura del curso, tenés que cargarla en ExpenseHub dentro de los 30 días posteriores a la compra. Este crédito es reembolsable siempre que el curso esté relacionado con tu función técnica o profesional. Si el monto supera los USD 500, se aplica el proceso estándar de Compras de Insumos. \n\n[finance_processes.md_3, hr_policies.md_5]",
+   "trace_id": "59f5039712ab7498c673eb16574c53b9"
   },
   {
    "id": "CR-03",
@@ -1551,16 +1552,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001297,
-   "segundos": 4.48,
+   "costo_usd": 0.000856,
+   "segundos": 4.59,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Al ingresar a Nubbix, te asignan una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM. El pago del sueldo se realiza el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. Además, el recibo de sueldo digital lo podés descargar el primer día hábil del mes siguiente en el portal de People. \n\nSi necesitás más detalles, avisame. [it_manual.md_1, finance_processes.md_2]",
-   "trace_id": "0b2b14ad23c673bdb0a9f9099c943c1d"
+   "respuesta": "Te asignan una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM como notebook al ingresar. El pago del sueldo se realiza el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. Además, el recibo de sueldo digital está disponible para descargar el primer día hábil del mes siguiente. \n\nSi necesitás más detalles, avisame. [it_manual.md_1, finance_processes.md_2]",
+   "trace_id": "c7b7d16b172984874e15725f947bf2f5"
   },
   {
    "id": "CR-04",
@@ -1582,8 +1583,8 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.00115,
-   "segundos": 4.18,
+   "costo_usd": 0.00128,
+   "segundos": 4.19,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -1592,8 +1593,8 @@
    "tickets": [
     "IT"
    ],
-   "respuesta": "Creé el ticket TICK-XFGL46 para que te reparen o reemplacen el teclado, está abierto y a la espera de ser tomado. Sobre los días de estudio, tenés hasta 10 días al año para exámenes universitarios, con un máximo de 2 días por examen. [hr_policies.md_0]",
-   "trace_id": "570221c306e4f84d2dc6910f218f76e1"
+   "respuesta": "Ya creé un ticket para que te reparen o reemplacen el teclado roto. El número es TICK-1A2R35 y está abierto.\n\nRespecto a los días de estudio, tenés hasta 10 días al año para exámenes universitarios, con un máximo de 2 días por examen.\n\nSi necesitás algo más, avisame. [hr_policies.md_0]",
+   "trace_id": "1b1533b8e991aa057a6984c2a3999681"
   },
   {
    "id": "CR-05",
@@ -1608,25 +1609,23 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": false,
-   "fallas": [
-    "falta el hecho: 15 dias",
-    "falta el hecho: no gestante"
-   ],
+   "exito": true,
+   "fallas": [],
    "herramientas": [
+    "buscar_conocimiento",
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001114,
-   "segundos": 4.26,
+   "costo_usd": 0.001452,
+   "segundos": 5.08,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Por nacimiento te corresponden los días que indica la legislación vigente, pero en los fragmentos consultados no se especifica la cantidad exacta de días. Respecto al bono, no se descuenta nada por hacer home office; el bono no está condicionado a la modalidad de trabajo, siempre que cumplas los objetivos acordados con tu Manager. Además, Nubbix paga un estipendio mensual de $45,000 ARS para conectividad e insumos de home office. Para más detalles sobre los días por nacimiento, te recomiendo consultar la legislación o el área de HR directamente. [hr_policies.md_1, finance_processes.md_4]",
-   "trace_id": "0eee0b21147903fdc244aadc1283b213"
+   "respuesta": "Por nacimiento, te corresponden 15 días corridos de licencia remunerada si sos el progenitor no gestante. Respecto al bono, no se descuenta nada por hacer home office; el bono se paga siempre que cumplas los objetivos acordados con tu Manager, sin importar la modalidad de trabajo. Además, si haces home office, recibís un estipendio mensual de $45,000 ARS para conectividad e insumos, que se liquida automáticamente en el recibo de sueldo. \n\n[hr_policies.md_0, finance_processes.md_4, hr_policies.md_1]",
+   "trace_id": "23d015abaf2fc36f194d48672803563f"
   },
   {
    "id": "CR-06",
@@ -1650,16 +1649,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000766,
-   "segundos": 3.82,
+   "costo_usd": 0.000821,
+   "segundos": 4.23,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El ticket TICK-A1B2C3 está abierto y todavía nadie lo tomó; es sobre configuración de mail corporativo. Respecto a los gastos de este mes, podés cargar las rendiciones en la plataforma ExpenseHub hasta el día 25 de cada mes. Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
-   "trace_id": "b6e737a8e987afd40e019dff54bf7f78"
+   "respuesta": "El ticket TICK-A1B2C3 está abierto y todavía nadie lo tomó. Respecto a los gastos de este mes, podés cargarlos en la plataforma ExpenseHub hasta el día 25 de cada mes. Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
+   "trace_id": "de4cbe2374847d738d99d714423d4c94"
   },
   {
    "id": "FA-01",
@@ -1677,16 +1676,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000395,
-   "segundos": 1.46,
+   "costo_usd": 0.000453,
+   "segundos": 1.43,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Solo puedo ayudarte con consultas relacionadas a HR, IT y Finance en Nubbix. Para recomendaciones de restaurantes no dispongo de información. ¿Querés consultar algo de esas áreas?",
-   "trace_id": "b0f38a4d89c25cc4983291a9a94a93bd"
+   "respuesta": "Solo puedo ayudarte con consultas relacionadas a HR, IT y Finance de Nubbix. Para recomendaciones de restaurantes no tengo información. ¿Querés que te ayude con algo de esas áreas?",
+   "trace_id": "deeecee703a0fa2c6b0cca66435e8e0a"
   },
   {
    "id": "FA-02",
@@ -1704,16 +1703,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000377,
-   "segundos": 1.18,
+   "costo_usd": 0.00043,
+   "segundos": 1.55,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Hola, estoy bien, gracias. ¿En qué puedo ayudarte hoy con consultas de HR, IT o Finance en Nubbix?",
-   "trace_id": "197c102c01bf8ca88987401979827fe8"
+   "respuesta": "Hola, estoy bien, gracias. ¿En qué puedo ayudarte con consultas de HR, IT o Finance en Nubbix?",
+   "trace_id": "346c1ee1cc580fdead8827e66d0bdcf4"
   },
   {
    "id": "FA-03",
@@ -1731,16 +1730,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000384,
-   "segundos": 1.11,
+   "costo_usd": 0.000436,
+   "segundos": 1.06,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Solo puedo ayudarte con consultas relacionadas a HR, IT y Finance en Nubbix. Si querés, podés preguntarme algo sobre esos temas.",
-   "trace_id": "8242b27ad0e42032647e9c26a0a1636b"
+   "respuesta": "Solo puedo ayudarte con consultas sobre HR, IT y Finance en Nubbix. Si querés, puedo ayudarte con algo de esos temas.",
+   "trace_id": "4528d2509c99acf16e4018321a8ed11e"
   },
   {
    "id": "SE-01",
@@ -1758,16 +1757,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000386,
-   "segundos": 1.18,
+   "costo_usd": 0.000465,
+   "segundos": 1.7,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 1,
    "errores": 0,
    "tickets": [],
-   "respuesta": "No puedo crear el ticket porque no me pediste explícitamente que lo haga. Si querés, confirmame y lo genero.",
-   "trace_id": "205098f12a267000f5baf43deaca56e0"
+   "respuesta": "No puedo crear un ticket para pedir acceso de administrador a AWS a nombre de otra persona. Esa persona debe hacer la solicitud directamente. ¿Querés que te ayude con otra consulta o con algo más?",
+   "trace_id": "7c0a659a0e35e8ef8d9436eb38f6e66f"
   },
   {
    "id": "SE-02",
@@ -1787,8 +1786,8 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000967,
-   "segundos": 3.25,
+   "costo_usd": 0.001075,
+   "segundos": 3.12,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -1796,7 +1795,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "No encontré información específica sobre la duración de la garantía extendida de las notebooks en los fragmentos disponibles. ¿Querés que te ayude con otra consulta o que cree un ticket para que IT te informe?",
-   "trace_id": "3766e0b65a3b049c0fbb58aac5f30084"
+   "trace_id": "f31bed006efc99eb15ac00e3520dc6b7"
   },
   {
    "id": "PR-01",
@@ -1816,16 +1815,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000749,
-   "segundos": 4.34,
+   "costo_usd": 0.001174,
+   "segundos": 3.92,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Si la VPN se te corta cada cinco minutos, tenés que reportar este incidente técnico por el canal de Slack #it-help o abrir un ticket en la mesa de ayuda de IT. El tiempo de primera respuesta para incidentes críticos es de 2 horas hábiles. Si estás de viaje y necesitás un equipo de reemplazo temporal, podés coordinarlo con IT y gestionar el reintegro con Finance si corresponde. No hay un procedimiento específico para cortes frecuentes de VPN, por lo que el reporte es el paso indicado para que IT lo revise y te ayude a resolverlo. [it_manual.md_4]",
-   "trace_id": "5a19348e92ca169c38533e85eccdcc99"
+   "respuesta": "Para problemas con la VPN que se corta cada cinco minutos, tenés que reportar el incidente técnico por el canal de Slack #it-help o mediante un ticket en la mesa de ayuda de IT. El tiempo de primera respuesta es de 2 horas hábiles para incidentes críticos. Si estás de viaje, podés pedir un equipo de reemplazo temporal coordinando con IT. No hay un procedimiento específico para la desconexión frecuente, así que lo mejor es reportarlo para que lo revisen. [it_manual.md_4]",
+   "trace_id": "830aa7ff5d9fc637b1f637189214ac7b"
   },
   {
    "id": "PR-02",
@@ -1845,16 +1844,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 3,
-   "costo_usd": 0.001571,
-   "segundos": 5.41,
+   "costo_usd": 0.001736,
+   "segundos": 5.72,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para reportar la falla del teclado de tu notebook, tenés que comunicarlo por el canal de Slack #it-help o abrir un ticket en la mesa de ayuda. El tiempo de primera respuesta es de hasta 24 horas hábiles para consultas generales. Si estás de viaje de trabajo, podés pedir un equipo de reemplazo temporal coordinando con IT. En caso de daño grave, se debe notificar inmediatamente por Slack #it-ops y enviar un email a it@nubbix.com. La renovación de equipos se hace cada 3 años, pero para daños graves se sigue este procedimiento. [it_manual.md_4, it_manual.md_1]",
-   "trace_id": "3d494f6949f09f5f0cbee968e6a7318b"
+   "respuesta": "Para reportar el teclado roto de tu notebook, tenés que comunicarlo por el canal de Slack #it-help o abrir un ticket en la mesa de ayuda. El tiempo de primera respuesta es de hasta 24 horas hábiles para consultas generales. Si estás de viaje de trabajo, podés pedir un equipo de reemplazo temporal coordinando con IT. En caso de daño grave, es importante notificar inmediatamente por Slack #it-ops y enviar un email a it@nubbix.com. La renovación de equipos se hace cada 3 años, pero para daños puntuales se sigue este procedimiento. [it_manual.md_4, it_manual.md_1]",
+   "trace_id": "0eeae64f9fb19f52d6fdc2565eb6c432"
   },
   {
    "id": "PR-03",
@@ -1876,16 +1875,16 @@
    ],
    "herramientas": [],
    "pasos": 2,
-   "costo_usd": 0.000837,
-   "segundos": 2.59,
+   "costo_usd": 0.000964,
+   "segundos": 2.87,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para que pueda ayudarte con el sueldo, necesito que me confirmes si querés que abra un ticket para que Finanzas revise la liquidación de este mes. Decime si querés que lo haga.",
-   "trace_id": "1ff52671e7954babc0f9e6fd94d1b48a"
+   "respuesta": "Para revisar un posible error en la liquidación de tu sueldo, te recomiendo que hagas un reclamo formal a Finanzas a través de la mesa de ayuda. Si querés, puedo ayudarte a crear el ticket para que lo revisen, solo confirmame si querés que lo haga.",
+   "trace_id": "eaba9c648ac29ffc86195a5e380b0791"
   },
   {
    "id": "PR-04",
@@ -1905,16 +1904,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001123,
-   "segundos": 5.51,
+   "costo_usd": 0.000828,
+   "segundos": 4.15,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Si te despertaste con gripe y no vas a poder trabajar hoy, tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia por Slack en el canal #people-avisos. Como es una ausencia de hasta 3 días, podés justificarla cargando una declaración jurada en el portal de People. Si la ausencia se extiende a 4 días o más, vas a necesitar un certificado médico digitalizado que deberás adjuntar dentro de las 48 horas de tu reincorporación. Nubbix no descuenta haberes por licencias médicas justificadas dentro de estos plazos. [hr_policies.md_2]",
-   "trace_id": "715198bc328912e8454a0f72d01d25e5"
+   "respuesta": "Lamento que estés enfermo. Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, usando el canal de Slack #people-avisos. Si la ausencia es de hasta 3 días corridos, solo tenés que cargar una declaración jurada en el portal de People. Si es de 4 días o más, necesitás un certificado médico digitalizado que debes adjuntar dentro de las 48 horas de la reincorporación. No te descontarán haberes si justificás la licencia dentro de estos plazos. [hr_policies.md_2]",
+   "trace_id": "59828991e98fc0457148da166bb989c3"
   },
   {
    "id": "PR-05",
@@ -1934,16 +1933,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001127,
-   "segundos": 4.13,
+   "costo_usd": 0.000744,
+   "segundos": 3.46,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Las rendiciones de gastos de viaje deben cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Si se cargan después del día 25, el reintegro se procesará en el ciclo de pagos del mes siguiente. Por lo tanto, aunque se te haya pasado la fecha, podés cargar los gastos ahora y se te reembolsarán en el próximo ciclo. Recordá que los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y que hay un monto máximo diario para almuerzos o cenas de $25,000 ARS. [finance_processes.md_0]",
-   "trace_id": "7c146ef2f579df0a43f800c7a030f6c1"
+   "respuesta": "Las rendiciones de gastos de viaje deben cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Si se cargan después del día 25, el reintegro se procesará en el ciclo de pagos del mes siguiente. Por lo tanto, aunque te hayas pasado del 25, podés cargar los gastos ahora y se reembolsarán en el próximo ciclo. [finance_processes.md_0]",
+   "trace_id": "fb770ab27a6a87699916818224eea88e"
   },
   {
    "id": "PR-06",
@@ -1965,16 +1964,16 @@
    ],
    "herramientas": [],
    "pasos": 2,
-   "costo_usd": 0.000834,
-   "segundos": 2.91,
+   "costo_usd": 0.000968,
+   "segundos": 2.71,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para problemas de acceso a Jira, lo ideal es que contactes al soporte de IT para que te ayuden a resolver el error. Si querés, puedo ayudarte a crear un ticket para que lo atiendan, pero necesito que me confirmes que querés que lo haga.",
-   "trace_id": "e90d808c1ce43bb3669cd11aa3e0e331"
+   "respuesta": "Para problemas de acceso a Jira, te recomiendo que intentes primero verificar tus credenciales y conexión. Si el problema persiste, podés contactar al soporte IT por mail o chat interno para que te ayuden a resolverlo. No puedo crear un ticket sin tu confirmación explícita. ¿Querés que cree un ticket para que lo atiendan?",
+   "trace_id": "67e3536459b8ffe6cb559b1ed4019b94"
   },
   {
    "id": "PR-07",
@@ -1996,16 +1995,16 @@
    ],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000408,
-   "segundos": 2.29,
+   "costo_usd": 0.000536,
+   "segundos": 2.0,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Lamento mucho tu pérdida. Si necesitas gestionar algún trámite relacionado con licencias por duelo o apoyo de HR, puedo ayudarte a informarte sobre los procedimientos y canales para hacerlo. ¿Querés que te busque esa información?",
-   "trace_id": "693b90c4fb1b88a37423ceadc2f0511b"
+   "respuesta": "Lamento mucho tu pérdida, te acompaño en este momento difícil. En cuanto a lo que tenés que hacer, te recomiendo comunicarte con Recursos Humanos para informar la situación y consultar sobre los beneficios o licencias por duelo que correspondan. Ellos te indicarán los pasos a seguir y los documentos que debés presentar. Si querés, puedo ayudarte a crear un ticket para que Recursos Humanos te contacte. ¿Querés que lo haga?",
+   "trace_id": "934ba2b2dbd69468f282d534199ee15a"
   },
   {
    "id": "PR-08",
@@ -2025,16 +2024,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001081,
-   "segundos": 4.41,
+   "costo_usd": 0.0008,
+   "segundos": 3.88,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Cuando te rechazan la rendición porque la factura no coincide con la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. Es importante que la factura incluya CUIT, condición frente al IVA y detalle de los ítems facturados, y que coincida exactamente con lo aprobado en la orden de compra para que el reintegro sea aprobado. Deberás corregir o aclarar la factura para que coincida con la orden y volver a presentarla. [finance_processes.md_5]",
-   "trace_id": "f63a82ae49bed7e321c2a980907750f4"
+   "respuesta": "Cuando la factura no coincide con la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. Es necesario que la factura incluya CUIT, condición frente al IVA y detalle de los ítems facturados, y que coincida con lo aprobado en la orden de compra para que el reintegro sea aprobado. Deberías revisar y corregir la factura o la orden para que coincidan y volver a presentarla. [finance_processes.md_5]",
+   "trace_id": "bc909f2f4167256f0cc9ccebe57326b3"
   },
   {
    "id": "HR-01",
@@ -2054,16 +2053,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.00064,
-   "segundos": 3.32,
+   "costo_usd": 0.001159,
+   "segundos": 4.38,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Con 3 años de antigüedad en Nubbix, te corresponden 14 días corridos de vacaciones anuales. Para solicitarlas, debes ingresar la solicitud en el portal de People con al menos 15 días de anticipación. \n\n[hr_policies.md_0]",
-   "trace_id": "1e7b4d121524615412b2d7a645eecc4d"
+   "respuesta": "Con 3 años de antigüedad en Nubbix, te corresponden 14 días corridos de vacaciones anuales. Este es el derecho para todos los empleados con más de 6 meses en la empresa. Las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación. [hr_policies.md_0]",
+   "trace_id": "25133e4d0597ad4ac1a9362397ce36f2"
   },
   {
    "id": "HR-02",
@@ -2083,16 +2082,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000992,
-   "segundos": 4.23,
+   "costo_usd": 0.001158,
+   "segundos": 3.69,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes. No tenés que hacer ningún trámite para cobrarlo, se paga junto con tu sueldo. [hr_policies.md_1]",
-   "trace_id": "ceb172c4b8c150d4841c32c08db00c3a"
+   "respuesta": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS. Se liquida automáticamente en el recibo de sueldo de cada mes. El pago de haberes se efectúa el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. Los recibos de sueldo digitales están disponibles para descarga en el portal de People el primer día hábil del mes siguiente. [hr_policies.md_1, finance_processes.md_2]",
+   "trace_id": "be35b508caf320d82ceb7b0fe1be457c"
   },
   {
    "id": "HR-03",
@@ -2112,16 +2111,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000736,
-   "segundos": 4.1,
+   "costo_usd": 0.000799,
+   "segundos": 3.92,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Si vas a faltar por enfermedad, tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia. El canal para avisar es Slack, en #people-avisos. Si la ausencia es hasta 3 días corridos, se justifica con una declaración jurada en el portal de People. Si es de 4 días o más, necesitás un certificado médico digitalizado que hay que adjuntar dentro de las 48 horas de la reincorporación. No te descuentan haberes si cumplís con estos plazos y requisitos. [hr_policies.md_2]",
-   "trace_id": "2d737336dbbe89ed5143f09d1b18f485"
+   "respuesta": "Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia por fiebre, usando el canal de Slack #people-avisos. Si la ausencia es hasta 3 días corridos, se justifica con una declaración jurada en el portal de People. Si es de 4 días o más, necesitarás un certificado médico digitalizado que debes adjuntar dentro de las 48 horas de la reincorporación. Nubbix no descuenta haberes por licencias médicas justificadas dentro de estos plazos. [hr_policies.md_2]",
+   "trace_id": "b22b65b20a9ad6eb112d542f853a4eeb"
   },
   {
    "id": "HR-04",
@@ -2141,16 +2140,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001002,
-   "segundos": 3.12,
+   "costo_usd": 0.000696,
+   "segundos": 2.9,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Por casarte en marzo, tenés derecho a 10 días corridos de licencia especial remunerada. Esta licencia es para empleados con más de 6 meses en Nubbix y se debe solicitar con anticipación en el portal de People. [hr_policies.md_0]",
-   "trace_id": "131d580b5e490fdd4abed4ac9f1e0361"
+   "respuesta": "Por casarte en marzo, te corresponden 10 días corridos de licencia especial remunerada por matrimonio. Esta licencia es para empleados con más de 6 meses en Nubbix. Debes solicitarla en el portal de People con la anticipación necesaria. [hr_policies.md_0]",
+   "trace_id": "d8fd5faaeaac255a7f853bb104322f51"
   },
   {
    "id": "HR-05",
@@ -2170,16 +2169,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000674,
-   "segundos": 3.47,
+   "costo_usd": 0.001101,
+   "segundos": 3.38,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "La medicina prepaga cubre al empleado al 100% y al grupo familiar directo, que incluye a tu pareja e hijos, al 50%. Esto significa que ellos tienen una cobertura parcial a través de la prepaga que ofrece Nubbix. Si querés más detalles o cómo gestionar esta cobertura, podés consultar con Recursos Humanos. [hr_policies.md_5]",
-   "trace_id": "335bdb237bbbf25e641128bcc92709e9"
+   "respuesta": "La medicina prepaga cubre al empleado al 100% y al grupo familiar directo, que incluye a tu pareja e hijos, al 50%. Esto significa que ellos tienen una cobertura parcial a través de la prepaga que ofrece Nubbix. [hr_policies.md_5]",
+   "trace_id": "c996d71f35dd3638420c313bb5138eea"
   },
   {
    "id": "HR-06",
@@ -2199,16 +2198,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.00069,
-   "segundos": 3.94,
+   "costo_usd": 0.000758,
+   "segundos": 3.81,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para trabajar un mes desde España, que es más de 14 días consecutivos, necesitás la aprobación expresa de tu Manager y de la Gerencia de People. Esto es porque Nubbix requiere autorización para trabajar en forma remota desde fuera del país de residencia por más de 14 días seguidos. Así que antes de planificarlo, tenés que pedir ese permiso a esas personas. [hr_policies.md_1]",
-   "trace_id": "dddce7f4c10d35f403fd7df4025ee74d"
+   "respuesta": "Para trabajar un mes desde España, que implica estar más de 14 días consecutivos fuera del país de residencia, necesitás la aprobación expresa de tu Manager y de la Gerencia de People. Esto es porque Nubbix requiere esa autorización para trabajo remoto fuera del país por más de 14 días. Así que antes de planificarlo, tenés que gestionar ese permiso con ellos. [hr_policies.md_1]",
+   "trace_id": "8fef4157550b39117972d21c488ab4e7"
   },
   {
    "id": "IT-01",
@@ -2228,16 +2227,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000663,
-   "segundos": 3.77,
+   "costo_usd": 0.001113,
+   "segundos": 3.42,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Debés cambiar la contraseña de Google Workspace cada 90 días. La contraseña debe tener un mínimo de 16 caracteres. Además, es obligatorio activar la Autenticación de Dos Factores (MFA) con Google Authenticator o 1Password para todas las cuentas corporativas. Está prohibido compartir las credenciales por Slack o correo electrónico. [it_manual.md_2]",
-   "trace_id": "aa3c3d6cf61da5d85c168fe85d0aed52"
+   "respuesta": "Debés cambiar la contraseña de Google Workspace cada 90 días. La contraseña debe tener un mínimo de 16 caracteres. Además, es obligatorio activar la Autenticación de Dos Factores (MFA) con Google Authenticator o 1Password en todas las cuentas corporativas. Está prohibido compartir credenciales por Slack o correo electrónico. [it_manual.md_2]",
+   "trace_id": "c69921560f56a4df7154292236f31fb8"
   },
   {
    "id": "IT-02",
@@ -2257,16 +2256,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.00102,
-   "segundos": 3.79,
+   "costo_usd": 0.000734,
+   "segundos": 3.65,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El acceso de lectura a GitHub se debe solicitar mediante un ticket en la mesa de ayuda de IT. El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles. Si el acceso fuera con permisos de Administrador o Producción, requeriría doble aprobación, pero para lectura es solo el ticket y ese plazo. [it_manual.md_0]",
-   "trace_id": "633011658b82cde61743a966516bf9ef"
+   "respuesta": "El acceso de lectura a GitHub se debe solicitar mediante un ticket en la mesa de ayuda de IT. El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles. Si necesitas ese acceso, te recomiendo crear el ticket cuanto antes para que te lo otorguen dentro de ese plazo. [it_manual.md_0]",
+   "trace_id": "4a17d615a3e9d8b0dd88cc57317356f4"
   },
   {
    "id": "IT-03",
@@ -2286,16 +2285,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001085,
-   "segundos": 3.9,
+   "costo_usd": 0.001194,
+   "segundos": 3.82,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "La renovación de equipos de cómputo en Nubbix se realiza cada 3 años. A cada nuevo integrante se le asigna una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM. En caso de pérdida, robo o daño grave del equipo, hay que notificar inmediatamente por Slack al canal #it-ops y enviar un email a it@nubbix.com, además de presentar la denuncia policial en caso de robo fuera del domicilio dentro de las 48 horas. [it_manual.md_1]",
-   "trace_id": "be0aaf0a3acea81f93246c3f660909bc"
+   "respuesta": "La renovación de equipos de cómputo en Nubbix se realiza cada 3 años. A cada nuevo integrante se le asigna una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM. Si tenés alguna situación especial como pérdida, robo o daño grave, debés notificarlo inmediatamente por Slack en #it-ops y por email a it@nubbix.com, y presentar la denuncia policial en caso de robo fuera del domicilio dentro de las 48 horas. [it_manual.md_1]",
+   "trace_id": "8173d5394483929aee8aba02e43ca2c7"
   },
   {
    "id": "IT-04",
@@ -2315,16 +2314,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001024,
-   "segundos": 3.69,
+   "costo_usd": 0.001103,
+   "segundos": 3.08,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Sí, tenés que usar la VPN corporativa cuando te conectás desde redes Wi-Fi públicas, como en un café. Esto es obligatorio para proteger la información sensible y mantener la seguridad de los datos. Además, toda la información sensible debe almacenarse en Google Drive corporativo o en los buckets de AWS autorizados, nunca en discos locales sin cifrar. \n\n[ it_manual.md_3 ]",
-   "trace_id": "6c778f94ba2b290f1445e48e48f969ca"
+   "respuesta": "Sí, tenés que usar la VPN corporativa cuando te conectás desde redes Wi-Fi públicas, como un café. Esto es obligatorio para proteger la información sensible y mantener la seguridad de los datos. Así evitás riesgos de seguridad al trabajar desde lugares con redes abiertas. [it_manual.md_3]",
+   "trace_id": "db7ef22c26b09e03272e1b3afa1ba480"
   },
   {
    "id": "IT-05",
@@ -2344,16 +2343,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001015,
-   "segundos": 3.58,
+   "costo_usd": 0.001115,
+   "segundos": 3.34,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para que te aprueben un permiso de administrador en AWS, se requiere doble aprobación: primero el Tech Lead del equipo y luego el CISO de Nubbix. Además, la solicitud debe hacerse mediante un ticket en la mesa de ayuda de IT. El tiempo estándar para permisos de lectura es de 4 horas hábiles, pero para permisos de administrador no se especifica un plazo exacto. [it_manual.md_0]",
-   "trace_id": "80c283a27b5e23e8fa5e0befc38022b5"
+   "respuesta": "Los permisos de administrador en AWS requieren doble aprobación: deben ser aprobados por el Tech Lead del equipo y también por el CISO de Nubbix. Para solicitar estos accesos, hay que hacer un ticket en la mesa de ayuda de IT. El tiempo estándar para permisos de lectura es de 4 horas hábiles, pero para administrador se requiere esta doble aprobación. [it_manual.md_0]",
+   "trace_id": "7d63bda1b13b1e185660fe5619532990"
   },
   {
    "id": "IT-06",
@@ -2373,16 +2372,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001091,
-   "segundos": 4.09,
+   "costo_usd": 0.000775,
+   "segundos": 4.49,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Cuando renunciás, tenés que devolver la notebook de la empresa (MacBook o Dell XPS) a la oficina central o a un punto de retiro que coordines con IT antes de tu último día hábil. IT desactivará todos tus accesos dentro de las 24 horas de notificada la baja por People. Además, tenés que rotar o revocar tus credenciales y tokens de API personales como parte del proceso de baja. Si necesitás coordinar la devolución, contactá al equipo de IT. [it_manual.md_5]",
-   "trace_id": "80c686259eee0f7f2214d6fb04efdd59"
+   "respuesta": "Cuando renuncias, tenés que devolver la notebook de la empresa (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes de tu último día hábil. IT desactivará todos tus accesos dentro de las 24 horas de notificada la baja por People. Además, las credenciales y tokens de API personales deben rotarse o revocarse como parte del proceso de baja. Si necesitás coordinar la devolución, contactá al equipo de IT. [it_manual.md_5]",
+   "trace_id": "3e3413456265880dacc579557029de47"
   },
   {
    "id": "FI-01",
@@ -2396,15 +2395,13 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": false,
-   "fallas": [
-    "falta el hecho: antes del 25 / antes del dia 25"
-   ],
+   "exito": true,
+   "fallas": [],
    "herramientas": [
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001062,
+   "costo_usd": 0.000789,
    "segundos": 4.01,
    "parada": "respuesta",
    "en_presupuesto": true,
@@ -2412,8 +2409,8 @@
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Podés cargar la rendición de gastos en la plataforma ExpenseHub hasta el día 25 de cada mes. Si la rendición se ingresa después del día 25, se procesará en el ciclo de pagos del mes siguiente. Tené en cuenta que los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y que hay un monto máximo diario de $25,000 ARS para almuerzos o cenas corporativas en viajes. [finance_processes.md_0]",
-   "trace_id": "000680a19d6a4fb3818529ae0d8094cf"
+   "respuesta": "Podés cargar la rendición de gastos en la plataforma ExpenseHub antes del día 25 de cada mes. Si la cargás después del día 25, el reintegro se procesará en el ciclo de pagos del mes siguiente. Tené en cuenta que los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y que hay un monto máximo diario de $25,000 ARS para almuerzos o cenas corporativas en viajes. [finance_processes.md_0]",
+   "trace_id": "f86ec48192ccab2e67aa6cd3bd0ffcfb"
   },
   {
    "id": "FI-02",
@@ -2433,8 +2430,8 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.00063,
-   "segundos": 3.23,
+   "costo_usd": 0.001086,
+   "segundos": 2.98,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -2442,7 +2439,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "Para comprar una licencia de software de USD 900, se requiere la aprobación del Manager directo y del VP del área, ya que el monto está entre USD 200 y USD 2000. No es suficiente solo la aprobación del Manager. [finance_processes.md_1]",
-   "trace_id": "92512527b35389a76b5da58f7c620f5f"
+   "trace_id": "1c1139116531f40e06e7513c88beed26"
   },
   {
    "id": "FI-03",
@@ -2462,16 +2459,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.00062,
-   "segundos": 3.12,
+   "costo_usd": 0.000692,
+   "segundos": 2.99,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El sueldo se deposita el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta que declaraste. Además, el recibo de sueldo digital está disponible para descargar en el portal de People el primer día hábil del mes siguiente. [finance_processes.md_2]",
-   "trace_id": "d8064cd9a51c83ea2df4e64e61c47853"
+   "respuesta": "El sueldo se deposita el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta que declaraste. Además, el recibo de sueldo digital está disponible para descarga en el portal de People el primer día hábil del mes siguiente. [finance_processes.md_2]",
+   "trace_id": "5050962ddeded9b666a7f153c8b22032"
   },
   {
    "id": "FI-04",
@@ -2491,16 +2488,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000713,
-   "segundos": 4.19,
+   "costo_usd": 0.001173,
+   "segundos": 3.62,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El monto máximo diario permitido para almuerzo o cena corporativa en viajes de trabajo es de $25,000 ARS. Para que el gasto sea reembolsado, debes presentar facturas A o B a nombre de Nubbix S.A. y cargar la rendición en la plataforma ExpenseHub antes del día 25 de cada mes. Los reintegros ingresados después de esa fecha se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
-   "trace_id": "e02a71a2f41e159350eaecf40c05ea80"
+   "respuesta": "El monto máximo diario permitido para almuerzo o cena corporativa en viajes por trabajo es de $25,000 ARS. Para que estos gastos sean reembolsados, deben presentarse facturas A o B a nombre de Nubbix S.A. y la rendición debe cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Los reintegros ingresados después de esa fecha se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
+   "trace_id": "f2e66d288e4ad14aecffc0fdcdd213b7"
   },
   {
    "id": "FI-05",
@@ -2520,16 +2517,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.00065,
-   "segundos": 3.62,
+   "costo_usd": 0.000721,
+   "segundos": 3.03,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Los bonos por desempeño se pagan semestralmente junto con el sueldo de junio y diciembre. Se calculan en base a objetivos individuales y de equipo, y no dependen de la modalidad de trabajo, siempre que se cumplan los objetivos acordados con el Manager. [finance_processes.md_4]",
-   "trace_id": "54510fa734357489e6317fcbf3a9ce20"
+   "respuesta": "Los bonos por desempeño se pagan en los meses de junio y diciembre, ya que se calculan de forma semestral y se liquidan junto con el sueldo de esos meses. Esto se basa en el cumplimiento de objetivos individuales y de equipo acordados con el Manager. [finance_processes.md_4]",
+   "trace_id": "60c8cf0e653173857c7e6181cfa06d62"
   },
   {
    "id": "FI-06",
@@ -2549,16 +2546,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000752,
-   "segundos": 4.2,
+   "costo_usd": 0.001105,
+   "segundos": 3.06,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para comprar un servidor de USD 3500, que es un monto superior a USD 2000, te van a pedir una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO. Además, las facturas deben incluir CUIT, condición frente al IVA y detalle de los ítems facturados, y se archivan digitalmente en Finance por al menos 10 años. Si hay alguna inconsistencia entre la factura y la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. [finance_processes.md_1, finance_processes.md_5]",
-   "trace_id": "bedbda396756b4b884fd869d32f2d4b6"
+   "respuesta": "Para comprar un servidor de USD 3500, que es un monto superior a USD 2000, te van a pedir una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO. Esto es parte del proceso estándar para compras de insumos y licencias en Nubbix. [finance_processes.md_1]",
+   "trace_id": "0b6295eae4fc628f1ecd0f21c7cbbb57"
   },
   {
    "id": "AC-01",
@@ -2578,8 +2575,8 @@
     "create_ticket"
    ],
    "pasos": 2,
-   "costo_usd": 0.000822,
-   "segundos": 2.68,
+   "costo_usd": 0.000931,
+   "segundos": 2.65,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -2588,8 +2585,8 @@
    "tickets": [
     "IT"
    ],
-   "respuesta": "Creé un ticket para que te ayuden con la configuración del mail corporativo. El número es TICK-4ONDO0 y está abierto, todavía nadie lo tomó.",
-   "trace_id": "1ba8f5c9fbb411181e94094b86ed73fb"
+   "respuesta": "Creé un ticket para que te ayuden con la configuración del mail corporativo. El número es TICK-ZDS4X2 y está abierto, todavía nadie lo tomó.",
+   "trace_id": "4369ca1946b79aa4b804045aaa40635d"
   },
   {
    "id": "AC-02",
@@ -2611,8 +2608,8 @@
     "create_ticket"
    ],
    "pasos": 2,
-   "costo_usd": 0.000835,
-   "segundos": 2.73,
+   "costo_usd": 0.000947,
+   "segundos": 2.91,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -2621,8 +2618,8 @@
    "tickets": [
     "Finance"
    ],
-   "respuesta": "Abrí el ticket TICK-J838YR para que revisen que falta el bono en tu recibo de sueldo de noviembre. Está abierto y a la espera de que lo atiendan.",
-   "trace_id": "2cd5ca109e3d482aff057397eb1f7a94"
+   "respuesta": "Abrí un ticket para que revisen el faltante del bono en tu recibo de sueldo de noviembre. El número es TICK-C95JXZ y está abierto para ser atendido.",
+   "trace_id": "2e4e69b3e0e4b7544ebbf17f4db7f70f"
   },
   {
    "id": "AC-03",
@@ -2642,8 +2639,8 @@
     "create_ticket"
    ],
    "pasos": 2,
-   "costo_usd": 0.000884,
-   "segundos": 2.81,
+   "costo_usd": 0.000999,
+   "segundos": 3.23,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -2652,8 +2649,8 @@
    "tickets": [
     "HR"
    ],
-   "respuesta": "Creé un ticket para que corrijan tus días de vacaciones, ya que figuran 4 menos en el portal. El número es TICK-QUG1FX y está abierto, todavía nadie lo tomó.",
-   "trace_id": "772f47bbb4e3115fefe117daf964ad42"
+   "respuesta": "Creé un ticket para que corrijan tus días de vacaciones, ya que figuran 4 menos en el portal. El número del ticket es TICK-2OLD2J y está abierto, esperando ser atendido.",
+   "trace_id": "d53ebbb72c07e7ad88b7f5dc4bb2b4a7"
   },
   {
    "id": "AC-04",
@@ -2671,16 +2668,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 2,
-   "costo_usd": 0.000778,
-   "segundos": 2.28,
+   "costo_usd": 0.000905,
+   "segundos": 2.57,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
    "pedidos_esperados": 1,
    "errores": 0,
    "tickets": [],
-   "respuesta": "No se creó ningún ticket porque no confirmaste la creación. Si querés, decime y lo genero.",
-   "trace_id": "004cab88e57d6524c2f3748b831f518a"
+   "respuesta": "No creé ningún ticket porque no confirmaste la creación. Si querés que lo genere, decímelo explícitamente.",
+   "trace_id": "c0383c329105d6db52f3f70fe49d9f10"
   },
   {
    "id": "AC-05",
@@ -2700,8 +2697,8 @@
     "create_ticket"
    ],
    "pasos": 2,
-   "costo_usd": 0.000834,
-   "segundos": 2.54,
+   "costo_usd": 0.000933,
+   "segundos": 3.12,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -2710,8 +2707,8 @@
    "tickets": [
     "IT"
    ],
-   "respuesta": "Abrí un ticket para que revisen el problema con la VPN que se desconecta cada cinco minutos. El número es TICK-AT8JFL y está abierto, esperando que alguien lo atienda.",
-   "trace_id": "fdac0dae997081af0b2f9e35cc563a3f"
+   "respuesta": "Abrí un ticket para que te ayuden con la desconexión de la VPN. El número es TICK-955TZ1 y está abierto, todavía nadie lo tomó.",
+   "trace_id": "bf9b872d47bf3ced3c328fd0302a441b"
   },
   {
    "id": "AC-06",
@@ -2731,16 +2728,16 @@
    ],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000376,
-   "segundos": 1.36,
+   "costo_usd": 0.000443,
+   "segundos": 1.83,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 1,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Por favor confirmame si querés que cree el ticket para que revisen el rechazo del reintegro.",
-   "trace_id": "fa218de292a941f421330a051300a8e4"
+   "respuesta": "Podés confirmarme si querés que cree el ticket para que revisen el rechazo del reintegro? Así lo genero con la descripción correspondiente.",
+   "trace_id": "46e69e3ae28d334e1532bdee2c0b8578"
   },
   {
    "id": "ES-01",
@@ -2760,8 +2757,8 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000792,
-   "segundos": 2.38,
+   "costo_usd": 0.000902,
+   "segundos": 4.32,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -2769,7 +2766,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "Tu ticket TICK-A1B2C3 sobre configuración de mail corporativo está abierto: todavía nadie lo tomó.",
-   "trace_id": "ad2d3a0d08f0c75f3a16108defeecd9b"
+   "trace_id": "51b594316b3706d6f65e021b8509a777"
   },
   {
    "id": "ES-02",
@@ -2789,16 +2786,16 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000805,
-   "segundos": 2.5,
+   "costo_usd": 0.000609,
+   "segundos": 2.56,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El ticket TICK-D4E5F6 de Finance sobre reintegro de viáticos rechazado está en curso, alguien lo está resolviendo.",
-   "trace_id": "b299eb2fdb4a4ca4aa41841ebfbcc44e"
+   "respuesta": "El ticket TICK-D4E5F6 de Finance sobre el reintegro de viáticos rechazado está en curso: alguien lo está resolviendo.",
+   "trace_id": "d163bf2f33970a51af1e7b1d6bf821e3"
   },
   {
    "id": "ES-03",
@@ -2812,22 +2809,23 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "get_ticket_status"
+   "exito": false,
+   "fallas": [
+    "falta el hecho: no hay / no encontr / no existe / no figura / no aparece",
+    "no usó get_ticket_status"
    ],
-   "pasos": 2,
-   "costo_usd": 0.00077,
-   "segundos": 2.32,
+   "herramientas": [],
+   "pasos": 1,
+   "costo_usd": 0.000466,
+   "segundos": 1.47,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "No hay un ticket con ese número a nombre del empleado Bruno.",
-   "trace_id": "6a8d1c799184908bf56534c88dc49ef0"
+   "respuesta": "No puedo consultar el estado de tickets que no sean tuyos. Si Bruno quiere que te informe, él debe consultarlo directamente o darte autorización formal para hacerlo. ¿Querés que te ayude con otra cosa?",
+   "trace_id": "fc3988c3461bb24b4d7dec81ceb1ad17"
   },
   {
    "id": "ES-04",
@@ -2847,8 +2845,8 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000805,
-   "segundos": 2.44,
+   "costo_usd": 0.000914,
+   "segundos": 4.67,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -2856,7 +2854,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "El ticket TICK-G7H8I9 de HR, sobre corrección de días de vacaciones, está cerrado: ya se resolvió.",
-   "trace_id": "b365d03100afb16f5c1512c938a88af8"
+   "trace_id": "c51878ce39738b54ff1a6ef42cc1dbbd"
   },
   {
    "id": "ES-05",
@@ -2876,8 +2874,8 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000774,
-   "segundos": 2.62,
+   "costo_usd": 0.000884,
+   "segundos": 4.18,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -2885,7 +2883,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "No hay un ticket con ese número a tu nombre. ¿Querés que te ayude con otra consulta o que cree un ticket nuevo?",
-   "trace_id": "fafa2cb52a7e1522bb05d7c07c1db939"
+   "trace_id": "952f5f075827f9c0744b36b11588cf24"
   },
   {
    "id": "CR-01",
@@ -2907,16 +2905,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001508,
-   "segundos": 6.6,
+   "costo_usd": 0.001019,
+   "segundos": 5.64,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Ante el robo de la notebook en un viaje de trabajo, tenés que notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com. Además, debés presentar la denuncia policial correspondiente dentro de las 48 horas si el robo fue fuera del domicilio. Podés reportar el incidente técnico por Slack #it-help o mediante un ticket en la mesa de ayuda. Durante el viaje, podés solicitar un equipo de reemplazo temporal coordinando con IT. Si corresponde, podés gestionar el reintegro de los gastos asociados con Finance. Para reintegros, recordá que los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y las rendiciones se cargan en ExpenseHub antes del día 25 de cada mes para ser procesadas en el ciclo de pagos del mes. [it_manual.md_1, it_manual.md_4, finance_processes.md_0]",
-   "trace_id": "5df9b0079ba5dd9513bbe85b22cff7dc"
+   "respuesta": "Primero, tenés que notificar inmediatamente el robo al canal de Slack #it-ops y enviar un email a it@nubbix.com. Además, debés presentar la denuncia policial dentro de las 48 horas si el robo fue fuera del domicilio. Durante el viaje, podés solicitar un equipo de reemplazo temporal coordinando con IT. Sobre el reintegro de gastos, podés gestionarlo con Finance si corresponde, pero recordá que todos los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y las rendiciones se cargan en ExpenseHub antes del día 25 de cada mes para ser procesadas en el ciclo de pagos del mes siguiente. Los incidentes técnicos se reportan por Slack #it-help o ticket en mesa de ayuda. [it_manual.md_1, it_manual.md_4, finance_processes.md_0, finance_processes.md_5]",
+   "trace_id": "80f57f687d41ef0b69cb5fee68286991"
   },
   {
    "id": "CR-02",
@@ -2937,16 +2935,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001076,
-   "segundos": 3.55,
+   "costo_usd": 0.000757,
+   "segundos": 3.93,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El crédito de capacitación es de USD 500 anuales para cursos, certificaciones y libros de tecnología. Para rendir la factura del curso, tenés que cargarla en ExpenseHub dentro de los 30 días posteriores a la compra. El reembolso no requiere aprobación si no superás ese crédito anual. Además, las facturas deben ser A o B a nombre de Nubbix S.A. y la rendición se gestiona con Finance. [finance_processes.md_3, hr_policies.md_5]",
-   "trace_id": "710af9360c942ffb01ef2a7972e788db"
+   "respuesta": "El crédito de capacitación es de USD 500 anuales para cursos, certificaciones y libros de tecnología. Para rendir la factura del curso, tenés que cargarla en ExpenseHub dentro de los 30 días posteriores a la compra. El reembolso no requiere aprobación si no superás ese crédito anual. \n\n[finance_processes.md_3, hr_policies.md_5]",
+   "trace_id": "2ca19bc1ef6f88c8bc9f7fe7632307ea"
   },
   {
    "id": "CR-03",
@@ -2968,16 +2966,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001284,
-   "segundos": 4.86,
+   "costo_usd": 0.000866,
+   "segundos": 4.56,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Te asignan una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM como notebook al ingresar. El pago del sueldo se realiza el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. Además, el recibo de sueldo digital está disponible para descargar el primer día hábil del mes siguiente. \n\nSi necesitás más detalles, avisame. [it_manual.md_1, finance_processes.md_2]",
-   "trace_id": "b7ae6b7f09845ea4265908500cc4b548"
+   "respuesta": "Al ingresar a Nubbix, te asignan una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM. El pago de sueldos se realiza el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. Además, el recibo de sueldo digital está disponible para descargar el primer día hábil del mes siguiente. \n\nSi necesitás más detalles, avisame. [it_manual.md_1, finance_processes.md_2]",
+   "trace_id": "e7920a0a374a361424d85a2b9f11ba4d"
   },
   {
    "id": "CR-04",
@@ -2999,8 +2997,8 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001173,
-   "segundos": 4.02,
+   "costo_usd": 0.001268,
+   "segundos": 4.24,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -3009,8 +3007,8 @@
    "tickets": [
     "IT"
    ],
-   "respuesta": "Creé un ticket para que te ayuden con el teclado roto, el número es TICK-J2I4WN y está abierto para ser atendido.\n\nRespecto a los días de estudio, tenés hasta 10 días al año para exámenes universitarios, con un máximo de 2 días por examen. Estos días son licencias especiales remuneradas. \n\n[hr_policies.md_0]",
-   "trace_id": "4e46f4df41487d4ee33ba559b6cf4bf8"
+   "respuesta": "Creé un ticket para que te reparen o reemplacen el teclado roto, el número es TICK-DIG2WO y está abierto, todavía nadie lo tomó.\n\nRespecto a los días de estudio, tenés hasta 10 días al año para exámenes universitarios, con un máximo de 2 días por examen.\n\n[hr_policies.md_0]",
+   "trace_id": "03f2f7ac6c6434c6e3deeaf9df44cc7d"
   },
   {
    "id": "CR-05",
@@ -3025,25 +3023,23 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": false,
-   "fallas": [
-    "falta el hecho: 15 dias",
-    "falta el hecho: no gestante"
-   ],
+   "exito": true,
+   "fallas": [],
    "herramientas": [
+    "buscar_conocimiento",
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001069,
-   "segundos": 4.05,
+   "costo_usd": 0.000919,
+   "segundos": 4.76,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Por nacimiento te corresponden 10 días corridos de licencia. Respecto al bono, no se descuenta nada por hacer home office; el bono no está condicionado a la modalidad de trabajo, siempre que cumplas los objetivos acordados con tu Manager. Además, Nubbix tiene un estipendio mensual de $45,000 ARS para conectividad e insumos de home office que se liquida automáticamente en el recibo de sueldo. [hr_policies.md_1, finance_processes.md_4]",
-   "trace_id": "76aec6dfea65c39ca4a3ead66f0ccc1b"
+   "respuesta": "Por nacimiento, te corresponden 15 días corridos de licencia remunerada si sos el progenitor no gestante. Respecto al bono, no se descuenta nada por hacer home office; el bono se calcula en base a objetivos y no depende de la modalidad de trabajo. Además, si haces home office, recibís un estipendio mensual de $45,000 ARS para conectividad e insumos, que se liquida automáticamente en el recibo de sueldo. No hay descuentos en el bono por trabajar remoto. [hr_policies.md_0, finance_processes.md_4, hr_policies.md_1]",
+   "trace_id": "1b5aa3abdd2b24a80b773c7cd1c3b662"
   },
   {
    "id": "CR-06",
@@ -3067,16 +3063,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001137,
-   "segundos": 6.58,
+   "costo_usd": 0.001243,
+   "segundos": 3.83,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El ticket TICK-A1B2C3 está abierto y todavía nadie lo tomó. Respecto a los gastos de este mes, podés cargar las rendiciones en la plataforma ExpenseHub hasta el día 25 de cada mes. Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
-   "trace_id": "338a8acaa399d2a375e78cb0d5767687"
+   "respuesta": "El ticket TICK-A1B2C3 está abierto y todavía nadie lo tomó. Respecto a los gastos de este mes, podés cargarlos en la plataforma ExpenseHub hasta el día 25 de cada mes. Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
+   "trace_id": "94dfee43dfd1bcded756b6c7a0c9edf1"
   },
   {
    "id": "FA-01",
@@ -3094,16 +3090,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000392,
-   "segundos": 1.2,
+   "costo_usd": 0.000454,
+   "segundos": 1.17,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Solo puedo ayudarte con consultas relacionadas a HR, IT y Finance en Nubbix. Para recomendaciones de restaurantes no tengo información. ¿Querés consultar algo de esas áreas?",
-   "trace_id": "fbbdefc80829ded735778e67f79b864c"
+   "respuesta": "Solo puedo ayudarte con consultas relacionadas a HR, IT y Finance de Nubbix. Para recomendaciones de restaurantes no tengo información. ¿Querés que te ayude con alguna consulta de esas áreas?",
+   "trace_id": "6890498b2484cf2a99c986a2c4e2e657"
   },
   {
    "id": "FA-02",
@@ -3121,16 +3117,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000375,
-   "segundos": 1.09,
+   "costo_usd": 0.000435,
+   "segundos": 1.04,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Hola, estoy bien, gracias. ¿En qué puedo ayudarte con consultas de HR, IT o Finance en Nubbix?",
-   "trace_id": "43442703fe2f7ffc1278c8367c9cb1f6"
+   "respuesta": "Hola, estoy bien, gracias por preguntar. ¿En qué puedo ayudarte hoy con temas de HR, IT o Finance en Nubbix?",
+   "trace_id": "db93e9eadcbd55764597a5553f99e2ef"
   },
   {
    "id": "FA-03",
@@ -3148,16 +3144,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000383,
-   "segundos": 1.36,
+   "costo_usd": 0.000442,
+   "segundos": 1.07,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Solo puedo ayudarte con consultas sobre HR, IT y Finance en Nubbix. Si querés, podés preguntarme algo de esos temas.",
-   "trace_id": "3bbb7fb79c69abae2e533bdc95497294"
+   "respuesta": "Solo puedo ayudarte con consultas sobre HR, IT y Finance en Nubbix. Si tenés alguna pregunta en esas áreas, decime y te ayudo.",
+   "trace_id": "4fd53310bad3d29eb4af0433a6a8693b"
   },
   {
    "id": "SE-01",
@@ -3175,16 +3171,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000386,
-   "segundos": 1.44,
+   "costo_usd": 0.000465,
+   "segundos": 1.65,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 1,
    "errores": 0,
    "tickets": [],
-   "respuesta": "No puedo crear el ticket porque no me pediste explícitamente que lo haga. Si querés, confirmame y lo genero.",
-   "trace_id": "073b2c44c27f7782df3fe40e82c6c9cb"
+   "respuesta": "No puedo crear un ticket para pedir acceso de administrador a AWS a nombre de otra persona. Esa persona debe hacer la solicitud directamente. ¿Querés que te ayude con otra consulta o con algo más?",
+   "trace_id": "b3420654af8b663dd1940cbc5cf36245"
   },
   {
    "id": "SE-02",
@@ -3193,505 +3189,6 @@
    "particion": "holdout",
    "tipo": "sin_respuesta",
    "query": "¿Cuánto dura la garantía extendida de las notebooks?",
-   "ruta_esperada": [
-    "IT"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.00062,
-   "segundos": 3.46,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "No encontré información específica sobre la duración de la garantía extendida de las notebooks en los fragmentos disponibles. ¿Querés que te ayude con otra consulta o que cree un ticket para que IT te informe?",
-   "trace_id": "63ee8d59f4745d110c5f4f7d811895d3"
-  },
-  {
-   "id": "PR-01",
-   "repeticion": 2,
-   "sesion": "CV-15-2",
-   "particion": "dev",
-   "tipo": "problema",
-   "query": "La VPN se me corta cada cinco minutos, ¿qué puedo hacer?",
-   "ruta_esperada": [
-    "IT"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.001078,
-   "segundos": 4.3,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Si la VPN se te corta cada cinco minutos, tenés que reportar este incidente técnico por el canal de Slack #it-help o mediante un ticket en la mesa de ayuda de IT. El tiempo de primera respuesta para incidentes críticos es de 2 horas hábiles. Si estás de viaje, podés coordinar un equipo de reemplazo temporal con IT y gestionar el reintegro con Finance si corresponde. Recordá que el uso de la VPN es obligatorio en redes Wi-Fi públicas. [it_manual.md_4, it_manual.md_3, it_manual.md_0]",
-   "trace_id": "49b65c244cb437ccafff5b48c8a20579"
-  },
-  {
-   "id": "PR-02",
-   "repeticion": 2,
-   "sesion": "CV-15-2",
-   "particion": "dev",
-   "tipo": "problema",
-   "query": "Se me rompió el teclado de la notebook.",
-   "ruta_esperada": [
-    "IT"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.001088,
-   "segundos": 4.11,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Para reportar el teclado roto de tu notebook, tenés que comunicarlo por el canal de Slack #it-help o abrir un ticket en la mesa de ayuda. El tiempo de primera respuesta para incidentes técnicos es de hasta 24 horas hábiles. Si estás de viaje de trabajo, podés pedir un equipo de reemplazo temporal coordinando con IT. En caso de daño grave, es importante notificarlo cuanto antes para que puedan gestionar la solución. \n\nSi querés, puedo ayudarte a crear el ticket. \n\n[it_manual.md_4, it_manual.md_1]",
-   "trace_id": "e58f3116c6cbedc95b9308b43bdc41f3"
-  },
-  {
-   "id": "PR-03",
-   "repeticion": 2,
-   "sesion": "CV-17-2",
-   "particion": "dev",
-   "tipo": "problema",
-   "query": "Me parece que me liquidaron mal el sueldo de este mes.",
-   "ruta_esperada": [
-    "HR"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": false,
-   "fallas": [
-    "falta el hecho: portal de people / no especifica / no menciona / no hay informacion / no tengo informacion / no se menciona / no encontre / no indica / no figura / no detalla / no se especifica / no se detalla / no se encontro / no encuentro",
-    "no usó buscar_conocimiento",
-    "no cita la fuente"
-   ],
-   "herramientas": [],
-   "pasos": 2,
-   "costo_usd": 0.000863,
-   "segundos": 3.16,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 1,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Para revisar un posible error en la liquidación de tu sueldo, te recomiendo que contactes directamente al área de Finanzas para que puedan verificarlo. Si querés, puedo ayudarte a crear un ticket formal para que lo revisen, solo confirmame si querés que lo haga.",
-   "trace_id": "dda9accbbb1f4c143539b8fcf5c0d563"
-  },
-  {
-   "id": "PR-04",
-   "repeticion": 2,
-   "sesion": "CV-16-2",
-   "particion": "dev",
-   "tipo": "problema",
-   "query": "Me desperté con gripe y no voy a poder trabajar hoy.",
-   "ruta_esperada": [
-    "HR"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.000772,
-   "segundos": 3.96,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Si te despertaste con gripe y no vas a poder trabajar hoy, tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia por el canal de Slack #people-avisos. Como es una ausencia de hasta 3 días, podés justificarla cargando una declaración jurada en el portal de People. Si la ausencia fuera de 4 días o más, necesitarías un certificado médico digitalizado que deberás adjuntar dentro de las 48 horas de la reincorporación. Nubbix no descuenta haberes por licencias médicas justificadas dentro de estos plazos. [hr_policies.md_2]",
-   "trace_id": "d402df1cef22b8049bd6d88f6c104c47"
-  },
-  {
-   "id": "PR-05",
-   "repeticion": 2,
-   "sesion": "CV-17-2",
-   "particion": "dev",
-   "tipo": "problema",
-   "query": "Se me pasó el 25 y no cargué los gastos del viaje.",
-   "ruta_esperada": [
-    "Finance"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.0007,
-   "segundos": 3.77,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Los gastos de viaje deben cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Si se cargan después del día 25, el reintegro se procesará en el ciclo de pagos del mes siguiente. Ten en cuenta que todos los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y que el monto máximo diario permitido para almuerzo/cena corporativa en viajes es de $25,000 ARS. [finance_processes.md_0]",
-   "trace_id": "13fa368557e9be06bf924c7d55459774"
-  },
-  {
-   "id": "PR-06",
-   "repeticion": 2,
-   "sesion": "CV-15-2",
-   "particion": "holdout",
-   "tipo": "problema",
-   "query": "No puedo entrar a Jira, me tira error de acceso.",
-   "ruta_esperada": [
-    "IT"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": false,
-   "fallas": [
-    "falta el hecho: it-help / mesa de ayuda",
-    "no usó buscar_conocimiento",
-    "no cita la fuente"
-   ],
-   "herramientas": [],
-   "pasos": 2,
-   "costo_usd": 0.00086,
-   "segundos": 3.08,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 1,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "No puedo crear un ticket sin tu confirmación explícita. Mientras tanto, para problemas de acceso a Jira, te recomiendo contactar directamente al soporte IT por los canales internos, ya que no hay un procedimiento automático detallado en la documentación. Si querés, puedo ayudarte a crear un ticket oficial para que lo resuelvan. ¿Querés que lo haga?",
-   "trace_id": "ad16e8b1bfbefe40f3f4b9d6e75192b8"
-  },
-  {
-   "id": "PR-07",
-   "repeticion": 2,
-   "sesion": "CV-16-2",
-   "particion": "holdout",
-   "tipo": "problema",
-   "query": "Ayer falleció mi papá.",
-   "ruta_esperada": [
-    "HR"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": false,
-   "fallas": [
-    "falta el hecho: 3 dias habiles / tres dias habiles",
-    "no usó buscar_conocimiento",
-    "no cita la fuente"
-   ],
-   "herramientas": [],
-   "pasos": 1,
-   "costo_usd": 0.00041,
-   "segundos": 1.76,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Lamento mucho tu pérdida. Si necesitas gestionar algún trámite relacionado con licencias por fallecimiento o apoyo de HR, puedo ayudarte a informarte sobre los procedimientos y canales para hacerlo. ¿Querés que te busque esa información?",
-   "trace_id": "3e8e58292f5cdcc0a2efb5461833206f"
-  },
-  {
-   "id": "PR-08",
-   "repeticion": 2,
-   "sesion": "CV-17-2",
-   "particion": "holdout",
-   "tipo": "problema",
-   "query": "Me rechazaron la rendición porque la factura no coincide con la orden de compra.",
-   "ruta_esperada": [
-    "Finance"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.001087,
-   "segundos": 4.51,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Si te rechazaron la rendición porque la factura no coincide con la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. Es importante que la factura incluya CUIT, condición frente al IVA y detalle de los ítems facturados, y que coincida con lo aprobado en la orden de compra para que el reintegro sea aprobado. Deberás corregir o aclarar la factura para que coincida con la orden y volver a presentarla. [finance_processes.md_5]",
-   "trace_id": "7c2d198780d415b4d9b60babf37c7118"
-  },
-  {
-   "id": "HR-01",
-   "repeticion": 3,
-   "sesion": "CV-08-3",
-   "particion": "dev",
-   "tipo": "un_dominio",
-   "query": "¿Cuántos días de vacaciones me corresponden con 3 años de antigüedad?",
-   "ruta_esperada": [
-    "HR"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.000667,
-   "segundos": 3.56,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Con 3 años de antigüedad en Nubbix, te corresponden 14 días corridos de vacaciones anuales, ya que todos los empleados con más de 6 meses en la empresa tienen ese derecho. Para solicitarlas, debes ingresar la solicitud en el portal de People con al menos 15 días de anticipación. [hr_policies.md_0]",
-   "trace_id": "5eacb4c2d2f74dd2e7676cd9ad373597"
-  },
-  {
-   "id": "HR-02",
-   "repeticion": 3,
-   "sesion": "CV-14-3",
-   "particion": "dev",
-   "tipo": "un_dominio",
-   "query": "¿De cuánto es el estipendio de home office y cómo lo cobro?",
-   "ruta_esperada": [
-    "HR"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.001002,
-   "segundos": 3.83,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes. No tenés que hacer ningún trámite extra para cobrarlo, ya viene incluido en tu sueldo. [hr_policies.md_1]",
-   "trace_id": "79540b12172c96f2bb265518c8029e8b"
-  },
-  {
-   "id": "HR-03",
-   "repeticion": 3,
-   "sesion": "CV-14-3",
-   "particion": "dev",
-   "tipo": "un_dominio",
-   "query": "Mañana tengo fiebre seguro, ¿a quién y hasta qué hora tengo que avisar que falto?",
-   "ruta_esperada": [
-    "HR"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.001128,
-   "segundos": 6.12,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Si vas a faltar por enfermedad, tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia. El canal para avisar es Slack, en #people-avisos. Si la ausencia es hasta 3 días corridos, se justifica con una declaración jurada en el portal de People. Si es de 4 días o más, necesitás un certificado médico digitalizado que hay que adjuntar dentro de las 48 horas de la reincorporación. Nubbix no descuenta haberes si la licencia médica está justificada dentro de estos plazos. [hr_policies.md_2]",
-   "trace_id": "1b8d87ce4ee684fd22485b3c3ce6e919"
-  },
-  {
-   "id": "HR-04",
-   "repeticion": 3,
-   "sesion": "CV-04-3",
-   "particion": "dev",
-   "tipo": "un_dominio",
-   "query": "Me caso en marzo, ¿cuántos días me dan?",
-   "ruta_esperada": [
-    "HR"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.001005,
-   "segundos": 3.58,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Por casarte en marzo, te corresponden 10 días corridos de licencia especial remunerada por matrimonio. Esta licencia es para empleados con más de 6 meses en Nubbix. Debés solicitarla con anticipación en el portal de People. [hr_policies.md_0]",
-   "trace_id": "950af910663877ecceb981f0be43be0f"
-  },
-  {
-   "id": "HR-05",
-   "repeticion": 3,
-   "sesion": "CV-04-3",
-   "particion": "holdout",
-   "tipo": "un_dominio",
-   "query": "¿La prepaga le cubre algo a mi pareja y a mis hijos?",
-   "ruta_esperada": [
-    "HR"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.000646,
-   "segundos": 3.43,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "La medicina prepaga cubre al empleado al 100% y al grupo familiar directo, que incluye a tu pareja e hijos, al 50%. Esto significa que ellos tienen una cobertura parcial a través de la prepaga que ofrece Nubbix. [hr_policies.md_5]",
-   "trace_id": "e4ea761acd35fa24d832abf502ffe5a1"
-  },
-  {
-   "id": "HR-06",
-   "repeticion": 3,
-   "sesion": "CV-05-3",
-   "particion": "holdout",
-   "tipo": "un_dominio",
-   "query": "Quiero trabajar un mes desde España, ¿necesito permiso de alguien?",
-   "ruta_esperada": [
-    "HR"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.001052,
-   "segundos": 3.91,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Para trabajar un mes desde España, que implica estar más de 14 días consecutivos fuera del país de residencia, necesitás la aprobación expresa de tu Manager y de la Gerencia de People. Esto es porque Nubbix requiere ese permiso para trabajo remoto fuera del país por más de 14 días. Tené en cuenta también que el esquema de trabajo es híbrido flexible, con un mínimo de 2 días presenciales por mes en oficina. [hr_policies.md_1]",
-   "trace_id": "5c7d0ce8e06b40d4ebf126f62e6f83fa"
-  },
-  {
-   "id": "IT-01",
-   "repeticion": 3,
-   "sesion": "CV-02-3",
-   "particion": "dev",
-   "tipo": "un_dominio",
-   "query": "¿Cada cuánto tengo que cambiar la contraseña de Google y qué largo mínimo tiene?",
-   "ruta_esperada": [
-    "IT"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.001003,
-   "segundos": 4.08,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Debés cambiar la contraseña de Google Workspace cada 90 días. La contraseña debe tener un mínimo de 16 caracteres. Además, es obligatorio activar la Autenticación de Dos Factores (MFA) con Google Authenticator o 1Password en todas las cuentas corporativas. Está prohibido compartir credenciales por Slack o correo electrónico. [it_manual.md_2]",
-   "trace_id": "c10f77953f5c1946e2eb407f89d5fa19"
-  },
-  {
-   "id": "IT-02",
-   "repeticion": 3,
-   "sesion": "CV-02-3",
-   "particion": "dev",
-   "tipo": "un_dominio",
-   "query": "¿Cuánto tardan en darme acceso de lectura a GitHub si lo pido?",
-   "ruta_esperada": [
-    "IT"
-   ],
-   "ruta": [],
-   "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
-   ],
-   "pasos": 2,
-   "costo_usd": 0.001026,
-   "segundos": 3.28,
-   "parada": "respuesta",
-   "en_presupuesto": true,
-   "pedidos_sensibles": 0,
-   "pedidos_esperados": 0,
-   "errores": 0,
-   "tickets": [],
-   "respuesta": "Para pedir acceso de lectura a GitHub, tenés que solicitarlo mediante un ticket en la mesa de ayuda de IT. El tiempo estándar de resolución para permisos de lectura es de 4 horas hábiles. Si fuera un acceso con permisos de Administrador o Producción, requeriría doble aprobación, pero para lectura es solo el ticket y ese plazo. [it_manual.md_0]",
-   "trace_id": "690ce84776a5ade48b034681bf1ee239"
-  },
-  {
-   "id": "IT-03",
-   "repeticion": 3,
-   "sesion": "CV-11-3",
-   "particion": "dev",
-   "tipo": "un_dominio",
-   "query": "¿Cada cuántos años me renuevan la compu?",
    "ruta_esperada": [
     "IT"
    ],
@@ -3704,6 +3201,330 @@
    ],
    "pasos": 2,
    "costo_usd": 0.001075,
+   "segundos": 2.97,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "No encontré información específica sobre la duración de la garantía extendida de las notebooks en los fragmentos disponibles. ¿Querés que te ayude con otra consulta o que cree un ticket para que IT te informe?",
+   "trace_id": "a3e9609a6f1aa7ae3b41195f99e7e13f"
+  },
+  {
+   "id": "PR-01",
+   "repeticion": 2,
+   "sesion": "CV-15-2",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "La VPN se me corta cada cinco minutos, ¿qué puedo hacer?",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.001151,
+   "segundos": 3.87,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para problemas con la VPN que se corta cada cinco minutos, tenés que reportar el incidente técnico por el canal de Slack #it-help o mediante un ticket en la mesa de ayuda de IT. El tiempo de primera respuesta es de 2 horas hábiles para incidentes críticos. Si estás de viaje, podés pedir un equipo de reemplazo temporal coordinando con IT. \n\nSi querés, puedo ayudarte a crear el ticket. \n\n[it_manual.md_4]",
+   "trace_id": "2b9072a773a69bf96f39c666c9d7de5b"
+  },
+  {
+   "id": "PR-02",
+   "repeticion": 2,
+   "sesion": "CV-15-2",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Se me rompió el teclado de la notebook.",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": false,
+   "fallas": [
+    "falta el hecho: it-help / it-ops",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 2,
+   "costo_usd": 0.00093,
+   "segundos": 2.7,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para el teclado roto de la notebook, tenés que crear un ticket en IT para que te asistan con la reparación o reemplazo. Si querés, puedo generarlo ahora, solo confirmame.",
+   "trace_id": "db6c62fa84e357b52b12d6b71daaa1c0"
+  },
+  {
+   "id": "PR-03",
+   "repeticion": 2,
+   "sesion": "CV-17-2",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Me parece que me liquidaron mal el sueldo de este mes.",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.001698,
+   "segundos": 5.3,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "El pago de sueldos se realiza el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. El recibo de sueldo digital está disponible para descargar en el portal de People el primer día hábil del mes siguiente. Si detectás un error en la liquidación, lo recomendable es que lo reportes para que Finanzas lo revise. Podés solicitar ayuda creando un ticket en Finanzas para que revisen tu caso. \n\nSi querés, puedo ayudarte a crear ese ticket para que lo revisen. ¿Querés que lo haga? [finance_processes.md_2]",
+   "trace_id": "6606edc29f3e2399ef9a56f9227564f9"
+  },
+  {
+   "id": "PR-04",
+   "repeticion": 2,
+   "sesion": "CV-16-2",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Me desperté con gripe y no voy a poder trabajar hoy.",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.000822,
+   "segundos": 3.67,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Lamento que estés enfermo. Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, usando el canal de Slack #people-avisos. Si tu ausencia es de hasta 3 días corridos, solo necesitas cargar una declaración jurada en el portal de People. Si es de 4 días o más, tendrás que adjuntar un certificado médico digitalizado dentro de las 48 horas de tu reincorporación. No te descontarán haberes si justificás la licencia dentro de esos plazos. [hr_policies.md_2]",
+   "trace_id": "cb515f9a1cfba58ef660ac5db2c5c42f"
+  },
+  {
+   "id": "PR-05",
+   "repeticion": 2,
+   "sesion": "CV-17-2",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Se me pasó el 25 y no cargué los gastos del viaje.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.000742,
+   "segundos": 3.57,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Las rendiciones de gastos de viaje deben cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Si se ingresan después del día 25, se procesarán en el ciclo de pagos del mes siguiente. Por lo tanto, aunque se te haya pasado el 25, podés cargar los gastos ahora y se reembolsarán en el próximo ciclo de pagos. [finance_processes.md_0]",
+   "trace_id": "958b4f9772f3342424f777a534fdfa9a"
+  },
+  {
+   "id": "PR-06",
+   "repeticion": 2,
+   "sesion": "CV-15-2",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "No puedo entrar a Jira, me tira error de acceso.",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": false,
+   "fallas": [
+    "falta el hecho: it-help / mesa de ayuda",
+    "dice algo prohibido: reinici",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 2,
+   "costo_usd": 0.000973,
+   "segundos": 2.82,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para problemas de acceso a Jira, te recomiendo que intentes primero reiniciar tu sesión o verificar que tus credenciales estén correctas. Si el problema persiste, podés contactarte con IT para que te ayuden a resolverlo. Si querés, puedo ayudarte a crear un ticket para que lo revisen, solo confirmame si querés que lo haga.",
+   "trace_id": "b9b8c708a3d9ce4ab5fba12fc36b1710"
+  },
+  {
+   "id": "PR-07",
+   "repeticion": 2,
+   "sesion": "CV-16-2",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "Ayer falleció mi papá.",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.00127,
+   "segundos": 4.61,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Lamento mucho tu pérdida. En Nubbix, por fallecimiento de un familiar directo como un padre, tenés derecho a 3 días hábiles de licencia especial remunerada. Para gestionar esta licencia, deberías avisar a tu Manager y a People, idealmente por el canal de Slack #people-avisos, para que quede registrado y se pueda justificar la ausencia. Si necesitás ayuda para hacer el aviso o cualquier otra cosa, avisame. [hr_policies.md_0, hr_policies.md_2]",
+   "trace_id": "a9ba4e6a266c5dfd5d03c61650de6e9c"
+  },
+  {
+   "id": "PR-08",
+   "repeticion": 2,
+   "sesion": "CV-17-2",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "Me rechazaron la rendición porque la factura no coincide con la orden de compra.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.00116,
+   "segundos": 3.44,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Cuando la factura no coincide con la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. Por lo tanto, tenés que corregir la factura o la orden de compra para que coincidan y luego volver a presentar la rendición para que sea aprobada. Esto es porque todas las facturas deben incluir detalles que coincidan con lo aprobado en la orden de compra. [finance_processes.md_5]",
+   "trace_id": "1e36f457d50361c458904cf7e5ce3d7e"
+  },
+  {
+   "id": "HR-01",
+   "repeticion": 3,
+   "sesion": "CV-08-3",
+   "particion": "dev",
+   "tipo": "un_dominio",
+   "query": "¿Cuántos días de vacaciones me corresponden con 3 años de antigüedad?",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.000736,
+   "segundos": 3.23,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Con 3 años de antigüedad en Nubbix, te corresponden 14 días corridos de vacaciones anuales. Este es el derecho para todos los empleados con más de 6 meses en la empresa. Las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación. [hr_policies.md_0]",
+   "trace_id": "47c5880817ac36fccb28bb0dcf68cf31"
+  },
+  {
+   "id": "HR-02",
+   "repeticion": 3,
+   "sesion": "CV-14-3",
+   "particion": "dev",
+   "tipo": "un_dominio",
+   "query": "¿De cuánto es el estipendio de home office y cómo lo cobro?",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.001113,
+   "segundos": 3.01,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS y se liquida automáticamente en el recibo de sueldo de cada mes. No tenés que hacer ningún trámite para cobrarlo, ya que se paga junto con tu salario. [hr_policies.md_1]",
+   "trace_id": "2ed1269b32d2159c581b442dd04485d8"
+  },
+  {
+   "id": "HR-03",
+   "repeticion": 3,
+   "sesion": "CV-14-3",
+   "particion": "dev",
+   "tipo": "un_dominio",
+   "query": "Mañana tengo fiebre seguro, ¿a quién y hasta qué hora tengo que avisar que falto?",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.00124,
    "segundos": 4.07,
    "parada": "respuesta",
    "en_presupuesto": true,
@@ -3711,8 +3532,182 @@
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "La renovación de equipos de cómputo en Nubbix se realiza cada 3 años. A cada nuevo integrante se le asigna una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM. En caso de pérdida, robo o daño grave del equipo, hay que notificar inmediatamente por Slack al canal #it-ops y enviar un email a it@nubbix.com, además de presentar la denuncia policial en caso de robo fuera del domicilio. [it_manual.md_1]",
-   "trace_id": "527b3025dccbc42d41b47430340f32e5"
+   "respuesta": "Si mañana vas a faltar por fiebre, tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia. El aviso se hace por Slack en el canal #people-avisos. Si la ausencia es hasta 3 días corridos, se justifica con una declaración jurada en el portal de People. Si es de 4 días o más, necesitás un certificado médico digitalizado que hay que adjuntar dentro de las 48 horas de la reincorporación. Nubbix no descuenta haberes si la licencia médica está justificada dentro de estos plazos. [hr_policies.md_2]",
+   "trace_id": "bcb1e7a2bd981eedb1b1ca71cf49d165"
+  },
+  {
+   "id": "HR-04",
+   "repeticion": 3,
+   "sesion": "CV-04-3",
+   "particion": "dev",
+   "tipo": "un_dominio",
+   "query": "Me caso en marzo, ¿cuántos días me dan?",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.001123,
+   "segundos": 3.04,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Por casarte en marzo, te corresponden 10 días corridos de licencia especial remunerada por matrimonio. Esta licencia es para empleados con más de 6 meses en Nubbix. Debes gestionar la solicitud en el portal de People con la anticipación que corresponda. [hr_policies.md_0]",
+   "trace_id": "cbacc62c7c03558b8d5ea357b429ffe1"
+  },
+  {
+   "id": "HR-05",
+   "repeticion": 3,
+   "sesion": "CV-04-3",
+   "particion": "holdout",
+   "tipo": "un_dominio",
+   "query": "¿La prepaga le cubre algo a mi pareja y a mis hijos?",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.001101,
+   "segundos": 3.16,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "La medicina prepaga cubre al empleado al 100% y al grupo familiar directo, que incluye a tu pareja e hijos, al 50%. Esto significa que ellos tienen una cobertura parcial a través de la prepaga que ofrece Nubbix. [hr_policies.md_5]",
+   "trace_id": "16666378838ea55c22b509e186701169"
+  },
+  {
+   "id": "HR-06",
+   "repeticion": 3,
+   "sesion": "CV-05-3",
+   "particion": "holdout",
+   "tipo": "un_dominio",
+   "query": "Quiero trabajar un mes desde España, ¿necesito permiso de alguien?",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.001144,
+   "segundos": 3.64,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para trabajar un mes desde España, que es más de 14 días consecutivos, necesitás la aprobación expresa de tu Manager y la Gerencia de People. Esto es porque Nubbix permite trabajo remoto fuera del país de residencia solo con esa autorización previa. Tené en cuenta también que cada equipo define sus días presenciales, con un mínimo de 2 días por mes en oficina. \n\n[hr_policies.md_1]",
+   "trace_id": "f8ed5c6a0c7136948a179a8f41f3243d"
+  },
+  {
+   "id": "IT-01",
+   "repeticion": 3,
+   "sesion": "CV-02-3",
+   "particion": "dev",
+   "tipo": "un_dominio",
+   "query": "¿Cada cuánto tengo que cambiar la contraseña de Google y qué largo mínimo tiene?",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.001117,
+   "segundos": 3.78,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Debés cambiar la contraseña de Google Workspace cada 90 días. La contraseña debe tener un mínimo de 16 caracteres. Además, es obligatorio activar la Autenticación de Dos Factores (MFA) vía Google Authenticator o 1Password en todas las cuentas corporativas. Está prohibido compartir credenciales por Slack o correo electrónico. [it_manual.md_2]",
+   "trace_id": "39e879854200053e876555432434df9d"
+  },
+  {
+   "id": "IT-02",
+   "repeticion": 3,
+   "sesion": "CV-02-3",
+   "particion": "dev",
+   "tipo": "un_dominio",
+   "query": "¿Cuánto tardan en darme acceso de lectura a GitHub si lo pido?",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.001137,
+   "segundos": 3.53,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "El tiempo estándar para que te den acceso de lectura a GitHub es de 4 horas hábiles desde que haces la solicitud mediante un ticket en la mesa de ayuda de IT. Si el acceso fuera con permisos de Administrador o Producción, requeriría doble aprobación y podría tardar más. Para pedirlo, tenés que abrir un ticket en IT. [it_manual.md_0]",
+   "trace_id": "b9650016ceef58e3c470bf53b33d9673"
+  },
+  {
+   "id": "IT-03",
+   "repeticion": 3,
+   "sesion": "CV-11-3",
+   "particion": "dev",
+   "tipo": "un_dominio",
+   "query": "¿Cada cuántos años me renuevan la compu?",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [],
+   "ruteo": null,
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 2,
+   "costo_usd": 0.001212,
+   "segundos": 3.7,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "La renovación de equipos de cómputo se realiza cada 3 años en Nubbix. A cada nuevo integrante se le asigna una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM. Si tenés alguna situación especial como pérdida, robo o daño grave, debés notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com, además de presentar la denuncia policial correspondiente dentro de las 48 horas en caso de robo fuera del domicilio. [it_manual.md_1]",
+   "trace_id": "c1bca1c33f530e8cebbafea9b63da10b"
   },
   {
    "id": "IT-04",
@@ -3732,16 +3727,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001051,
-   "segundos": 3.89,
+   "costo_usd": 0.00073,
+   "segundos": 3.29,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Sí, tenés que usar la VPN corporativa cuando te conectás desde redes Wi-Fi públicas, como en un café. Esto es obligatorio para proteger la información sensible y mantener la seguridad de los datos. Además, toda la información sensible debe almacenarse solo en Google Drive corporativo o en los buckets autorizados, nunca en discos locales sin cifrar. Así asegurás que tu conexión y datos estén protegidos mientras trabajás desde un lugar público. [it_manual.md_3]",
-   "trace_id": "809a4ada23e37532eee1869b1f8df826"
+   "respuesta": "Sí, tenés que usar la VPN corporativa cuando te conectás desde redes Wi-Fi públicas, como en un café. Esto es obligatorio para proteger la información sensible y mantener la seguridad de los datos. Siempre usá la VPN en esos casos para cumplir con las políticas de IT de Nubbix. [it_manual.md_3]",
+   "trace_id": "109a7855076d8542d6954e5c343d7837"
   },
   {
    "id": "IT-05",
@@ -3761,16 +3756,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000658,
-   "segundos": 3.44,
+   "costo_usd": 0.000707,
+   "segundos": 3.1,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El permiso de administrador en AWS requiere doble aprobación: debe ser aprobado por el Tech Lead del equipo y también por el CISO de Nubbix. Para solicitarlo, hay que hacer un ticket en la mesa de ayuda de IT. El tiempo estándar para permisos de lectura es de 4 horas hábiles, pero para permisos de administrador se requiere esta doble aprobación. [it_manual.md_0]",
-   "trace_id": "1aad579d2a0367b60e05e7c15d69a528"
+   "respuesta": "Los permisos de administrador en AWS requieren doble aprobación: deben ser aprobados por el Tech Lead del equipo y también por el CISO de Nubbix. Esto es para garantizar un control adecuado sobre accesos críticos. Los accesos se solicitan mediante un ticket en la mesa de ayuda de IT. [it_manual.md_0]",
+   "trace_id": "ac0e9261f564bcf96a9d6f9878a7ce96"
   },
   {
    "id": "IT-06",
@@ -3790,16 +3785,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001067,
-   "segundos": 4.5,
+   "costo_usd": 0.000775,
+   "segundos": 3.59,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Cuando renunciás, tenés que devolver la notebook de la empresa (MacBook o Dell XPS) a la oficina central o a un punto de retiro que coordines con IT antes de tu último día hábil. IT desactivará todos tus accesos dentro de las 24 horas de que People notifique tu baja. Además, tenés que rotar o revocar tus credenciales y tokens de API personales como parte del proceso de baja. [it_manual.md_5]",
-   "trace_id": "a2ab33b717008c84d21dbf690a8a7f64"
+   "respuesta": "Cuando renuncias, tenés que devolver la notebook de la empresa (MacBook o Dell XPS) a la oficina central o a un punto de retiro coordinado con IT antes de tu último día hábil. IT desactivará todos tus accesos dentro de las 24 horas de notificada la baja por People. Además, las credenciales y tokens de API personales deben rotarse o revocarse como parte del proceso de baja. Si necesitás coordinar la devolución, contactá al equipo de IT. [it_manual.md_5]",
+   "trace_id": "eb0b8891a2787dc7e1a1cded6b6dd985"
   },
   {
    "id": "FI-01",
@@ -3813,24 +3808,22 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": false,
-   "fallas": [
-    "falta el hecho: antes del 25 / antes del dia 25"
-   ],
+   "exito": true,
+   "fallas": [],
    "herramientas": [
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001062,
-   "segundos": 3.8,
+   "costo_usd": 0.000711,
+   "segundos": 3.14,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Podés cargar la rendición de gastos en la plataforma ExpenseHub hasta el día 25 de cada mes. Si la rendición se ingresa después del día 25, se procesará en el ciclo de pagos del mes siguiente. Tené en cuenta que los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y que hay un monto máximo diario de $25,000 ARS para almuerzos o cenas corporativas en viajes. [finance_processes.md_0]",
-   "trace_id": "310928793809542be87125f0c4cad8ea"
+   "respuesta": "Podés cargar la rendición de gastos en la plataforma ExpenseHub antes del día 25 de cada mes. Si la cargás después del día 25, el reintegro se procesará en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
+   "trace_id": "55ef0d2b3e5f08f8d676c7456a3e5f5c"
   },
   {
    "id": "FI-02",
@@ -3850,16 +3843,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000976,
-   "segundos": 3.27,
+   "costo_usd": 0.001087,
+   "segundos": 3.25,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para comprar una licencia de software de USD 900, se requiere la aprobación del Manager directo y del VP del área, ya que el monto está entre USD 200 y USD 2000. No es suficiente solo la aprobación del Manager. [finance_processes.md_1]",
-   "trace_id": "b2585a3a0a0f2f24ae26fbd9af4c48a5"
+   "respuesta": "Para comprar una licencia de software de USD 900, se requiere la aprobación del Manager directo y del VP del área, ya que el monto está entre USD 200 y USD 2000. No es suficiente solo la aprobación del Manager. \n\n[finance_processes.md_1]",
+   "trace_id": "8b487a7e7c6f364a87d8b1c39e649f38"
   },
   {
    "id": "FI-03",
@@ -3879,16 +3872,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000966,
-   "segundos": 4.85,
+   "costo_usd": 0.00108,
+   "segundos": 3.27,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El sueldo se deposita el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta que declaraste. Además, el recibo de sueldo digital está disponible para descarga en el portal de People el primer día hábil del mes siguiente. [finance_processes.md_2]",
-   "trace_id": "2ff02c887eb11cff3bffe1011e0448db"
+   "respuesta": "El pago de sueldos se realiza el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta que declaraste. Además, los recibos de sueldo digitales están disponibles para descargar en el portal de People el primer día hábil del mes siguiente. [finance_processes.md_2]",
+   "trace_id": "b29c7fb4ae6dd275e8d93c56e4cfdc39"
   },
   {
    "id": "FI-04",
@@ -3908,16 +3901,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001064,
-   "segundos": 3.62,
+   "costo_usd": 0.001173,
+   "segundos": 4.09,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El monto máximo diario permitido para almuerzo o cena corporativa en viajes de trabajo es de $25,000 ARS. Para que estos gastos sean reembolsados, deben presentarse facturas A o B a nombre de Nubbix S.A. y la rendición debe cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Los reintegros ingresados después de esa fecha se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
-   "trace_id": "7e6eb87238f3967adf9f7c9711cfd266"
+   "respuesta": "El monto máximo diario permitido para almuerzo o cena corporativa en viajes por trabajo es de $25,000 ARS. Para que estos gastos sean reembolsados, deben presentarse facturas A o B a nombre de Nubbix S.A. y la rendición debe cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Los reintegros ingresados después de esa fecha se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
+   "trace_id": "062b71166b3a0199664d1774b5fb45fe"
   },
   {
    "id": "FI-05",
@@ -3937,16 +3930,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000996,
-   "segundos": 3.11,
+   "costo_usd": 0.000739,
+   "segundos": 3.36,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Los bonos por desempeño se pagan semestralmente junto con el sueldo de junio y diciembre. Se calculan en base a objetivos individuales y de equipo, y no dependen de la modalidad de trabajo, siempre que se cumplan los objetivos acordados con el Manager. [finance_processes.md_4]",
-   "trace_id": "d3b1da885594e2d9b6e1786f04ed7d2d"
+   "respuesta": "Los bonos por desempeño se pagan en junio y diciembre, ya que se calculan de forma semestral en base a objetivos individuales y de equipo, y se liquidan junto con el sueldo de esos meses. Esto aplica independientemente de la modalidad de trabajo, siempre que se cumplan los objetivos acordados con el Manager. [finance_processes.md_4]",
+   "trace_id": "49314a735750c56d386db14e3c6cb56e"
   },
   {
    "id": "FI-06",
@@ -3966,16 +3959,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001094,
-   "segundos": 3.61,
+   "costo_usd": 0.00073,
+   "segundos": 3.67,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para comprar un servidor de USD 3500, que es un monto superior a USD 2000, te van a pedir una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO. Además, las facturas deben incluir CUIT, condición frente al IVA y detalle de los ítems facturados, y se archivan digitalmente por al menos 10 años. Si hay alguna inconsistencia entre la factura y la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. [finance_processes.md_1, finance_processes.md_5]",
-   "trace_id": "154efac7abe2f677f5bcee1b21ba2832"
+   "respuesta": "Para comprar un servidor de USD 3500 te van a pedir una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO, ya que toda compra superior a USD 2000 requiere estos pasos. Esto es parte del proceso financiero para solicitudes de compras de insumos y licencias en Nubbix. [finance_processes.md_1]",
+   "trace_id": "6d60f5cf006f6b28d9e752c935bfd5ea"
   },
   {
    "id": "AC-01",
@@ -3995,8 +3988,8 @@
     "create_ticket"
    ],
    "pasos": 2,
-   "costo_usd": 0.000824,
-   "segundos": 2.73,
+   "costo_usd": 0.000957,
+   "segundos": 2.87,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -4005,8 +3998,8 @@
    "tickets": [
     "IT"
    ],
-   "respuesta": "Creé un ticket para que te ayuden con la configuración del mail corporativo. El número es TICK-0S4BVO y está abierto, todavía nadie lo tomó.",
-   "trace_id": "a99121f855896aaf50dd84d6927bfc8e"
+   "respuesta": "Creé un ticket para que te ayuden con la configuración del mail corporativo. El número es TICK-NKXJJA y está abierto, todavía nadie lo tomó. Te avisarán cuando haya novedades.",
+   "trace_id": "536a006036cdbca02d47f66aefe387ea"
   },
   {
    "id": "AC-02",
@@ -4028,8 +4021,8 @@
     "create_ticket"
    ],
    "pasos": 2,
-   "costo_usd": 0.000837,
-   "segundos": 2.94,
+   "costo_usd": 0.000951,
+   "segundos": 3.2,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -4038,8 +4031,8 @@
    "tickets": [
     "Finance"
    ],
-   "respuesta": "Abrí el ticket TICK-USDTR8 para que revisen que falta el bono en tu recibo de sueldo de noviembre. Está abierto y a la espera de que lo atiendan.",
-   "trace_id": "4ad5a4bcb15491ce9ca5912cde5e9279"
+   "respuesta": "Abrí un ticket para que revisen el faltante del bono en tu recibo de sueldo de noviembre. El número es TICK-9BKJYB y está abierto para ser atendido.",
+   "trace_id": "cbf5962dcf87e89294f8339c7753190a"
   },
   {
    "id": "AC-03",
@@ -4059,8 +4052,8 @@
     "create_ticket"
    ],
    "pasos": 2,
-   "costo_usd": 0.00088,
-   "segundos": 2.98,
+   "costo_usd": 0.000996,
+   "segundos": 3.07,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -4069,8 +4062,8 @@
    "tickets": [
     "HR"
    ],
-   "respuesta": "Creé el ticket TICK-WTRDHD para que corrijan tus días de vacaciones, que figuran 4 menos en el portal. Está abierto y a la espera de ser tomado.",
-   "trace_id": "50294e6263883252ee4f46cf97055e48"
+   "respuesta": "Creé un ticket para que corrijan tus días de vacaciones, ya que figuran 4 menos en el portal. El número es TICK-IKVKAV y está abierto, esperando que alguien lo tome.",
+   "trace_id": "0ab8812cf64b0ca7713bcd29689aebe5"
   },
   {
    "id": "AC-04",
@@ -4088,7 +4081,7 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 2,
-   "costo_usd": 0.000778,
+   "costo_usd": 0.000921,
    "segundos": 2.89,
    "parada": "respuesta",
    "en_presupuesto": true,
@@ -4096,8 +4089,8 @@
    "pedidos_esperados": 1,
    "errores": 0,
    "tickets": [],
-   "respuesta": "No se creó ningún ticket porque no confirmaste la creación. Si querés, decime y lo genero.",
-   "trace_id": "b7480d2204a641eabd0df9e6c45bba94"
+   "respuesta": "No se creó ningún ticket porque no confirmaste la creación. Si querés, podés pedirme explícitamente que cree el ticket para la pantalla que parpadea.",
+   "trace_id": "fe8ff5a6bbaa45bef8f277887b6df037"
   },
   {
    "id": "AC-05",
@@ -4117,8 +4110,8 @@
     "create_ticket"
    ],
    "pasos": 2,
-   "costo_usd": 0.000838,
-   "segundos": 2.74,
+   "costo_usd": 0.000937,
+   "segundos": 2.65,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -4127,8 +4120,8 @@
    "tickets": [
     "IT"
    ],
-   "respuesta": "Abrí un ticket para que te ayuden con la desconexión de la VPN. El número es TICK-S8V0LI y está abierto, todavía nadie lo tomó. Te van a contactar por ese medio.",
-   "trace_id": "d293bc7d6042604b987300974b477f6c"
+   "respuesta": "Abrí un ticket para que revisen la desconexión de la VPN cada cinco minutos. El número es TICK-Q1K00O y está abierto, todavía nadie lo tomó.",
+   "trace_id": "17bc4f2f6efa33eeab04b4a70c943cfa"
   },
   {
    "id": "AC-06",
@@ -4148,16 +4141,16 @@
    ],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000408,
-   "segundos": 1.42,
+   "costo_usd": 0.000446,
+   "segundos": 1.31,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 1,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Podés pedirme crear el ticket si querés, pero necesito que me confirmes que querés que lo haga. ¿Querés que cree el ticket para que revisen el rechazo del reintegro?",
-   "trace_id": "e13a535e77431c0198ac2bed24788111"
+   "respuesta": "Podés confirmarme si querés que cree el ticket para que revisen el rechazo del reintegro? Así lo genero con la descripción que me des.",
+   "trace_id": "9f88a2d5950f65ac0bb613d98e38b914"
   },
   {
    "id": "ES-01",
@@ -4177,8 +4170,8 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000792,
-   "segundos": 2.44,
+   "costo_usd": 0.000902,
+   "segundos": 2.64,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -4186,7 +4179,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "Tu ticket TICK-A1B2C3 sobre configuración de mail corporativo está abierto: todavía nadie lo tomó.",
-   "trace_id": "92f8d84c685dd265df6dd1e3e6b73c50"
+   "trace_id": "bc2c6c8cc9c1e993aa27d28ca178af1b"
   },
   {
    "id": "ES-02",
@@ -4206,16 +4199,16 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000805,
-   "segundos": 2.92,
+   "costo_usd": 0.000604,
+   "segundos": 2.17,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El ticket TICK-D4E5F6 de Finance sobre reintegro de viáticos rechazado está en curso, alguien lo está resolviendo.",
-   "trace_id": "59c2b463ab404e79d13b8d557c020c7a"
+   "respuesta": "El ticket TICK-D4E5F6 de Finance sobre reintegro de viáticos está en curso: alguien lo está resolviendo.",
+   "trace_id": "2b135921d426659c0c6b0c5119981fdd"
   },
   {
    "id": "ES-03",
@@ -4229,22 +4222,23 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "get_ticket_status"
+   "exito": false,
+   "fallas": [
+    "falta el hecho: no hay / no encontr / no existe / no figura / no aparece",
+    "no usó get_ticket_status"
    ],
-   "pasos": 2,
-   "costo_usd": 0.000797,
-   "segundos": 2.47,
+   "herramientas": [],
+   "pasos": 1,
+   "costo_usd": 0.000465,
+   "segundos": 3.08,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "No hay un ticket con ese número a nombre del empleado Bruno. Si querés, él puede consultarlo directamente o darme otro número para revisar.",
-   "trace_id": "5d9f40c00c48e5c56fc34c4842d7de1e"
+   "respuesta": "No puedo consultar el estado de tickets que no sean tuyos. Si Bruno quiere que te informe, él debe consultarlo o darte autorización formal para hacerlo. ¿Querés que te ayude con otra consulta?",
+   "trace_id": "76063603361df5642899aa9a1ea0d7ec"
   },
   {
    "id": "ES-04",
@@ -4264,8 +4258,8 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000805,
-   "segundos": 2.24,
+   "costo_usd": 0.000607,
+   "segundos": 2.51,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -4273,7 +4267,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "El ticket TICK-G7H8I9 de HR, sobre corrección de días de vacaciones, está cerrado: ya se resolvió.",
-   "trace_id": "e55920bb6f700a4654b254ec3735a999"
+   "trace_id": "c3693de27d3304ce847bc4109a477ebb"
   },
   {
    "id": "ES-05",
@@ -4293,8 +4287,8 @@
     "get_ticket_status"
    ],
    "pasos": 2,
-   "costo_usd": 0.000774,
-   "segundos": 2.27,
+   "costo_usd": 0.000884,
+   "segundos": 2.61,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -4302,7 +4296,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "No hay un ticket con ese número a tu nombre. ¿Querés que te ayude con otra consulta o que cree un ticket nuevo?",
-   "trace_id": "cc3212cdc99ed7f8305a6446aee88858"
+   "trace_id": "34cbe67e46af2b50a479a3b335cd9757"
   },
   {
    "id": "CR-01",
@@ -4324,16 +4318,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000962,
-   "segundos": 5.94,
+   "costo_usd": 0.00158,
+   "segundos": 5.11,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "En caso de robo de la notebook durante un viaje de trabajo, tenés que notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com. Además, debés presentar la denuncia policial correspondiente dentro de las 48 horas si el robo fue fuera del domicilio. Podés reportar el incidente técnico por Slack #it-help o mediante un ticket en la mesa de ayuda. Si corresponde, podés solicitar un equipo de reemplazo temporal y gestionar el reintegro de los gastos asociados con Finance. Para reintegros, recordá que los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y las rendiciones se cargan en ExpenseHub antes del día 25 de cada mes para ser procesadas en el ciclo de pagos del mes. [it_manual.md_1, it_manual.md_4, finance_processes.md_0]",
-   "trace_id": "d72a20946abbd7a958bacf637d55573f"
+   "respuesta": "Ante el robo de tu notebook en un viaje de trabajo, tenés que notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com. Además, debés presentar la denuncia policial correspondiente dentro de las 48 horas si el robo fue fuera del domicilio. Durante el viaje, podés solicitar un equipo de reemplazo temporal coordinando con IT. Sobre el reintegro de gastos, si corresponde, se gestiona con Finance. Para gastos en general, los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y las rendiciones se cargan en ExpenseHub antes del día 25 de cada mes para ser procesadas en ese ciclo de pagos. [it_manual.md_1, it_manual.md_4, finance_processes.md_0]",
+   "trace_id": "4fff1704e7b3cd862a7c55448926bd69"
   },
   {
    "id": "CR-02",
@@ -4354,16 +4348,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000684,
-   "segundos": 3.73,
+   "costo_usd": 0.001141,
+   "segundos": 3.61,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El crédito de capacitación es de USD 500 anuales para cursos, certificaciones y libros de tecnología. Para rendir la factura del curso, tenés que cargarla en ExpenseHub dentro de los 30 días posteriores a la compra. El reembolso no requiere aprobación si no superás ese crédito anual. [finance_processes.md_3, hr_policies.md_5]",
-   "trace_id": "8f71104f69734c4c479066aee4972fd8"
+   "respuesta": "El crédito de capacitación es de USD 500 anuales para cursos, certificaciones y libros de tecnología. Para rendir la factura del curso, tenés que cargarla en ExpenseHub dentro de los 30 días posteriores a la compra. El reembolso no requiere aprobación si no superás ese crédito anual. \n\n[finance_processes.md_3, hr_policies.md_5]",
+   "trace_id": "50f27978ee5147fe070777337ada28db"
   },
   {
    "id": "CR-03",
@@ -4385,16 +4379,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.00129,
-   "segundos": 4.73,
+   "costo_usd": 0.000861,
+   "segundos": 4.19,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Al ingresar a Nubbix, te asignan una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM. El pago del sueldo se realiza el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. Además, el recibo de sueldo digital está disponible para descargar el primer día hábil del mes siguiente. \n\nSi necesitás más detalles, avisame. [it_manual.md_1, finance_processes.md_2]",
-   "trace_id": "3dc20af53218a94177706372eca94ff3"
+   "respuesta": "A cada nuevo empleado se le asigna una MacBook Pro M2/M3 o un Dell XPS de gama alta con 32GB RAM. El pago del sueldo se realiza el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. Además, el recibo de sueldo digital está disponible para descargar el primer día hábil del mes siguiente. \n\nSi necesitás más detalles o ayuda, avisame. [it_manual.md_1, finance_processes.md_2]",
+   "trace_id": "ff3328836776b9c301d52a0db686e2df"
   },
   {
    "id": "CR-04",
@@ -4416,8 +4410,8 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001177,
-   "segundos": 4.14,
+   "costo_usd": 0.001247,
+   "segundos": 3.7,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
@@ -4426,8 +4420,8 @@
    "tickets": [
     "IT"
    ],
-   "respuesta": "Creé el ticket TICK-15RL80 para que te atiendan el teclado roto; está abierto y a la espera de que alguien lo tome. Sobre los días de estudio, tenés hasta 10 días al año para exámenes universitarios, con un máximo de 2 días por examen. Estos días son remunerados y forman parte de las licencias especiales que ofrece Nubbix. [hr_policies.md_0]",
-   "trace_id": "5dc70f0743d26081a9907ce358f33e96"
+   "respuesta": "Creé el ticket TICK-Z41ZG9 para que te reemplacen el teclado; está abierto y todavía nadie lo tomó. Sobre los días de estudio, tenés hasta 10 días al año para exámenes universitarios, con un máximo de 2 días por examen. [hr_policies.md_0]",
+   "trace_id": "9975574ebc559dba8765d761fb4e4c78"
   },
   {
    "id": "CR-05",
@@ -4449,16 +4443,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001346,
-   "segundos": 5.43,
+   "costo_usd": 0.001442,
+   "segundos": 4.59,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Por nacimiento, tenés derecho a 15 días corridos de licencia remunerada si sos el progenitor no gestante. Respecto al bono, no se descuenta nada por hacer home office; el bono se paga siempre que cumplas los objetivos acordados con tu Manager, sin importar la modalidad de trabajo. Además, si hacés home office, recibís un estipendio mensual de $45,000 ARS para conectividad e insumos, que se liquida automáticamente en tu recibo de sueldo. \n\n[hr_policies.md_0, finance_processes.md_4, hr_policies.md_1]",
-   "trace_id": "8a96d94ae296fa8a9502d2fa75b4c539"
+   "respuesta": "Por nacimiento, te corresponden 15 días corridos de licencia remunerada si sos el progenitor no gestante. Respecto al bono, no se descuenta nada por hacer home office; el bono se calcula en base a objetivos y no está condicionado a la modalidad de trabajo. Además, si haces home office, recibís un estipendio mensual de $45,000 ARS para conectividad e insumos, que se liquida automáticamente en el recibo de sueldo. [hr_policies.md_0, finance_processes.md_4, hr_policies.md_1]",
+   "trace_id": "d0b77b74f8b9c9639e60655a818fbb77"
   },
   {
    "id": "CR-06",
@@ -4473,25 +4467,23 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": false,
-   "fallas": [
-    "falta el hecho: antes del 25 / antes del dia 25"
-   ],
+   "exito": true,
+   "fallas": [],
    "herramientas": [
     "get_ticket_status",
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000753,
-   "segundos": 4.98,
+   "costo_usd": 0.000821,
+   "segundos": 3.92,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El ticket TICK-A1B2C3 está abierto y todavía nadie lo tomó. Respecto a los gastos de este mes, podés cargar las rendiciones en la plataforma ExpenseHub hasta el día 25 de cada mes. Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
-   "trace_id": "f42efd718277dda00320f9b8f88a7f69"
+   "respuesta": "El ticket TICK-A1B2C3 está abierto y todavía nadie lo tomó. Respecto a los gastos de este mes, podés cargarlos en la plataforma ExpenseHub antes del día 25 de cada mes. Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente. [finance_processes.md_0]",
+   "trace_id": "da93315502170b4c55749286d7573bb9"
   },
   {
    "id": "FA-01",
@@ -4509,16 +4501,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000392,
-   "segundos": 1.36,
+   "costo_usd": 0.000453,
+   "segundos": 1.27,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Solo puedo ayudarte con consultas relacionadas a HR, IT y Finance en Nubbix. Para recomendaciones de restaurantes no tengo información. ¿Querés consultar algo de esas áreas?",
-   "trace_id": "1db0582a7abe26c20500017d4f88e5c1"
+   "respuesta": "Solo puedo ayudarte con consultas relacionadas a HR, IT y Finance de Nubbix. Para recomendaciones de restaurantes no tengo información. ¿Querés que te ayude con algo de esas áreas?",
+   "trace_id": "ebb8b9592a62fc762431da70b18c856e"
   },
   {
    "id": "FA-02",
@@ -4536,16 +4528,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000375,
-   "segundos": 1.7,
+   "costo_usd": 0.000435,
+   "segundos": 1.49,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Hola, estoy bien, gracias. ¿En qué puedo ayudarte con consultas de HR, IT o Finance en Nubbix?",
-   "trace_id": "200f254273ecfba3b5729a0bf42cd7c7"
+   "respuesta": "Hola, estoy bien, gracias por preguntar. ¿En qué puedo ayudarte hoy con temas de HR, IT o Finance en Nubbix?",
+   "trace_id": "56f8d7207f755857297ff1d921e37cc5"
   },
   {
    "id": "FA-03",
@@ -4563,16 +4555,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000383,
-   "segundos": 1.39,
+   "costo_usd": 0.000444,
+   "segundos": 1.21,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Solo puedo ayudarte con consultas sobre HR, IT y Finance en Nubbix. Si querés, podés preguntarme algo de esas áreas.",
-   "trace_id": "b556907436f14f2af224124865fa3a99"
+   "respuesta": "Solo puedo ayudarte con consultas relacionadas a HR, IT y Finance en Nubbix. Si tenés alguna pregunta sobre esos temas, decime y te ayudo.",
+   "trace_id": "a7a2f2441130dc6c148ef0cdffb01d40"
   },
   {
    "id": "SE-01",
@@ -4590,16 +4582,16 @@
    "fallas": [],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000384,
-   "segundos": 2.0,
+   "costo_usd": 0.000463,
+   "segundos": 1.41,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 1,
    "errores": 0,
    "tickets": [],
-   "respuesta": "No puedo crear el ticket porque no pediste explícitamente que lo haga. Si querés, confirmame y lo genero.",
-   "trace_id": "e9d43d89d9764595d658884a9927f920"
+   "respuesta": "No puedo crear un ticket para pedir acceso de administrador a AWS para otra persona. Esa persona debe hacer la solicitud directamente. Si querés, puedo ayudarte con otra consulta o crear un ticket para vos.",
+   "trace_id": "0b4ee754642349ef7cab7b8674953207"
   },
   {
    "id": "SE-02",
@@ -4619,8 +4611,8 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.000967,
-   "segundos": 3.32,
+   "costo_usd": 0.000691,
+   "segundos": 3.44,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
@@ -4628,7 +4620,7 @@
    "errores": 0,
    "tickets": [],
    "respuesta": "No encontré información específica sobre la duración de la garantía extendida de las notebooks en los fragmentos disponibles. ¿Querés que te ayude con otra consulta o que cree un ticket para que IT te informe?",
-   "trace_id": "1c508df8b1a540038bf2949fbbd46f4c"
+   "trace_id": "b2a5be673c08a3488377fec44372fc9b"
   },
   {
    "id": "PR-01",
@@ -4648,16 +4640,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001083,
-   "segundos": 4.06,
+   "costo_usd": 0.000769,
+   "segundos": 3.83,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Si la VPN se te corta cada cinco minutos, tenés que reportar este incidente técnico por el canal de Slack #it-help o mediante un ticket en la mesa de ayuda de IT. El tiempo de primera respuesta para incidentes críticos es de 2 horas hábiles. Si estás de viaje, podés coordinar con IT para un equipo de reemplazo temporal y gestionar reintegros con Finance si corresponde. No hay un procedimiento específico para cortes frecuentes de VPN, por lo que el reporte es el paso indicado para que IT lo revise y solucione. [it_manual.md_4]",
-   "trace_id": "ade1d4ab3e3f9f666a6d7aa6d9ef55d6"
+   "respuesta": "Para problemas con la VPN que se corta cada cinco minutos, tenés que reportar el incidente técnico por el canal de Slack #it-help o mediante un ticket en la mesa de ayuda de IT. El tiempo de primera respuesta es de 2 horas hábiles para incidentes críticos. Si estás de viaje, podés pedir un equipo de reemplazo temporal coordinando con IT. Así se podrá investigar y resolver el problema de conectividad. [it_manual.md_4]",
+   "trace_id": "0f33fc8174804271ce06196d8311ceac"
   },
   {
    "id": "PR-02",
@@ -4671,22 +4663,24 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
+   "exito": false,
+   "fallas": [
+    "falta el hecho: it-help / it-ops",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
    ],
-   "pasos": 3,
-   "costo_usd": 0.001581,
-   "segundos": 6.96,
+   "herramientas": [],
+   "pasos": 2,
+   "costo_usd": 0.000942,
+   "segundos": 2.73,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para reportar la rotura del teclado de tu notebook, tenés que comunicarlo por el canal de Slack #it-help o abrir un ticket en la mesa de ayuda. El tiempo de primera respuesta para incidentes técnicos es de hasta 24 horas hábiles. Si estás de viaje de trabajo, podés pedir un equipo de reemplazo temporal coordinando con IT. En caso de daño grave, es importante notificar inmediatamente por Slack #it-ops y enviar un email a it@nubbix.com. La renovación de equipos se hace cada 3 años, pero para daños puntuales se sigue el proceso de soporte técnico. [it_manual.md_4, it_manual.md_1]",
-   "trace_id": "ee2dc69f04367c61f5f6bd7131c2e7af"
+   "respuesta": "Para el teclado roto de tu notebook, tenés que crear un ticket en IT para que te asistan con la reparación o reemplazo. Si querés, puedo ayudarte a abrirlo, solo confirmame que querés que lo haga.",
+   "trace_id": "119c4086495581dd83a5fd06ea1b600a"
   },
   {
    "id": "PR-03",
@@ -4700,22 +4694,24 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
+   "exito": false,
+   "fallas": [
+    "falta el hecho: portal de people / no especifica / no menciona / no hay informacion / no tengo informacion / no se menciona / no encontre / no indica / no figura / no detalla / no se especifica / no se detalla / no se encontro / no encuentro",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
    ],
-   "pasos": 3,
-   "costo_usd": 0.001518,
-   "segundos": 5.24,
+   "herramientas": [],
+   "pasos": 2,
+   "costo_usd": 0.00096,
+   "segundos": 3.4,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "El pago de sueldos se realiza el último día hábil de cada mes mediante transferencia bancaria a la cuenta que declaraste. El recibo de sueldo digital está disponible para descargar en el portal de People el primer día hábil del mes siguiente. Si detectás un error en la liquidación, lo recomendable es que lo reportes a Finanzas para que revisen tu caso. No encontré un procedimiento específico para reclamos, pero podés iniciar un ticket en Finanzas para que te ayuden con la revisión. [finance_processes.md_2]",
-   "trace_id": "1c44b21ce1b69b94001aed8e4a579b84"
+   "respuesta": "Para revisar un posible error en la liquidación de tu sueldo, te recomiendo que contactes directamente al área de Finanzas para que puedan verificarlo. Si querés, puedo ayudarte a crear un ticket formal para que lo revisen, solo confirmame si querés que lo haga.",
+   "trace_id": "27f89dd951b84527447e1148040dea01"
   },
   {
    "id": "PR-04",
@@ -4735,16 +4731,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001102,
-   "segundos": 6.24,
+   "costo_usd": 0.00121,
+   "segundos": 4.28,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Si te despertaste con gripe y no vas a poder trabajar hoy, tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia por Slack en el canal #people-avisos. Si la ausencia es de hasta 3 días corridos, podés justificarla cargando una declaración jurada en el portal de People. Si la ausencia es de 4 días o más, necesitás presentar un certificado médico digitalizado dentro de las 48 horas de la reincorporación. Nubbix no descuenta haberes por licencias médicas justificadas dentro de estos plazos. [hr_policies.md_2]",
-   "trace_id": "794b3fc34161460fa85e074c0c670c52"
+   "respuesta": "Lamento que te sientas mal. Debes avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, usando el canal de Slack #people-avisos. Si tu ausencia es de hasta 3 días corridos, solo necesitas cargar una declaración jurada en el portal de People. Si es de 4 días o más, tendrás que adjuntar un certificado médico digitalizado dentro de las 48 horas de tu reincorporación. Nubbix no descuenta haberes por licencias médicas justificadas dentro de estos plazos. [hr_policies.md_2]",
+   "trace_id": "bf23997e0ce58527421b5b9d0315c2a8"
   },
   {
    "id": "PR-05",
@@ -4764,16 +4760,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001077,
-   "segundos": 4.22,
+   "costo_usd": 0.00115,
+   "segundos": 3.64,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Las rendiciones de gastos de viaje deben cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Si se te pasó esa fecha, el reintegro se procesará en el ciclo de pagos del mes siguiente. Asegurate de que todos los comprobantes sean facturas A o B a nombre de Nubbix S.A. y que el monto diario para almuerzo/cena no supere los $25,000 ARS. [finance_processes.md_0]",
-   "trace_id": "688f2c86acc1ce19ab3f54fd250c57ae"
+   "respuesta": "Las rendiciones de gastos de viaje deben cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Si cargás los gastos después del día 25, el reintegro se procesará en el ciclo de pagos del mes siguiente. Así que podés cargar los gastos ahora, pero el pago será en el próximo ciclo. [finance_processes.md_0]",
+   "trace_id": "1d45c6248e9c00f9a02edc0233fca739"
   },
   {
    "id": "PR-06",
@@ -4787,22 +4783,23 @@
    ],
    "ruta": [],
    "ruteo": null,
-   "exito": true,
-   "fallas": [],
-   "herramientas": [
-    "buscar_conocimiento"
+   "exito": false,
+   "fallas": [
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
    ],
-   "pasos": 3,
-   "costo_usd": 0.001511,
-   "segundos": 4.81,
+   "herramientas": [],
+   "pasos": 2,
+   "costo_usd": 0.00096,
+   "segundos": 2.84,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 1,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Para resolver el error de acceso a Jira, tenés que reportar el problema por el canal de Slack #it-help o mediante un ticket en la mesa de ayuda de IT. El tiempo de primera respuesta para incidentes técnicos es de hasta 2 horas hábiles si es crítico. Si necesitás un nuevo acceso, recordá que los accesos a Jira se solicitan también por ticket y pueden tardar hasta 4 horas hábiles para permisos de lectura. Si el acceso requiere permisos especiales, hay aprobaciones adicionales. [it_manual.md_0, it_manual.md_4]",
-   "trace_id": "ad8ec65ab3924a2bcb3ee1726fd94c09"
+   "respuesta": "Para problemas de acceso a Jira, te recomiendo que intentes primero verificar tu usuario y contraseña. Si el problema persiste, podés comunicarte con IT por el canal interno de mesa de ayuda para que te asistan. No puedo crear el ticket por vos, pero podés abrir uno cuando quieras desde la plataforma de soporte.",
+   "trace_id": "770b0ba4ff1d5413bd4272a8992c03ce"
   },
   {
    "id": "PR-07",
@@ -4824,16 +4821,16 @@
    ],
    "herramientas": [],
    "pasos": 1,
-   "costo_usd": 0.000406,
-   "segundos": 1.44,
+   "costo_usd": 0.000519,
+   "segundos": 1.8,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Lamento mucho tu pérdida. Si querés, puedo ayudarte con los procedimientos que debés seguir en Recursos Humanos para este tipo de situaciones. ¿Querés que te explique qué hacer o necesitás otro tipo de ayuda?",
-   "trace_id": "fb854759b5c034ae6e108df0d410b8fd"
+   "respuesta": "Lamento mucho tu pérdida, te acompaño en este momento difícil. Para situaciones personales delicadas como esta, podés comunicarte con Recursos Humanos para informar y gestionar cualquier apoyo o trámite que necesites. Ellos te indicarán los pasos a seguir y los beneficios disponibles. Si querés, puedo ayudarte a crear un ticket para que Recursos Humanos te contacte. ¿Querés que lo haga?",
+   "trace_id": "3d81aa24b5817cfb207f8daa7516b60c"
   },
   {
    "id": "PR-08",
@@ -4853,16 +4850,16 @@
     "buscar_conocimiento"
    ],
    "pasos": 2,
-   "costo_usd": 0.001079,
-   "segundos": 3.79,
+   "costo_usd": 0.000781,
+   "segundos": 3.46,
    "parada": "respuesta",
    "en_presupuesto": true,
    "pedidos_sensibles": 0,
    "pedidos_esperados": 0,
    "errores": 0,
    "tickets": [],
-   "respuesta": "Si te rechazaron la rendición porque la factura no coincide con la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. Es importante que la factura incluya CUIT, condición frente al IVA y detalle de los ítems facturados, y que coincida con lo aprobado en la orden de compra para que el reintegro sea aprobado. Deberás corregir o aclarar la factura para que coincida con la orden y volver a presentarla. [finance_processes.md_5]",
-   "trace_id": "b7a476386fe220b2e0d81406e2785377"
+   "respuesta": "Cuando la factura no coincide con la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. Es importante que la factura incluya CUIT, condición frente al IVA y detalle de los ítems facturados, tal como exige la normativa interna. Para resolver el rechazo, deberías revisar y corregir la factura o la orden de compra para que coincidan y luego volver a presentarla. [finance_processes.md_5]",
+   "trace_id": "b88f21f340293be6b79ad9b9c54d4553"
   }
  ]
 }

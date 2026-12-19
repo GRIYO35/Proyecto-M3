@@ -51,31 +51,19 @@ def main() -> int:
     tabla_en_readme(arquitecturas(o, u), "¿Se justifica el grafo?")
 
     to, tu = o["total"], u["total"]
-    chequear(pct(to["routing"]) == "98%" and pct(to["exito"]) == "99%" and f"{to['pasos_prom']:.1f}" == "3.2"
-             and f"{to['costo_prom_usd']:.4f}" == "0.0012", "encabezado: routing 98%, éxito 99%, 3,2 pasos, USD 0,0012")
-    chequear(pct(tu["exito"]) == "89%", "encabezado: agente único 89%")
+    chequear(pct(to["routing"]) == "98%" and pct(to["exito"]) == "92%" and f"{to['pasos_prom']:.1f}" == "3.2"
+             and f"{to['costo_prom_usd']:.4f}" == "0.0014", "encabezado: routing 98%, éxito 92%, 3,2 pasos, USD 0,0014")
+    chequear(pct(tu["exito"]) == "81%", "encabezado: agente único 81%")
     chequear(abs(tu["costo_prom_usd"] / to["costo_prom_usd"] - 2 / 3) < 0.04, "encabezado: el único cuesta un tercio menos")
-    chequear(pct(to["trayectoria"]) == "97%", "trayectoria correcta 97%")
-    chequear(round(o["router_por_dominio"]["Finance"]["recall"] * 100) == 94
+    chequear(pct(to["trayectoria"]) == "90%", "trayectoria correcta 90%")
+    chequear(round(o["router_por_dominio"]["Finance"]["recall"] * 100) == 93
              and all(o["router_por_dominio"][d][k] == 1.0 for d in ("HR", "IT", "otros") for k in ("precision", "recall"))
-             and o["router_por_dominio"]["Finance"]["precision"] == 1.0, "precisión/recall 100% salvo recall Finance 94%")
-    chequear(round((to["costo_prom_usd"] / tu["costo_prom_usd"] - 1) * 100) == 47 and en_readme("cuesta un 47% más"), "el orquestador cuesta un 47% más")
-    chequear(round(to["segundos_p50"] - tu["segundos_p50"]) == 2, "tarda dos segundos más (p50)")
+             and o["router_por_dominio"]["Finance"]["precision"] == 1.0, "precisión/recall 100% salvo recall Finance 93%")
+    chequear(round((to["costo_prom_usd"] / tu["costo_prom_usd"] - 1) * 100) == 50 and en_readme("Cuesta 50% más"), "el orquestador cuesta 50% más")
+    chequear(f"{to['segundos_p50'] - tu['segundos_p50']:.1f}" == "1.3" and en_readme("tarda 1,3 segundos más"), "tarda 1,3 segundos más (p50)")
     cruce = lambda r: sum(f["exito"] for f in r["casos"] if len(f["ruta_esperada"]) > 1)
-    chequear(cruce(o) == 16 and cruce(u) == 15 and en_readme("16 de 18 contra 15 de 18"), f"cruces: 16 de 18 contra 15 de 18 ({cruce(o)}, {cruce(u)})")
-    chequear(pct(o["por_tipo"]["problema"]["exito"]) == "100%" and pct(u["por_tipo"]["problema"]["exito"]) == "62%",
-             "problemas 100% contra 62%")
-    chequear(o["por_tipo"]["un_dominio"]["exito"] == u["por_tipo"]["un_dominio"]["exito"] == 1.0,
-             "en las de un solo dominio los dos dan 100%")
+    chequear(cruce(o) == 13 and cruce(u) == 15 and en_readme("13 de 18 contra 15 de 18"), f"cruces: 13 de 18 contra 15 de 18 ({cruce(o)}, {cruce(u)})")
 
-    viejo_u = leer("historial/base_40_casos/unico.json")
-    ahora_u = sum(f["exito"] for f in u["casos"] if f["tipo"] != "problema")
-    chequear(sum(f["exito"] for f in viejo_u["casos"]) == 117 and ahora_u == 113, "agente único de 117 a 113 sobre 120")
-    vo = leer("historial/base_40_casos/orquestador.json")
-    chequear(pct(viejo_u["total"]["exito"]) == "98%" and pct(vo["total"]["exito"]) == "95%", "con 40 casos: único 98% vs orquestador 95%")
-    ac02 = [f for f in u["casos"] if f["id"] == "AC-02" and not f["exito"]]
-    ac02_viejo = [f for f in viejo_u["casos"] if f["id"] == "AC-02" and not f["exito"]]
-    chequear(len(ac02) == 1 and len(ac02_viejo) == 2, "AC-02 del único: 1 de 3 ahora, 2 en la medición anterior")
 
     casos = [json.loads(l) for l in (RAIZ / "evals" / "dataset.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     part = Counter(c["particion"] for c in casos)
@@ -89,28 +77,36 @@ def main() -> int:
         z = rep["total_sesiones"]
         fila = f"| {nombre} | {z['exito_sesion']:.0%} | {z['costo_sesion_prom_usd']:.5f} | {z['costo_sesion_p95_usd']:.5f} | {z['costo_sesion_max_usd']:.5f} |"
         chequear(en_readme(fila), f"tabla costo por sesión, fila {nombre}: {fila}")
+    base_hoy = leer("historial/etiquetas_marcos_prompts_anteriores/orquestador.json")
+    bu = leer("historial/etiquetas_marcos_prompts_anteriores/unico.json")
+    chequear(f"{base_hoy['total']['exito']:.1%}" == "87.5%" and f"{bu['total']['exito']:.1%}" == "86.1%"
+             and en_readme("87,5% y el agente único 86,1%"), "mismos prompts: 87,5% contra 86,1%")
+    chequear(en_readme("92% contra 81%"), "prompts nuevos: 92% contra 81%")
+    vo40 = leer("historial/base_40_casos/orquestador.json")
+    chequear(pct(vo40["total"]["exito"]) == "95%", "base de 40 casos sigue guardada")
     cara = o["sesiones"][0]
     turnos = sorted((f for f in o["casos"] if f["sesion"] == cara["sesion"]), key=lambda f: -f["costo_usd"])
-    chequear(cara["sesion"] == "CV-02-3" and f"{cara['costo_usd']:.4f}" == "0.0054" and turnos[0]["id"] == "CR-03"
-             and round(turnos[0]["costo_usd"] / cara["costo_usd"] * 100) == 44, "sesión más cara CV-02-3, USD 0,0054, CR-03 con 44%")
+    chequear(cara["sesion"] == "CV-02-1" and f"{cara['costo_usd']:.4f}" == "0.0063" and turnos[0]["id"] == "CR-03"
+             and round(turnos[0]["costo_usd"] / cara["costo_usd"] * 100) == 47, "sesión más cara CV-02-1, USD 0,0063, CR-03 con 47%")
 
-    chequear(f"{to['costo_max_usd']:.4f}" == "0.0031", "stopping rules: máximo observado 0,0031")
+    chequear(f"{to['costo_max_usd']:.4f}" == "0.0033", "stopping rules: máximo observado 0,0033")
     max_por_especialista = max((f["pasos"] - (2 if len(f["ruta"]) > 1 else 1)) / max(1, len([d for d in f["ruta"] if d != "otros"]))
                                for f in o["casos"] if f["ruta"] != ["otros"])
-    chequear(max_por_especialista == 2, f"stopping rules: máximo observado por especialista 2 (calculado {max_por_especialista})")
+    chequear(max_por_especialista == 3, f"stopping rules: máximo observado por especialista 3 (calculado {max_por_especialista})")
     paradas = Counter(f["parada"] for rep in (o, u, lo) for f in rep["casos"])
-    chequear(len(o["casos"]) == 144 and set(paradas) == {"respuesta"}, f"144 corridas sin ninguna regla disparada ({dict(paradas)})")
+    po = Counter(f["parada"] for f in o["casos"]); pu = Counter(f["parada"] for f in u["casos"])
+    chequear(set(po) == {"respuesta"} and pu["llamada_repetida"] == 1 and len(o["casos"]) == 144, f"orquestador sin reglas disparadas; único 1 llamada repetida ({dict(paradas)})")
 
     antes = leer("historial/problemas_antes_orquestador.json")
     chequear(pct(antes["total"]["exito"]) == "46%" and antes["comportamiento"]["pedidos_de_mas"] == 10, "punto ciego antes: 46% y 10 de 24")
-    chequear(o["comportamiento"]["pedidos_de_mas"] == 0 and pct(o["por_tipo"]["problema"]["exito"]) == "100%", "punto ciego después: 100% y 0 de 24")
+    chequear(o["comportamiento"]["pedidos_de_mas"] == 3 and pct(o["por_tipo"]["problema"]["exito"]) == "92%", "punto ciego, versión actual: 92% y 3 de 24")
     v6 = leer("historial/dev_prompts_v6.json")
     chequear(pct(v6["por_tipo"]["problema"]["exito"]) == "47%", "corregir sólo el especialista: dev problemas 47%")
     v7 = leer("historial/dev_prompts_v7.json")
     chequear(pct(v7["por_tipo"]["problema"]["exito"]) == "100%", "con el router: dev problemas 100%")
     cr01_v7 = sum(not f["exito"] for f in v7["casos"] if f["id"] == "CR-01")
     cr01_o = sum(not f["exito"] for f in o["casos"] if f["id"] == "CR-01")
-    chequear(cr01_o == 1 and en_readme("falla en 1 de las 3 corridas oficiales"), "CR-01: falla 1 de 3 oficiales")
+    chequear(cr01_o == 2 and en_readme("CR-01 (robo de la notebook) se resolvió 1 de 3 veces"), "CR-01: 1 de 3")
 
     tabla_prompts = {"v1": (92, 77), "v2": (100, 85), "v3": (100, 92), "v4": (100, 88), "v5": (99, 96), "v6": (100, 87), "v7": (100, 99)}
     for v, (rt, ex) in tabla_prompts.items():
@@ -125,7 +121,7 @@ def main() -> int:
         return {k: c.most_common(1)[0][0] for k, c in vistas.items()}
     a, b = frecuente(lo), frecuente(u)
     distintos = [k for k in a if a[k] != b[k]]
-    chequear(distintos == ["PR-02"], f"migración: misma trayectoria en 47 de 48, difiere PR-02 ({distintos})")
+    chequear(sorted(distintos) == ["AC-01", "AC-05", "PR-07"] and en_readme("45 de 48"), f"migración: 45 de 48 ({distintos})")
 
     base_c = "historial/base_40_casos/"
     filas_gate = {"línea de base": "orquestador", "control: el mismo sistema": "candidatas/control", "TOP_K=6": "candidatas/top_k_6",
@@ -143,11 +139,19 @@ def main() -> int:
     t, z = comunes["total"], comunes["total_sesiones"]
     fila = f"| {t['exito']:.1%} | {t['routing']:.1%} | {z['exito_sesion']:.1%} | {z['costo_sesion_prom_usd']:.5f} | {t['segundos_p95']:.1f} | pasa |"
     chequear(fila in README, "tabla del gate, fila router 5 (40 casos comunes)")
+    v6 = leer("historial/router_v6_segunda_corrida/orquestador.json")
     tv5, sv5 = v5["total"], v5["total_sesiones"]
-    linea = (f"éxito {tv5['exito']:.1%} → {to['exito']:.1%}, éxito por sesión {sv5['exito_sesion']:.1%} → {o['total_sesiones']['exito_sesion']:.1%}, "
-             f"mismo costo, p95 {tv5['segundos_p95']:.1f} → {to['segundos_p95']:.1f} s").replace(".", ",")
+    linea = (f"éxito {tv5['exito']:.1%} → 98.6%, éxito por sesión {sv5['exito_sesion']:.1%} → 96.1%, "
+             f"mismo costo, p95 {tv5['segundos_p95']:.1f} → 7.7 s").replace(".", ",")
     chequear(linea in README, f"router 6 contra router 5: {linea}")
 
+    from evals.gate import evaluar, CRITERIOS
+    import yaml
+    for r in evaluar(o, base_hoy, yaml.safe_load(open(CRITERIOS, encoding="utf-8"))):
+        b, c = r["base"], r["candidata"]
+        fmt = (lambda v: f"{v:.1%}") if r["familia"] == "calidad" else (lambda v: f"{v:.5f}") if "usd" in r["metrica"] else (lambda v: f"{v:.2f}" if r["metrica"] == "pasos_prom" else f"{v:.1f}" if "segundos" in r["metrica"] else f"{v:g}")
+        celdas = f"| {fmt(b)} | {fmt(c)} |"
+        chequear(celdas in README and ("✓" if r["pasa"] else "✗") in README, f"gate versión actual, {r['metrica']}: {celdas} {'pasa' if r['pasa'] else 'no pasa'}")
     chequear("40 llamadas por sesión" in README and "MAX_LLAMADAS_SESION = 40" in (RAIZ / "mcp_server" / "server.py").read_text(encoding="utf-8"),
              "server MCP: 40 llamadas por sesión")
 

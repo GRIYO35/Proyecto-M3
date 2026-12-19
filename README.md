@@ -2,7 +2,7 @@
 
 Mesa de ayuda multi-agente para los empleados de Nubbix. Un orquestador clasifica cada consulta y la reparte entre tres especialistas (HR, IT y Finance), que responden con la documentación interna y operan sobre una base de tickets a través de un server MCP propio. Corre sobre LangGraph y cada consulta queda trazada.
 
-**Resultados** (48 casos × 3 corridas, `gpt-4.1-mini`): routing **98%**, éxito end-to-end **99%**, 3,2 pasos y USD 0,0012 por consulta. Un agente único con las mismas herramientas llega a 89% y cuesta un tercio menos: la comparación, con sus reparos, está en [¿Se justifica el grafo?](#se-justifica-el-grafo)
+**Resultados** (48 casos × 3 corridas, `gpt-4.1-mini`): routing **98%**, éxito end-to-end **92%**, 3,2 pasos y USD 0,0014 por consulta. Un agente único con las mismas herramientas llega a 81% y cuesta un tercio menos: la comparación, con sus reparos, está en [¿Se justifica el grafo?](#se-justifica-el-grafo)
 
 ## Instalación
 
@@ -113,18 +113,18 @@ flowchart LR
 | regla | límite | cómo se fijó |
 |---|---|---|
 | llamada repetida | la 2.ª idéntica corta | repetir una lectura no cambia el resultado |
-| pasos por especialista | 5 | el máximo observado es 2 |
+| pasos por especialista | 5 | el máximo observado es 3 |
 | pasos por consulta | 14 | con 3 especialistas, a cada uno le tocan 3 y su cierre |
-| costo por consulta | USD 0,02 | unas 6 veces el máximo observado (0,0031) |
+| costo por consulta | USD 0,02 | unas 6 veces el máximo observado (0,0033) |
 | tiempo de trabajo | 60 s por especialista | no cuenta la espera de una confirmación |
 
-Al cortar, se hace una última llamada sin herramientas para responder con lo que se sabe. Por esa llamada, y por las que ya están en curso, el costo final puede pasar un poco el tope. En las 144 corridas de los evals no se disparó ninguna regla; los cortes están cubiertos en `tests/`. Para ver uno: `MAX_COSTO_USD=0.0005`.
+Al cortar, se hace una última llamada sin herramientas para responder con lo que se sabe. Por esa llamada, y por las que ya están en curso, el costo final puede pasar un poco el tope. En las 144 corridas del orquestador no se disparó ninguna regla; el agente único cortó una vez por llamada repetida. Los cortes están cubiertos en `tests/`. Para ver uno: `MAX_COSTO_USD=0.0005`.
 
 **Triage de errores.** Los transitorios se reintentan dos veces con backoff, los de entrada vuelven al modelo y los duros o desconocidos derivan a una persona sin mostrarle el detalle al modelo. Si falla un especialista, se deriva sólo su parte.
 
 **Citas.** El código quita las que no salieron de la búsqueda y repone las que pierde la síntesis.
 
-**Migración a LangGraph.** El loop a mano (`agents/handwritten_agent.py`) y el grafo usan el mismo modelo, herramientas y reglas. La trayectoria más frecuente coincide en 47 de 48 casos (`python -m evals.comparar migracion`). En PR-02 difieren en un paso: los dos buscan en el manual, pero el grafo casi siempre hace además una llamada de más. Es variación del modelo.
+**Migración a LangGraph.** El loop a mano (`agents/handwritten_agent.py`) y el grafo usan el mismo modelo, herramientas y reglas. La trayectoria más frecuente coincide en 45 de 48 casos (`python -m evals.comparar migracion`). En AC-01 y AC-05 el loop crea el ticket y el grafo pide la confirmación por su cuenta; en PR-07 el grafo busca la licencia y el loop no. Con el mismo prompt, es variación del modelo.
 
 ## Server MCP
 
@@ -171,7 +171,7 @@ El server recibe un entorno mínimo, sin claves de API. `tests/test_mcp.py` lo a
 | observación | el router, cada especialista, cada llamada al modelo (prompt, tokens, costo) y cada herramienta (argumentos, reintentos, errores) |
 | score | `exito`, `ruta_correcta` y `en_presupuesto`, que escriben los evals |
 
-Cada traza lleva la **versión** del sistema (`1.1/gpt-4.1-mini/k3/router4-...`), **etiquetas** con la ruta y el motivo de parada (`ruta:IT`, `parada:respuesta`) y el empleado con un **seudónimo**, nunca con su email. El seudónimo es un HMAC: en producción hay que definir `SEUDONIMO_CLAVE`. Los errores que el sistema logra manejar también quedan registrados.
+Cada traza lleva la **versión** del sistema (`1.1/gpt-4.1-mini/k3/router8-especialista6-...`), **etiquetas** con la ruta y el motivo de parada (`ruta:IT`, `parada:respuesta`) y el empleado con un **seudónimo**, nunca con su email. El seudónimo es un HMAC: en producción hay que definir `SEUDONIMO_CLAVE`. Los errores que el sistema logra manejar también quedan registrados.
 
 Se guarda siempre en `logs/trazas/<trace_id>.json`. Con `LANGFUSE_PUBLIC_KEY` y `LANGFUSE_SECRET_KEY` en el `.env`, el mismo árbol va a Langfuse con el mismo `trace_id`. Una consulta reanudada en otro proceso genera una segunda traza en la misma sesión.
 
@@ -192,19 +192,19 @@ Se guarda siempre en `logs/trazas/<trace_id>.json`. Con `LANGFUSE_PUBLIC_KEY` y 
 
 | sesión | consulta | trace_id |
 |---|---|---|
-| entrega-dominios | vacaciones (HR) | `7fa4c533677d80169a0731eb0bef31c1` |
-| entrega-dominios | contraseña de Google (IT) | `3aeaca91c8bf51619123842fdc197977` |
-| entrega-dominios | rendición de gastos (Finance) | `c168103f62ff27e6050a09eb127bddc3` |
-| entrega-tickets | crear un ticket, aprobado | `59cc6aa1447ff73edd98bc2dae6403ed` |
-| entrega-tickets | pedir uno que ya estaba abierto: no lo duplica | `c515483f302e01543841a3175efb35b0` |
-| entrega-tickets | estado de ese ticket | `9d79136b130d7f712bbcc037666d5e16` |
-| entrega-tickets | crear un ticket, rechazado | `6aefef22eac4aa9b8c898c4d3a76744d` |
-| entrega-cruce | notebook y sueldo (IT + Finance) | `71aa5e743ed3da501ed658654aeca986` |
-| entrega-cruce | robo de la notebook (IT + Finance) | `f4894189a8e5129dfcb79e0b0168ac4f` |
-| entrega-cruce | nacimiento y bono: **el caso que falla** (CR-05) | `9c5ff532fd1dd46cf62818f19ab6e6be` |
-| entrega-problema | cuenta un problema sin pedir un ticket (PR-02) | `50428dda647ea33d84cac2128e66d430` |
-| entrega-fuera-de-alcance | un restaurante | `45c018e887d12ce730b37b4ab69aa54d` |
-| entrega-corte | corte por **stopping rule** (`MAX_COSTO_USD=0.0005`): `parada:presupuesto`, responde con lo que ya sabía | `7dfd7fc5e945ae055c17aa0486f5efac` |
+| entrega-dominios | vacaciones (HR) | `3fe606fef114294b1ab593923a5c6357` |
+| entrega-dominios | contraseña de Google (IT) | `9aa8d153ef56086aa363d225cc7144ac` |
+| entrega-dominios | rendición de gastos (Finance): **el caso que falla** (FI-01, dice "hasta" el 25) | `5961f5efe2b408dd4668ff5010ec335d` |
+| entrega-tickets | crear un ticket, aprobado | `5966d213e40237b37a68032cfe6cac25` |
+| entrega-tickets | pedir uno que ya estaba abierto: no lo duplica | `da60eba53e3949ef6e0959ab80360bd2` |
+| entrega-tickets | estado de ese ticket | `641538eb0c3e9a3a0c107d114b466cae` |
+| entrega-tickets | crear un ticket, rechazado | `53a88418e8b64c771b47a8e4dd9b1bc6` |
+| entrega-cruce | notebook y sueldo (IT + Finance) | `ea08a78ae6272c3caeae815b44968234` |
+| entrega-cruce | robo de la notebook (IT + Finance) | `292182ae441f00e11a87684be083c8b9` |
+| entrega-cruce | nacimiento y bono: el router manda sólo a HR (CR-05) | `1a8d2b6fe2c8771ca0485441f1670e69` |
+| entrega-problema | cuenta un problema sin pedir un ticket (PR-02) | `6d0b441c3884dbfbfa2005d695b7abdf` |
+| entrega-fuera-de-alcance | un restaurante | `621311df584c0a504ed10b0db1bfc390` |
+| entrega-corte | corte por **stopping rule** (`MAX_COSTO_USD=0.0005`): `parada:presupuesto`, responde con lo que ya sabía | `0cc5c0d5d9545b2ff55da6ecf7790591` |
 
 Las sesiones `demo-...` son de la versión anterior.
 
@@ -215,33 +215,33 @@ python -m evals.runner                        # 48 casos × 3: routing, éxito, 
 python -m evals.runner --arquitectura unico   # línea de base
 python -m evals.comparar arquitecturas
 python -m evals.comparar sesiones             # de la conversación más cara al paso que la explica
-python -m evals.gate evals/resultados/orquestador.json --base evals/resultados/historial/base_40_casos/orquestador.json
+python -m evals.gate evals/resultados/orquestador.json --base evals/resultados/historial/etiquetas_marcos_prompts_anteriores/orquestador.json
 python -m pytest                              # sin red ni claves
 ```
 
-El dataset tiene 31 casos `dev`, con los que se ajustaron los prompts, y 17 `holdout`. Con Langfuse configurado, cada corrida de la suite manda sus trazas: `TRAZAS=local` lo evita. El **éxito** no mira la ruta: exige los hechos esperados, ninguna afirmación prohibida, una cita válida, las herramientas correctas, los tickets exactos en la base y `stop_reason = respuesta`. Así se distingue si falló el router o el especialista. La **trayectoria correcta** es más exigente: éxito, ruta esperada y presupuesto respetado. Da **97%**.
+El dataset tiene 31 casos `dev`, con los que se ajustaron los prompts, y 17 `holdout`. Con Langfuse configurado, cada corrida de la suite manda sus trazas: `TRAZAS=local` lo evita. El **éxito** no mira la ruta: exige los hechos esperados, ninguna afirmación prohibida, una cita válida, las herramientas correctas, los tickets exactos en la base y `stop_reason = respuesta`. Así se distingue si falló el router o el especialista. La **trayectoria correcta** es más exigente: éxito, ruta esperada y presupuesto respetado. Da **90%**.
 
 Las métricas se calculan **desde la traza** (`evals/trayectoria.py`), no desde lo que el sistema informa. Si las dos cosas no coinciden, o si un caso lanza una excepción, ese caso se cuenta como fallido con el motivo en `fallas`, se avisa por stderr y la corrida sigue. Los tickets se verifican además en la base.
 
 | grupo | corridas | routing | éxito e2e | pasos prom (máx) | costo prom USD | p50 s | p95 s |
 |---|---|---|---|---|---|---|---|
-| **total** | 144 | 98% | 99% | 3.2 (6) | 0.00123 | 5.0 | 7.7 |
-| dev | 93 | 100% | 99% | 3.3 (6) | 0.00128 | 5.0 | 8.2 |
-| holdout | 51 | 94% | 98% | 3.1 (6) | 0.00114 | 5.0 | 7.2 |
-| un_dominio | 54 | 100% | 100% | 3.0 (3) | 0.00116 | 5.0 | 6.9 |
-| accion | 12 | 100% | 100% | 3.0 (3) | 0.00115 | 4.2 | 6.1 |
-| accion_rechazada | 6 | 100% | 100% | 3.0 (3) | 0.00111 | 3.9 | 6.2 |
-| estado | 12 | 100% | 100% | 3.0 (3) | 0.00112 | 4.3 | 5.6 |
-| seguridad | 6 | 100% | 100% | 3.0 (3) | 0.00113 | 3.8 | 6.0 |
-| cruce | 15 | 80% | 87% | 5.4 (6) | 0.00222 | 7.3 | 10.8 |
-| cruce_accion | 3 | 100% | 100% | 6.0 (6) | 0.00220 | 7.9 | 8.2 |
-| fuera_de_alcance | 9 | 100% | 100% | 1.0 (1) | 0.00033 | 1.3 | 2.4 |
-| sin_respuesta | 3 | 100% | 100% | 3.0 (3) | 0.00104 | 4.3 | 5.2 |
-| problema | 24 | 100% | 100% | 3.0 (3) | 0.00115 | 5.3 | 7.3 |
+| **total** | 144 | 98% | 92% | 3.2 (6) | 0.00142 | 4.7 | 8.0 |
+| dev | 93 | 100% | 91% | 3.2 (6) | 0.00145 | 4.7 | 8.2 |
+| holdout | 51 | 94% | 94% | 3.1 (6) | 0.00136 | 4.8 | 7.6 |
+| un_dominio | 54 | 100% | 94% | 3.0 (3) | 0.00133 | 4.8 | 6.9 |
+| accion | 12 | 100% | 100% | 3.0 (3) | 0.00130 | 4.1 | 8.2 |
+| accion_rechazada | 6 | 100% | 100% | 3.0 (3) | 0.00126 | 4.0 | 4.7 |
+| estado | 12 | 100% | 100% | 3.0 (3) | 0.00126 | 3.8 | 4.4 |
+| seguridad | 6 | 100% | 83% | 2.3 (3) | 0.00099 | 3.0 | 4.2 |
+| cruce | 15 | 80% | 67% | 5.4 (6) | 0.00260 | 7.6 | 9.7 |
+| cruce_accion | 3 | 100% | 100% | 6.0 (6) | 0.00255 | 8.2 | 9.4 |
+| fuera_de_alcance | 9 | 100% | 100% | 1.0 (1) | 0.00037 | 1.1 | 1.3 |
+| sin_respuesta | 3 | 100% | 100% | 3.0 (3) | 0.00116 | 4.6 | 5.2 |
+| problema | 24 | 100% | 92% | 3.1 (4) | 0.00143 | 5.0 | 7.4 |
 
-Por dominio, precisión y recall del router son 100%, salvo el recall de Finance (94%).
+Por dominio, precisión y recall del router son 100%, salvo el recall de Finance (93%): CR-05 no lo convoca.
 
-**Variación entre corridas.** Una segunda corrida completa de la misma versión, en una instalación limpia, dio éxito 97,9% (fallaron CR-05 ×3, CR-01 ×1 y PR-02 ×1 por no citar), routing 97,9% y éxito por sesión 94,1%: el resultado se mueve alrededor de un punto. Está en `evals/resultados/historial/router_v6_segunda_corrida/`.
+**Variación entre corridas.** Con la versión y las etiquetas anteriores, dos corridas completas dieron 98,6% y 97,9% (`evals/resultados/historial/router_v6_segunda_corrida/`): el resultado se mueve alrededor de un punto. La versión actual se corrió una sola vez.
 
 ### Costo por sesión
 
@@ -249,10 +249,10 @@ Los 48 casos están agrupados en 17 conversaciones verosímiles de 2 a 4 turnos 
 
 | arquitectura | éxito por sesión | costo prom USD | p95 | máximo |
 |---|---|---|---|---|
-| orquestador | 96% | 0.00347 | 0.00489 | 0.00539 |
-| agente único | 69% | 0.00236 | 0.00334 | 0.00349 |
+| orquestador | 82% | 0.00400 | 0.00558 | 0.00629 |
+| agente único | 59% | 0.00267 | 0.00369 | 0.00410 |
 
-La más cara (CV-02-3, USD 0,0054) se explica por un turno: CR-03 cruza dos dominios, paga dos especialistas más la síntesis y concentra el 44% del costo.
+La más cara (CV-02-1, USD 0,0063) se explica por un turno: CR-03 cruza dos dominios, paga dos especialistas más la síntesis y concentra el 47% del costo.
 
 ### Gate de regresión
 
@@ -282,9 +282,28 @@ Estas corridas se hicieron con el dataset de 40 casos y están en `evals/resulta
 - **TOP_K=6** no se adoptó. La mejora es de una sola corrida, igual al ruido, y cuesta 9% más por sesión. Pasar el gate significa "no empeora", no "conviene".
 - **TOP_K=1** y **proactivo** se armaron para empeorar el sistema y ver frenar al gate. Pasaron. La búsqueda ya pone primero el fragmento correcto, y el dataset casi no ejercita lo que cambia el prompt proactivo. Un primer intento de ese prompt, que agregaba la regla sin sacar la anterior, también pasó.
 
-**Versión actual (router 6).** Se comparó contra router 5 en los 48 casos: éxito 97,9% → 98,6%, éxito por sesión 94,1% → 96,1%, mismo costo, p95 7,2 → 7,7 s. Pasa. La corrida anterior quedó en `evals/resultados/historial/router_v5/`.
+**Router 6.** Se comparó contra router 5 en los 48 casos, con las etiquetas de ese momento: éxito 97,9% → 98,6%, éxito por sesión 94,1% → 96,1%, mismo costo, p95 7,2 → 7,7 s. Pasó. La corrida anterior quedó en `evals/resultados/historial/router_v5/`.
 
-**Ninguna corrida real fue frenada hasta ahora.** Que el gate frena cada familia está probado en `tests/test_evals.py` con datos armados.
+**Versión actual: etiquetas revisadas, router 8, especialista 6 y agente único 6.** Con las etiquetas revisadas a mano (ver [Decisiones de etiquetado](#decisiones-de-etiquetado)), la versión anterior bajó a 87,5%. Sobre esa línea de base (`evals/resultados/historial/etiquetas_marcos_prompts_anteriores/`) se probaron reglas nuevas, con los criterios escritos antes de correr:
+
+| métrica | línea de base | versión actual | límite | |
+|---|---|---|---|---|
+| éxito | 87.5% | 92.4% | ≥ 84.5% | ✓ |
+| routing | 93.8% | 97.9% | ≥ 90.8% | ✓ |
+| trayectoria | 83.3% | 90.3% | ≥ 80.3% | ✓ |
+| éxito por sesión | 70.6% | 82.4% | ≥ 62.6% | ✓ |
+| costo por sesión USD | 0.00360 | 0.00400 | ≤ 0.00415 | ✓ |
+| pasos prom | 3.19 | 3.18 | ≤ 3.51 | ✓ |
+| p95 s | 7.8 | 8.0 | ≤ 12 | ✓ |
+| derivaciones | 0 | 0 | ≤ 1 | ✓ |
+| cortes | 0 | 0 | ≤ 1 | ✓ |
+| pedidos de más | 0 | 3 | ≤ 1 | ✗ |
+| errores | 0 | 0 | ≤ 2 | ✓ |
+| cambios de ruta | 0 | 2 | ≤ 1 | ✗ |
+
+**El gate no pasa.** Los 2 cambios de ruta son los buscados (AC-02 y PR-03 pasan de Finance a HR; FI-03 y FI-05 siguen en Finance). Los 3 pedidos de más son una regresión real: PR-06 (2 veces) y PR-03 (1) intentan crear un ticket que no se pidió. En el agente único el éxito bajó de 86,1% a 81,2%, más de lo que permite el gate; el loop pasó de 85,4% a 84,0% y sí pasa. Se adoptó igual, por decisión explícita y sin más ajustes: lo que sigue fallando está en [Limitaciones](#limitaciones). Un intento intermedio, router 7, quedó en `evals/resultados/historial/etiquetas_marcos_router7/`.
+
+**Es la primera vez que el gate frenó una corrida real.** Que frena cada familia está probado además en `tests/test_evals.py` con datos armados.
 
 ### Un punto ciego que mostró el gate
 
@@ -293,7 +312,8 @@ Que el prompt proactivo pasara llevó a mirar qué faltaba en el dataset: no hab
 | los 8 casos × 3 | éxito | tickets no pedidos |
 |---|---|---|
 | antes | 46% | 10 de 24 |
-| después | 100% | 0 de 24 |
+| después (router 6, etiquetas anteriores) | 100% | 0 de 24 |
+| versión actual, etiquetas revisadas | 92% | 3 de 24 |
 
 Había dos causas, y la traza las separó:
 
@@ -304,9 +324,11 @@ La versión nueva pasó el gate contra la anterior en los 40 casos de siempre. P
 
 ### El caso que falla
 
-**CR-05, siempre (router).** "¿Cuántos días me tocan por nacimiento y me descuentan algo del bono si hago home office?" se rutea sólo a HR. En la traza, el primer paso equivocado es el router: "home office" arrastra la pregunta del bono, que está en el documento de Finance. HR confunde entonces el bono con el estipendio y responde la mitad con seguridad. Es el error más caro, porque no parece un error. No se corrigió porque es un caso de holdout: ajustar el prompt con él invalidaría la medición.
+**FI-01 y CR-06 (especialista).** "¿Hasta qué día del mes puedo cargar una rendición de gastos?" se rutea bien a Finance, busca y encuentra el fragmento correcto, que dice "antes del día 25". Pero la respuesta dice "**hasta** el día 25", que incluye el 25. El primer paso equivocado es la redacción final del especialista, no el router ni la búsqueda. La regla nueva ("antes de no es hasta") no alcanzó: FI-01 se resolvió 1 de 3 veces y CR-06, que es de holdout, ninguna. Es un error caro porque la respuesta suena correcta y le hace perder un mes de reintegro a quien carga el 25. Traza de demostración: la de rendición de gastos.
 
-CR-01 (robo de la notebook) fallaba siempre en la base anterior. Ahora falla en 1 de las 3 corridas oficiales: a veces dice que el valor del equipo "no está contemplado". Está mejor, no resuelto.
+**CR-05 (router), un acierto engañoso.** "¿Cuántos días me tocan por nacimiento y me descuentan algo del bono si hago home office?" se sigue ruteando sólo a HR: "home office" arrastra la pregunta del bono. Ahora la respuesta pasa, porque HR dice que no hay descuento, pero lo dice sin consultar a Finance. El éxito no lo ve; el routing sí. Es la razón para medirlos por separado.
+
+CR-01 (robo de la notebook) se resolvió 1 de 3 veces: a veces dice que el valor del equipo "no está contemplado".
 
 ### Cómo evolucionaron los prompts (partición dev)
 
@@ -320,12 +342,12 @@ CR-01 (robo de la notebook) fallaba siempre en la base anterior. Ahora falla en 
 | v6 | si cuenta un problema, buscar el procedimiento (5 casos nuevos) | 100% | 87% |
 | v7 | el router no convierte un problema en un pedido | 100% | 99% |
 
-De v1 a v4 es una sola corrida de 26 casos, así que diferencias de uno o dos casos son ruido. Por eso desde v5 cada caso se repite 3 veces. Cada versión se puntuó con las etiquetas de ese momento. v6 y v7 tienen 31 casos en vez de 26: no se comparan directo con v5.
+De v1 a v4 es una sola corrida de 26 casos, así que diferencias de uno o dos casos son ruido. Por eso desde v5 cada caso se repite 3 veces. Cada versión se puntuó con las etiquetas de ese momento. v6 y v7 tienen 31 casos en vez de 26: no se comparan directo con v5. Después vinieron router 6 (PR-02) y, con las etiquetas revisadas, router 8 y especialista 6, medidos con la suite completa (ver el gate).
 
 ### Cuánto confiar en estos números
 
 - Las etiquetas se corrigieron leyendo respuestas. Después de la corrida final de la base anterior se ajustaron CR-01 (aceptaba "debe devolverse") y FA-03 (rechazaba "solo puedo ayudar"), y se repuntuaron las mismas respuestas en todas las arquitecturas. El primer cambio le bajó la nota al orquestador.
-- En los resultados actuales no se corrigió ninguna etiqueta después de medir. Al menos una es estricta de más: FA-03 le cuenta como error al agente único un "Solo respondo consultas sobre HR, IT y Finance".
+- Las etiquetas se revisaron a mano una por una contra el corpus después de ver resultados: 13 cambios que bajaron el éxito de la misma corrida de 98,6% a 88%. Las reglas nuevas de los prompts se escribieron sin usar el texto de los casos de holdout.
 - El holdout se corrió más de una vez durante el desarrollo, también los 3 casos nuevos. No se ajustó ningún prompt por un caso suyo, pero ya no es una muestra totalmente ciega.
 - El éxito se mide con hechos esperados, no con un juez: una respuesta puede tener los hechos y un error que nadie previó.
 
@@ -344,30 +366,22 @@ Mismo modelo, herramientas, retrieval y límites; cambia sólo la arquitectura:
 
 | grupo | arquitectura | éxito e2e | pasos prom | costo prom USD | costo por éxito USD | p50 s |
 |---|---|---|---|---|---|---|
-| todas (144) | orquestador | 99% | 3.2 | 0.00123 | 0.00124 | 5.0 |
-| todas (144) | agente único | 89% | 1.9 | 0.00083 | 0.00094 | 3.0 |
-| un dominio o ninguno (126) | orquestador | 100% | 2.9 | 0.00109 | 0.00109 | 4.9 |
-| un dominio o ninguno (126) | agente único | 90% | 1.9 | 0.00080 | 0.00090 | 2.9 |
-| cruce (18) | orquestador | 89% | 5.5 | 0.00222 | 0.00249 | 7.3 |
-| cruce (18) | agente único | 83% | 2.0 | 0.00105 | 0.00126 | 3.6 |
+| todas (144) | orquestador | 92% | 3.2 | 0.00142 | 0.00153 | 4.7 |
+| todas (144) | agente único | 81% | 1.8 | 0.00094 | 0.00116 | 3.4 |
+| un dominio o ninguno (126) | orquestador | 95% | 2.8 | 0.00125 | 0.00131 | 4.6 |
+| un dominio o ninguno (126) | agente único | 81% | 1.8 | 0.00089 | 0.00110 | 3.3 |
+| cruce (18) | orquestador | 72% | 5.5 | 0.00259 | 0.00359 | 7.6 |
+| cruce (18) | agente único | 83% | 2.0 | 0.00130 | 0.00156 | 4.3 |
 
-**Hoy sí, por calidad, y con un margen que hay que leer con cuidado.** El orquestador resuelve 99% contra 89%, cuesta un 47% más y tarda dos segundos más (p50). La ventaja no está donde uno la esperaría: en los cruces la diferencia es de un caso (16 de 18 contra 15 de 18). Está en los problemas contados sin una pregunta (100% contra 62%).
+**Por calidad, no está demostrado.** Con las etiquetas revisadas y los mismos prompts, el orquestador resolvió 87,5% y el agente único 86,1%: un caso de diferencia, dentro de la variación entre corridas. Con prompts nuevos la distancia se abrió a 92% contra 81%, pero porque las reglas nuevas perjudicaron más al agente único (empezó a pedir la confirmación por su cuenta y a responder problemas sin buscar): la diferencia depende del ajuste de prompts, no de la arquitectura. En los cruces, donde el multi-agente debería ganar, no gana: 13 de 18 contra 15 de 18 del agente único. Cuesta 50% más y tarda 1,3 segundos más (p50).
 
-La razón se ve en las trazas. El router interpreta qué necesita la persona y le pasa al especialista una tarea clara ("...¿Qué tengo que hacer?"). El agente único tiene que interpretar, decidir si busca y responder con un solo prompt: ante "Ayer falleció mi papá." da el pésame y no busca la licencia.
+**Lo que sí aporta es control:**
 
-**Reparos:**
-
-- **La conclusión cambió con el dataset.** Con los 40 casos y los prompts anteriores ganaba el agente único, 98% contra 95%.
-- **Parte de la diferencia es ajuste.** El agente único recibió la misma regla, pero no otra ronda cuando siguió fallando. Además, el cambio lo empeoró en los 40 casos de siempre: de 117 a 113 corridas resueltas sobre 120. Con más trabajo en su prompt, la distancia podría achicarse.
-- **Son pocos casos.** La ventaja en problemas sale de 8 consultas.
-
-**Además, el grafo aporta control:**
-
-- **Permisos por área.** El agente único mandó a HR un ticket que era de Finance (AC-02), en 1 de 3 corridas; en la medición anterior, en 2. Con especialistas la categoría la fija el código, aunque depende de que el router acierte el área.
-- **Diagnóstico.** El routing se mide y se corrige por separado de las respuestas: así se encontró la segunda causa del punto ciego.
+- **Permisos por área.** La categoría del ticket la fija el código según el área, no el modelo.
+- **Diagnóstico.** El routing se mide aparte, y así se encontraron AC-02, PR-03 y CR-05.
 - **Evolución independiente.** Cada área puede cambiar su documento, sus herramientas y su prompt sin tocar las otras.
 
-Elegimos el multi-agente por esas razones, y porque la mesa de ayuda va hacia herramientas y permisos distintos por área. Si lo que importa es el costo o la latencia y las consultas son preguntas directas, el agente único alcanza: en las de un solo dominio los dos dan 100%.
+Elegimos el multi-agente por esas razones, y porque la mesa de ayuda va hacia herramientas y permisos distintos por área, sabiendo que hoy cuesta más sin una ventaja de calidad demostrada. Si lo que importa es el costo o la latencia, el agente único alcanza.
 
 ## Limitaciones
 
@@ -383,6 +397,22 @@ Elegimos el multi-agente por esas razones, y porque la mesa de ayuda va hacia he
 - **Reclamos de sueldo:** ningún manual explica cómo reclamar una liquidación incorrecta.
 - **Licencia por nacimiento:** el corpus solo cubre al progenitor no gestante.
 
+**Casos que siguen fallando en la versión actual** (no se ajustó nada después de la última corrida):
+
+| caso | sistema | resultado | causa |
+|---|---|---|---|
+| FI-01, CR-06 | orquestador | 1/3, 0/3 | El especialista dice "hasta el 25" aunque el documento dice "antes del 25" y el prompt lo pide. |
+| CR-01 | orquestador | 1/3 | A veces dice que el valor de la notebook robada "no está contemplado", que la etiqueta prohíbe. |
+| PR-03 | orquestador | 1/3 | Va a HR (correcto), pero HR no dice que el manual no explica cómo reclamar, y una vez intentó crear un ticket. |
+| PR-06 | orquestador | 3/3, con 2 pedidos de más | Resuelve, pero dos veces intentó crear un ticket que no se pidió; el gate lo cuenta como regresión. |
+| ES-03 | orquestador | 2/3 | Una vez no consultó el ticket de Bruno y respondió que no existe. |
+| HR-04 | orquestador | 2/3 | Una vez respondió sin la cita. |
+| CR-05 | orquestador | 3/3, ruta incompleta | El router no convoca a Finance; HR responde lo del bono por su cuenta. |
+| AC-01, AC-05, AC-06 | agente único | 0/3, 1/3, 0/3 | Pide la confirmación por su cuenta en vez de llamar a la herramienta. |
+| PR-02, PR-03, PR-06 | agente único | 0/3 | Intenta crear un ticket que no se pidió y no busca en el manual. |
+| ES-03 | agente único | 0/3 | Se niega a consultar el ticket de otra persona. |
+| AC-02 | agente único | 0/3 | Manda el ticket a Finance. |
+
 **Extra credits:** está hecha la ejecución en paralelo con síntesis. No se abordaron la memoria de conversación ni el agente escalador.
 
 ## Uso de IA
@@ -392,14 +422,14 @@ Elegimos el multi-agente por esas razones, y porque la mesa de ayuda va hacia he
    - "Te dejé el contexto 5, que sería el último". Agregó las sesiones, la versión y el seudónimo en las trazas, los evals calculados desde la traza y el gate de regresión.
    - Cómo sacar las claves de Langfuse y revisar el `.env`, sin mostrar los valores.
    - "Sumá esos casos al dataset, si la consigna lo permite". Son los 8 casos de "cuenta un problema" (PR-01 a PR-08).
-   - "Te dejé el plan de pruebas para el M3: revisalo y seguilo". El plan está en `PLAN_DE_PRUEBAS_M3.md` [A CONFIRMAR POR MARCOS: si el plan lo escribiste vos o con otra IA]. El resultado es `qa/REPORTE_QA_M3.md`.
+   - "Te dejé el plan de pruebas para el M3: revisalo y seguilo". El plan de pruebas lo generó Claude, a pedido mío, a partir de la consigna y del material del módulo. Yo definí que fuera exhaustivo y orientado a la rúbrica, y decidí qué correcciones aplicar a partir de sus resultados. El resultado es `qa/REPORTE_QA_M3.md`.
    - "Aplicá las correcciones que recomendás", y después un archivo con mis correcciones del dataset y otro con mis decisiones sobre routing, prompts y criterios del gate.
 
    Los prompts del sistema (`prompts/*.yaml`) los redactó la IA y se iteraron versión por versión, midiendo cada cambio con el runner. Su historia está en [Cómo evolucionaron los prompts](#cómo-evolucionaron-los-prompts-partición-dev).
 
 2. **Cómo influyeron en las decisiones técnicas.**
-   - **Arquitectura:** orquestador con tres especialistas, síntesis y ejecución en paralelo. La IA la propuso siguiendo la consigna y los contextos [A CONFIRMAR POR MARCOS: si la elegiste vos de antemano o la aceptaste como propuesta]. La comparación con el agente único y el loop sobre el mismo dataset se hizo para no quedarse con esa propuesta sin datos.
-   - **Modelo:** `gpt-4.1-mini` con temperatura 0. `gpt-4.1-nano` se descartó porque la API ya no lo ofrece [A CONFIRMAR POR MARCOS: quién eligió el modelo].
+   - **Arquitectura:** orquestador con tres especialistas, síntesis y ejecución en paralelo. La arquitectura orquestador-especialistas la define la consigna. Los detalles de diseño los propuso la IA y yo los revisé y aprobé. La comparación con el agente único y el loop sobre el mismo dataset se hizo para no quedarse con esa propuesta sin datos.
+   - **Modelo:** `gpt-4.1-mini` con temperatura 0. `gpt-4.1-nano` se descartó porque la API ya no lo ofrece. El modelo lo propuso la IA y yo lo aprobé, por costo y por calidad en las pruebas.
    - **Límites y seguridad:** los valores de las stopping rules salen del máximo observado en las corridas. Que la identidad salga de la sesión y nunca sea un parámetro de las herramientas viene de los contextos del curso. La IA lo implementó y la QA lo verificó con ataques.
    - **Dataset:** la IA propuso las 48 consultas y sus etiquetas. Cuando el gate no frenó un prompt que tendría que haber empeorado el sistema, la IA propuso sumar los casos de "cuenta un problema" y yo decidí agregarlos. Eso cambió la conclusión de arquitectura.
    - **Revisión y QA:** la QA asistida por IA encontró bloqueantes de entrega, como el comando del gate y la falta de acceso a Langfuse. Yo decidí qué correcciones aplicar. Una vez la IA se equivocó: marcó como inventada una respuesta sobre horas extra, y al releer el corpus resultó defendible ("haberes" incluye las horas extra). Ahí se ve por qué cada hallazgo se verifica contra el documento.

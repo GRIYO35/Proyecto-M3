@@ -158,3 +158,20 @@ Fijado de antemano:
 - CR-05 (holdout) volvió a 0/3 en el orquestador: el router sigue mandándolo sólo a HR.
 
 Según lo fijado de antemano, no se ajustó nada después de ver la corrida. Costo de la corrida: USD ≈ 0,47.
+
+### 9.2 Última corrida (router 8, especialista 6, agente único 6), adoptada sin más ajustes
+
+| | orquestador | agente único | loop |
+|---|---|---|---|
+| éxito e2e (línea de base → final) | 87,5% → **92,4%** | 86,1% → **81,2%** | 85,4% → **84,0%** |
+| routing | 93,8% → 97,9% | — | — |
+| éxito por sesión | 70,6% → 82,4% | 72,5% → 58,8% | 70,6% → 64,7% |
+| pasos promedio | 3,19 → 3,18 | 1,92 → 1,84 | 1,90 → 1,86 |
+| costo por consulta USD | 0,00128 → 0,00142 | 0,00089 → 0,00094 | 0,00087 → 0,00090 |
+
+Gate:
+- **Orquestador: no pasa.** Hay 2 cambios de ruta, que son los buscados (AC-02 y PR-03 a HR; FI-03 y FI-05 siguen en Finance). Hay 3 pedidos de más (PR-06 ×2, PR-03 ×1), y esos son una regresión.
+- **Agente único: no pasa.** El éxito baja 4,9 puntos.
+- **Loop: pasa.**
+
+Marcos decidió adoptar la versión igual. Lo que sigue fallando está en "Limitaciones" del README. Costo de las tres corridas: USD ≈ 0,48.
