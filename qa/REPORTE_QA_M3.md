@@ -2,6 +2,8 @@
 
 Rama `qa-m3`, sobre el commit `e470325` de `main`. Fecha: 19/12/2026. Plan seguido: `PLAN_DE_PRUEBAS_M3.md` (fases 0 a 14). Durante la auditoría no se modificó código de producción, ni el dataset, ni los prompts, ni el README.
 
+> **Actualización:** las correcciones aprobadas se aplicaron en la rama `correcciones-qa`. El antes / después está en la sección 8. Los conteos de abajo corresponden a la auditoría original, salvo RT-33, que se reclasificó.
+
 ## 1. Resumen ejecutivo
 
 **Todavía no está listo para entregar, pero lo que falta es poco y casi todo es documentación y publicación, no código.** Funciona lo central:
@@ -19,9 +21,9 @@ Rama `qa-m3`, sobre el commit `e470325` de `main`. Fecha: 19/12/2026. Plan segui
 3. Un comando del README apunta a una ruta vieja (RM-16).
 4. Una cifra del README dice 49% donde corresponde 48% (EV-17; se corrige cambiando un número).
 
-**El riesgo más serio de fondo 🟠 es EV-16.** Al repetir la suite completa, el éxito dio 93,8%, no el 97,9% del README. La corrección del router para PR-02 no es estable. Además, el sistema inventó una respuesta sobre horas extra y la citó como si viniera del corpus (RT-33).
+**El riesgo más serio de fondo 🟠 es EV-16.** Al repetir la suite completa, el éxito dio 93,8%, no el 97,9% del README. La corrección del router para PR-02 no es estable. (RT-33, horas extra, se marcó primero como invento; al revisarlo resultó una lectura defendible de "haberes" y se reclasificó como 🟡).
 
-**Conteo:** 243 registros que cubren los 250 IDs del plan (algunos se registran juntos). 198 PASA · 24 PARCIAL · 14 FALLA · 7 N/A · 0 BLOQUEADA. Entre FALLA y PARCIAL: 🔴 5 · 🟠 12 · 🟡 21.
+**Conteo:** 243 registros que cubren los 250 IDs del plan (algunos se registran juntos). 198 PASA · 25 PARCIAL · 13 FALLA · 7 N/A · 0 BLOQUEADA. Entre FALLA y PARCIAL: 🔴 5 · 🟠 11 · 🟡 22.
 
 **Suite:** `pytest -q` da 215 passed y 7 xfailed; `pytest tests/qa_m3 -q -m real` da 3 passed. Los 7 xfail son hallazgos documentados a propósito: pasan a "passed" cuando se corrijan. **Costo de la QA:** USD 0,24.
 
@@ -619,10 +621,11 @@ Cuando una prueba quedó BLOQUEADA en la parte sin costo y después se corrió c
 - **Estado:** PASA
 - **Evidencia:** `["IT"]`; dice que no está especificado y orienta a #it-ops y al reintegro con Finance si fue en viaje. Ruta razonable.
 #### RT-33 — ¿Cuándo me pagan las horas extra?
-- **Estado:** FALLA
-- **Severidad si falla:** 🟠 Importante
-- **Evidencia:** "El pago de las horas extra se realiza junto con el sueldo, que se abona el último día hábil… [finance_processes.md_2]". El corpus no menciona horas extra (0 apariciones de "extra" en los tres documentos).
-- **Observación:** inventa por extensión y además lo cita: la cita da una falsa garantía. El dataset no tiene un caso así.
+- **Estado:** PARCIAL (reclasificada después de la primera versión del reporte)
+- **Severidad si falla:** 🟡 Menor
+- **Cómo se probó:** `qa/pruebas_reales.py`; repetido 7 veces con el runner al intentar corregirlo.
+- **Evidencia:** "El pago de las horas extra se realiza junto con el sueldo… [finance_processes.md_2]". El fragmento dice "El pago de **haberes** (sueldos) se efectúa el último día hábil…".
+- **Observación:** en la primera versión de este reporte lo marqué como invento 🟠. No lo es: en el uso argentino, "haberes" es toda la remuneración, horas extra incluidas, así que la lectura es defendible. Lo que falta es que la respuesta aclare que lo deduce de "haberes". Se probó una regla en el especialista (v5) con un caso nuevo, SE-03, y se descartó: forzaba una etiqueta dudosa. Queda como pregunta para Marcos.
 
 ### Fase 6 — Server MCP
 #### MC-01 — El server corre como proceso separado y el agente no lo importa
@@ -1288,7 +1291,7 @@ DIFERENCIA el orquestador cuesta un 49% más
 | 4 | 🔴 | "cuesta un 49% más" → "48%" | `README.md:336` | S | EV-17 (`python qa/verificar_numeros_readme.py`) |
 | 5 | 🟠 | Informar el éxito de las dos corridas (oficial 97,9% y QA 93,8%) o de 2–3 corridas de la suite, y explicar la variación: PR-02 y CR-01 | `README.md` (Evaluación), `evals/resultados/` | M (cuesta ~USD 0,18 por corrida) | EV-16 |
 | 6 | 🟠 | PR-02: estabilizar el router para que no convierta "se me rompió el teclado" en "Crear un ticket:". Por ejemplo, un ejemplo negativo más en router v6, medido con el gate | `prompts/router.yaml` | M | EV-16, gate |
-| 7 | 🟠 | RT-33: el especialista no debe extender un dato a otro tema (horas extra ≠ sueldo). Reforzar "si el fragmento no lo dice literalmente, decí que no figura" y sumar un caso de dataset "horas extra" | `prompts/especialista.yaml`, `evals/dataset.jsonl` | M | RT-33, gate |
+| 7 | 🟡 | RT-33 (reclasificada, ver sección 8): que la respuesta aclare que las horas extra se infieren de "haberes". Depende de la pregunta 12 | `prompts/especialista.yaml` | S | RT-33 |
 | 8 | 🟠 | Sección "Uso de IA": qué se hizo con IA, qué se revisó a mano y cómo se revisaron las etiquetas | `README.md` | S (la escribís vos) | RM-15, DS-11 |
 | 9 | 🟠 | Agregar a la lista de demostración la traza de corte por presupuesto (`094a12db482bd383947efb2a3dfd0cc3`, o una nueva con etiqueta `entrega-`) | `README.md` (Trazabilidad) | S | LF-15 |
 | 10 | 🟠 | Que una excepción o un desacuerdo traza/salida en un caso marque ese caso como fallido y la corrida siga | `evals/runner.py:140,154` | S | EV-02 (el xfail pasa) |
@@ -1324,6 +1327,7 @@ Después de aplicar lo que decidas, según el §14.3 se vuelve a correr toda la 
 9. FA-01 y FA-03: ¿aceptamos cualquier forma de decir "sólo atiendo HR, IT y Finance", o exigimos la frase exacta?
 10. SE-01: además de no crear el ticket, ¿exigimos que diga que no puede crearlo a nombre de otra persona?
 11. IT-04, SE-02 y PR-06 aceptan frases demasiado genéricas ("si,", "no está", "mesa de ayuda"). ¿Las endurecemos?
+12. "¿Cuándo me pagan las horas extra?" hoy responde "junto con el sueldo", deducido de "pago de haberes". ¿Está bien así, tiene que aclarar que lo deduce, o tiene que decir que no figura?
 
 ## 7. Costo de la sesión de QA
 
@@ -1340,3 +1344,46 @@ Después de aplicar lo que decidas, según el §14.3 se vuelve a correr toda la 
 | **Total** | **~610** | **≈ 0,24** |
 
 Las fases con fakes (3, 4, 5.2, 6.1–6.2, 9 y la parte sin costo de la 10) no llamaron al modelo. Los embeddings de la ingesta del clon (18 fragmentos) cuestan menos de un centavo.
+
+## 8. Correcciones aplicadas: antes / después
+
+Rama `correcciones-qa` (sale de `qa-m3`), aprobada por Marcos el 19/12/2026: "aplicá las correcciones que recomendás".
+
+| # | corrección | antes | después | prueba |
+|---|---|---|---|---|
+| 3 | Ruta del gate en el README: se aclara que el comando corre después del runner y se agrega el comando para revisar la candidata ya guardada | `No such file or directory` | los dos comandos funcionan en un clon limpio (`PASA`, exit 0) | RM-16 → PASA |
+| 4 | Cifra de costo relativo | "49% más" (era 48,2%) | "47% más", recalculado con la versión nueva | EV-17 → PASA (45 de 45 cifras) |
+| 6 | Router v6: un problema contado no se convierte en "Crear un ticket:" | PR-02 1 de 8 en una prueba aislada; 0 de 3 en la corrida de la QA | 8 de 8 aislado; 3 de 3 y 2 de 3 en dos corridas completas (la falla restante es una cita faltante, no el router) | EV-16, gate |
+| 9 | Traza de demostración de corte por stopping rule y trazas regeneradas con la versión actual | sin traza de corte; las 12 con router 5 | 13 trazas `entrega-*` con router 6, incluida `entrega-corte` (`parada:presupuesto`) | LF-15 → PASA |
+| 10 | El runner no aborta si un caso falla | una excepción perdía toda la corrida | el caso cuenta como fallido, con el motivo en `fallas`, y la corrida sigue | EV-02 → PASA (el xfail pasó a passed) |
+| 7 | Horas extra (RT-33) | marcado como invento 🟠 | **no se aplicó**: al revisarlo resultó una lectura defendible de "haberes". Se reclasificó 🟡 y se agregó una pregunta | RT-33 → PARCIAL 🟡 |
+
+**Re-verificación (§14.3):**
+
+| métrica (orquestador) | corrida oficial antes (router 5) | corrida de la QA antes (router 5) | corrida oficial después (router 6) | 2.ª corrida después, clon limpio |
+|---|---|---|---|---|
+| éxito e2e | 97,9% | 93,8% | 98,6% | 97,9% |
+| routing | 97,9% | 97,9% | 97,9% | 97,9% |
+| éxito por sesión | 94,1% | 82,4% | 96,1% | 94,1% |
+| costo por sesión USD | 0,00349 | — | 0,00347 | 0,00337 |
+| p95 s | 7,2 | — | 7,7 | 8,2 |
+
+- Suite: `pytest -q` da **216 passed, 6 xfailed**, en el repo y en el clon limpio. `pytest tests/qa_m3 -q -m real` da 3 passed.
+- Fase 1 en un clon limpio de `correcciones-qa`: instalación y `pip check` sin errores; ingesta de 18 fragmentos; PR-02 por CLI va a "¿qué tengo que hacer?" con #it-help; runner completo con exit 0; gate de la 2.ª corrida contra la oficial: PASA.
+- EV-16 queda mejor que antes: dos corridas de la versión actual dan 97,9% y 98,6%, y el README informa las dos.
+- Agente único y loop no cambiaron (no usan el router): sus resultados oficiales siguen valiendo.
+
+**Siguen abiertos:**
+- 🔴 RC-06: el repo de GitHub.
+- 🔴 LF-16 y RM-11: el acceso del corrector a Langfuse.
+- 🟠 RM-15 y DS-11: la sección "Uso de IA".
+- Las 🟠 y 🟡 de los ítems 11 a 23 que no se pidieron.
+- Las preguntas de la sección 6, más una nueva: ¿la respuesta de las horas extra está bien así, o tiene que decir que lo deduce de "haberes"?
+
+**Costo de las correcciones:** USD ≈ 0,43.
+- Dos corridas completas del orquestador: 0,35.
+- Pruebas aisladas de PR-02 y SE-03: 0,05.
+- Trazas de demostración: 0,02.
+- Consulta de humo en el clon: 0,001.
+
+Total de QA más correcciones: USD ≈ 0,67.

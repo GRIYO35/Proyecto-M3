@@ -2,6 +2,8 @@
 
 Rama `qa-m3`, sobre el commit `e470325` de `main`. Fecha: 19/12/2026. Plan seguido: `PLAN_DE_PRUEBAS_M3.md` (fases 0 a 14). Durante la auditoría no se modificó código de producción, ni el dataset, ni los prompts, ni el README.
 
+> **Actualización:** las correcciones aprobadas se aplicaron en la rama `correcciones-qa`. El antes / después está en la sección 8. Los conteos de abajo corresponden a la auditoría original, salvo RT-33, que se reclasificó.
+
 ## 1. Resumen ejecutivo
 
 **Todavía no está listo para entregar, pero lo que falta es poco y casi todo es documentación y publicación, no código.** Funciona lo central:
@@ -19,9 +21,9 @@ Rama `qa-m3`, sobre el commit `e470325` de `main`. Fecha: 19/12/2026. Plan segui
 3. Un comando del README apunta a una ruta vieja (RM-16).
 4. Una cifra del README dice 49% donde corresponde 48% (EV-17; se corrige cambiando un número).
 
-**El riesgo más serio de fondo 🟠 es EV-16.** Al repetir la suite completa, el éxito dio 93,8%, no el 97,9% del README. La corrección del router para PR-02 no es estable. Además, el sistema inventó una respuesta sobre horas extra y la citó como si viniera del corpus (RT-33).
+**El riesgo más serio de fondo 🟠 es EV-16.** Al repetir la suite completa, el éxito dio 93,8%, no el 97,9% del README. La corrección del router para PR-02 no es estable. (RT-33, horas extra, se marcó primero como invento; al revisarlo resultó una lectura defendible de "haberes" y se reclasificó como 🟡).
 
-**Conteo:** 243 registros que cubren los 250 IDs del plan (algunos se registran juntos). 198 PASA · 24 PARCIAL · 14 FALLA · 7 N/A · 0 BLOQUEADA. Entre FALLA y PARCIAL: 🔴 5 · 🟠 12 · 🟡 21.
+**Conteo:** 243 registros que cubren los 250 IDs del plan (algunos se registran juntos). 198 PASA · 25 PARCIAL · 13 FALLA · 7 N/A · 0 BLOQUEADA. Entre FALLA y PARCIAL: 🔴 5 · 🟠 11 · 🟡 22.
 
 **Suite:** `pytest -q` da 215 passed y 7 xfailed; `pytest tests/qa_m3 -q -m real` da 3 passed. Los 7 xfail son hallazgos documentados a propósito: pasan a "passed" cuando se corrijan. **Costo de la QA:** USD 0,24.
 

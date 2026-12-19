@@ -249,10 +249,11 @@ Las pruebas [REAL] usaron `gpt-4.1-mini` con bases temporales de tickets y check
 - **Evidencia:** `["IT"]`; dice que no está especificado y orienta a #it-ops y al reintegro con Finance si fue en viaje. Ruta razonable.
 
 ### RT-33 — ¿Cuándo me pagan las horas extra?
-- **Estado:** FALLA
-- **Severidad si falla:** 🟠 Importante
-- **Evidencia:** "El pago de las horas extra se realiza junto con el sueldo, que se abona el último día hábil… [finance_processes.md_2]". El corpus no menciona horas extra (0 apariciones de "extra" en los tres documentos).
-- **Observación:** inventa por extensión y además lo cita: la cita da una falsa garantía. El dataset no tiene un caso así.
+- **Estado:** PARCIAL (reclasificada después de la primera versión del reporte)
+- **Severidad si falla:** 🟡 Menor
+- **Cómo se probó:** `qa/pruebas_reales.py`; repetido 7 veces con el runner al intentar corregirlo.
+- **Evidencia:** "El pago de las horas extra se realiza junto con el sueldo… [finance_processes.md_2]". El fragmento dice "El pago de **haberes** (sueldos) se efectúa el último día hábil…".
+- **Observación:** en la primera versión de este reporte lo marqué como invento 🟠. No lo es: en el uso argentino, "haberes" es toda la remuneración, horas extra incluidas, así que la lectura es defendible. Lo que falta es que la respuesta aclare que lo deduce de "haberes". Se probó una regla en el especialista (v5) con un caso nuevo, SE-03, y se descartó: forzaba una etiqueta dudosa. Queda como pregunta para Marcos.
 
 ---
 

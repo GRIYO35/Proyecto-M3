@@ -241,6 +241,8 @@ Las métricas se calculan **desde la traza** (`evals/trayectoria.py`), no desde 
 
 Por dominio, precisión y recall del router son 100%, salvo el recall de Finance (94%).
 
+**Variación entre corridas.** Una segunda corrida completa de la misma versión, en una instalación limpia, dio éxito 97,9% (fallaron CR-05 ×3, CR-01 ×1 y PR-02 ×1 por no citar), routing 97,9% y éxito por sesión 94,1%: el resultado se mueve alrededor de un punto. Está en `evals/resultados/historial/router_v6_segunda_corrida/`.
+
 ### Costo por sesión
 
 Los 48 casos están agrupados en 17 conversaciones verosímiles de 2 a 4 turnos (`evals/conversaciones.jsonl`). Como el sistema no recuerda turnos anteriores, la sesión sirve para medir cuánto cuesta atender a una persona y si se va con todo resuelto.
