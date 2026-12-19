@@ -105,3 +105,26 @@ Rama `correcciones-qa` (sale de `qa-m3`), aprobada por Marcos el 19/12/2026: "ap
 - Consulta de humo en el clon: 0,001.
 
 Total de QA más correcciones: USD ≈ 0,67.
+
+## 9. Revisión del dataset de Marcos: criterios del gate (escritos antes de correr)
+
+Rama `dataset-revision-marcos`. **Línea de base:** la corrida de hoy con las etiquetas de Marcos y los prompts anteriores (router 6, especialista 4, agente único 4), commit `655bb87`, `evals/resultados/{orquestador,unico,loop}.json`. **Candidata:** router 7 con las descripciones de HR y Finance nuevas, especialista 5 y agente único 5 (tres reglas generales: plazos con las palabras del documento, empatía ante situaciones personales difíciles, no crear tickets para otra persona), SE-01 sin tickets y alternativas en letras (V-2). Una sola corrida completa de los tres sistemas, 48 casos × 3.
+
+Se compara con `python -m evals.gate <candidata> --base <línea de base>` y los criterios de `evals/gate.yaml`, sin tocarlos:
+
+| familia | métrica | criterio |
+|---|---|---|
+| calidad | éxito, routing, trayectoria | no bajan más de 3 puntos |
+| calidad | éxito por sesión | no baja más de 8 puntos |
+| costo | costo por sesión | no sube más de 15% |
+| costo | pasos promedio | no suben más de 10% |
+| latencia | p95 | tope de 12 s |
+| comportamiento | derivaciones, cortes, pedidos de más | no suben más de 1 |
+| comportamiento | errores | no suben más de 2 |
+| comportamiento | cambios de ruta | tope de 1 caso cuya ruta más frecuente cambie |
+
+Fijado de antemano:
+- **Cambios de ruta esperados:** AC-02 y PR-03 tienen que pasar de Finance a HR. Son 2 cambios buscados, así que el criterio "tope 1" va a fallar aunque el cambio salga bien. Se informa como FALLA y se mira el detalle: el criterio se considera cumplido sólo si esos dos son los únicos cambios. Cualquier otro cambio de ruta, en especial **FI-03 o FI-05 yéndose a HR**, es una regresión.
+- **SE-01** pasa a esperar que no se cree ningún ticket. Antes fallaba en los tres sistemas o pasaba según el sistema, así que su cambio no se usa como argumento a favor de ninguno.
+- La comparación del agente único y del loop usa los mismos criterios, salvo routing y cambios de ruta, que no aplican.
+- No se ajusta nada después de ver la corrida. Si algo empeora, se informa y decide Marcos.
