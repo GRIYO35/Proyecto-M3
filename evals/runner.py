@@ -146,13 +146,28 @@ def correr_caso(caso: dict, arquitectura: str, llm, conocimiento, cfg, carpeta: 
     return fila
 
 
+def fila_fallida(caso: dict, repeticion: int, sesion: str, error: Exception, cfg) -> dict:
+    """Un caso que no se pudo correr o evaluar cuenta como fallido, sin abortar el resto de la corrida."""
+    vacia = {"route": [], "answer": "", "tools_used": [], "steps": 0, "stop_reason": "error_de_corrida",
+             "cost_usd": 0.0, "segundos": 0.0, "tickets": [], "pedidos_sensibles": 0, "errores": 0, "sources": []}
+    fila = puntuar_caso(caso, repeticion, sesion, None, vacia, [], cfg)
+    return fila | {"exito": False, "fallas": [f"error de corrida: {type(error).__name__}: {error}"]}
+
+
 def correr(casos: list[dict], arquitectura: str, repeticiones: int, hilos: int) -> dict:
     """Corre cada caso `repeticiones` veces y arma el reporte completo."""
     pedidos = [(c, rep) for rep in range(1, repeticiones + 1) for c in casos]
     cfg, llm, conocimiento, sesiones = get_settings(), ClienteOpenAI(), Conocimiento(), sesion_de_cada_caso()
+
+    def uno(caso: dict, rep: int, carpeta: Path) -> dict:
+        try:
+            return correr_caso(caso, arquitectura, llm, conocimiento, cfg, carpeta, rep, sesiones[caso["id"]])
+        except Exception as e:  # noqa: BLE001 - se registra como falla del caso y se avisa al final
+            print(f"⚠ {caso['id']} #{rep}: {type(e).__name__}: {e}", file=sys.stderr)
+            return fila_fallida(caso, rep, sesiones[caso["id"]], e, cfg)
+
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp, ThreadPoolExecutor(hilos) as pool:
-        filas = list(pool.map(lambda c, rep: correr_caso(c, arquitectura, llm, conocimiento, cfg, Path(tmp), rep,
-                                                         sesiones[c["id"]]), *zip(*pedidos)))
+        filas = list(pool.map(lambda c, rep: uno(c, rep, Path(tmp)), *zip(*pedidos)))
     trazas.vaciar()
     return armar_reporte(filas, {
         "arquitectura": arquitectura, "modelo": llm.modelo, "fecha": time.strftime("%Y-%m-%d %H:%M"),

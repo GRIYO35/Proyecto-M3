@@ -39,8 +39,6 @@ def test_ev04_el_reporte_guarda_version_y_fecha(runner_sin_red):
     assert reporte["prompts"]["router"] and reporte["total"]["casos"] == 2
 
 
-@pytest.mark.xfail(strict=True, reason="hallazgo EV-02: una excepción en un caso aborta toda la corrida "
-                                       "(evals/runner.py, correr: list(pool.map(...)) propaga la excepción)")
 def test_ev02_una_excepcion_no_aborta_la_corrida(runner_sin_red):
     def correr_caso(caso, arquitectura, llm, conocimiento, cfg, carpeta, repeticion, sesion):
         if caso["id"] == "HR-02":

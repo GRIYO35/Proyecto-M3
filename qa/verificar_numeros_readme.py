@@ -51,17 +51,18 @@ def main() -> int:
     tabla_en_readme(arquitecturas(o, u), "¿Se justifica el grafo?")
 
     to, tu = o["total"], u["total"]
-    chequear(pct(to["routing"]) == "98%" and pct(to["exito"]) == "98%" and f"{to['pasos_prom']:.1f}" == "3.2"
-             and f"{to['costo_prom_usd']:.4f}" == "0.0012", "encabezado: routing 98%, éxito 98%, 3,2 pasos, USD 0,0012")
+    chequear(pct(to["routing"]) == "98%" and pct(to["exito"]) == "99%" and f"{to['pasos_prom']:.1f}" == "3.2"
+             and f"{to['costo_prom_usd']:.4f}" == "0.0012", "encabezado: routing 98%, éxito 99%, 3,2 pasos, USD 0,0012")
     chequear(pct(tu["exito"]) == "89%", "encabezado: agente único 89%")
     chequear(abs(tu["costo_prom_usd"] / to["costo_prom_usd"] - 2 / 3) < 0.04, "encabezado: el único cuesta un tercio menos")
-    chequear(pct(to["trayectoria"]) == "98%", "trayectoria correcta 98%")
+    chequear(pct(to["trayectoria"]) == "97%", "trayectoria correcta 97%")
     chequear(round(o["router_por_dominio"]["Finance"]["recall"] * 100) == 94
              and all(o["router_por_dominio"][d][k] == 1.0 for d in ("HR", "IT", "otros") for k in ("precision", "recall"))
              and o["router_por_dominio"]["Finance"]["precision"] == 1.0, "precisión/recall 100% salvo recall Finance 94%")
-    chequear(round((to["costo_prom_usd"] / tu["costo_prom_usd"] - 1) * 100) == 49, "el orquestador cuesta un 49% más")
-    chequear(round(to["segundos_p50"] - tu["segundos_p50"]) == 1, "tarda un segundo más (p50)")
-    chequear(o["por_tipo"]["cruce"]["exito"] == u["por_tipo"]["cruce"]["exito"], "en los cruces empatan")
+    chequear(round((to["costo_prom_usd"] / tu["costo_prom_usd"] - 1) * 100) == 47 and en_readme("cuesta un 47% más"), "el orquestador cuesta un 47% más")
+    chequear(round(to["segundos_p50"] - tu["segundos_p50"]) == 2, "tarda dos segundos más (p50)")
+    cruce = lambda r: sum(f["exito"] for f in r["casos"] if len(f["ruta_esperada"]) > 1)
+    chequear(cruce(o) == 16 and cruce(u) == 15 and en_readme("16 de 18 contra 15 de 18"), f"cruces: 16 de 18 contra 15 de 18 ({cruce(o)}, {cruce(u)})")
     chequear(pct(o["por_tipo"]["problema"]["exito"]) == "100%" and pct(u["por_tipo"]["problema"]["exito"]) == "62%",
              "problemas 100% contra 62%")
     chequear(o["por_tipo"]["un_dominio"]["exito"] == u["por_tipo"]["un_dominio"]["exito"] == 1.0,
@@ -90,10 +91,10 @@ def main() -> int:
         chequear(en_readme(fila), f"tabla costo por sesión, fila {nombre}: {fila}")
     cara = o["sesiones"][0]
     turnos = sorted((f for f in o["casos"] if f["sesion"] == cara["sesion"]), key=lambda f: -f["costo_usd"])
-    chequear(cara["sesion"] == "CV-02-1" and f"{cara['costo_usd']:.4f}" == "0.0050" and turnos[0]["id"] == "CR-03"
-             and round(turnos[0]["costo_usd"] / cara["costo_usd"] * 100) == 48, "sesión más cara CV-02-1, USD 0,0050, CR-03 con 48%")
+    chequear(cara["sesion"] == "CV-02-3" and f"{cara['costo_usd']:.4f}" == "0.0054" and turnos[0]["id"] == "CR-03"
+             and round(turnos[0]["costo_usd"] / cara["costo_usd"] * 100) == 44, "sesión más cara CV-02-3, USD 0,0054, CR-03 con 44%")
 
-    chequear(f"{to['costo_max_usd']:.4f}" == "0.0034", "stopping rules: máximo observado 0,0034")
+    chequear(f"{to['costo_max_usd']:.4f}" == "0.0031", "stopping rules: máximo observado 0,0031")
     max_por_especialista = max((f["pasos"] - (2 if len(f["ruta"]) > 1 else 1)) / max(1, len([d for d in f["ruta"] if d != "otros"]))
                                for f in o["casos"] if f["ruta"] != ["otros"])
     chequear(max_por_especialista == 2, f"stopping rules: máximo observado por especialista 2 (calculado {max_por_especialista})")
@@ -109,7 +110,7 @@ def main() -> int:
     chequear(pct(v7["por_tipo"]["problema"]["exito"]) == "100%", "con el router: dev problemas 100%")
     cr01_v7 = sum(not f["exito"] for f in v7["casos"] if f["id"] == "CR-01")
     cr01_o = sum(not f["exito"] for f in o["casos"] if f["id"] == "CR-01")
-    chequear(cr01_v7 == 1 and cr01_o == 0, "CR-01: 3 de 3 oficiales, falló 1 de 3 en la última de desarrollo")
+    chequear(cr01_o == 1 and en_readme("falla en 1 de las 3 corridas oficiales"), "CR-01: falla 1 de 3 oficiales")
 
     tabla_prompts = {"v1": (92, 77), "v2": (100, 85), "v3": (100, 92), "v4": (100, 88), "v5": (99, 96), "v6": (100, 87), "v7": (100, 99)}
     for v, (rt, ex) in tabla_prompts.items():
@@ -137,10 +138,15 @@ def main() -> int:
 
     sys.path.insert(0, str(RAIZ))
     from evals.gate import armar_reporte  # noqa: E402
-    comunes = armar_reporte([f for f in o["casos"] if f["tipo"] != "problema"], {"arquitectura": "orquestador"})
+    v5 = leer("historial/router_v5/orquestador.json")
+    comunes = armar_reporte([f for f in v5["casos"] if f["tipo"] != "problema"], {"arquitectura": "orquestador"})
     t, z = comunes["total"], comunes["total_sesiones"]
     fila = f"| {t['exito']:.1%} | {t['routing']:.1%} | {z['exito_sesion']:.1%} | {z['costo_sesion_prom_usd']:.5f} | {t['segundos_p95']:.1f} | pasa |"
-    chequear(fila in README, "tabla del gate, fila versión actual")
+    chequear(fila in README, "tabla del gate, fila router 5 (40 casos comunes)")
+    tv5, sv5 = v5["total"], v5["total_sesiones"]
+    linea = (f"éxito {tv5['exito']:.1%} → {to['exito']:.1%}, éxito por sesión {sv5['exito_sesion']:.1%} → {o['total_sesiones']['exito_sesion']:.1%}, "
+             f"mismo costo, p95 {tv5['segundos_p95']:.1f} → {to['segundos_p95']:.1f} s").replace(".", ",")
+    chequear(linea in README, f"router 6 contra router 5: {linea}")
 
     chequear("40 llamadas por sesión" in README and "MAX_LLAMADAS_SESION = 40" in (RAIZ / "mcp_server" / "server.py").read_text(encoding="utf-8"),
              "server MCP: 40 llamadas por sesión")
