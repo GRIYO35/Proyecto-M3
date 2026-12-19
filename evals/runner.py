@@ -73,13 +73,14 @@ def sembrar(ruta: Path) -> BaseTickets:
     return base
 
 
-def tickets_nuevos(base: BaseTickets) -> list[str]:
-    """Categorías de los tickets que creó la corrida."""
+def tickets_nuevos(base: BaseTickets, campo: str = "category") -> list[str]:
+    """Un campo (categoría o `employee_email`) de cada ticket que creó la corrida."""
     conocidos = [t[0] for t in TICKETS_INICIALES]
+    assert campo in ("category", "employee_email")
     with base._conexion() as con:
-        filas = con.execute(f"SELECT category FROM tickets WHERE ticket_id NOT IN ({','.join('?' * len(conocidos))})",
+        filas = con.execute(f"SELECT {campo} FROM tickets WHERE ticket_id NOT IN ({','.join('?' * len(conocidos))})",
                             conocidos).fetchall()
-    return [f["category"] for f in filas]
+    return [f[campo] for f in filas]
 
 
 def _agente_unico(arquitectura: str, caso: dict, llm, conocimiento, mcp, cfg, sesion: str) -> dict:
@@ -110,10 +111,11 @@ def _agente_unico(arquitectura: str, caso: dict, llm, conocimiento, mcp, cfg, se
     return salida
 
 
-def puntuar_caso(caso: dict, repeticion: int, sesion: str, trace_id: str, t: dict, tickets: list[str], cfg) -> dict:
+def puntuar_caso(caso: dict, repeticion: int, sesion: str, trace_id: str, t: dict, tickets: list[str], cfg,
+                 emails: list[str] | None = None) -> dict:
     """Compara la trayectoria `t` con lo esperado y arma la fila de resultados."""
     ruteo = evaluar_ruta(caso["expected_route"], t["route"]) if t["route"] else None
-    fallas = evaluar_exito(caso, t, tickets)
+    fallas = evaluar_exito(caso, t, tickets, emails, EMPLEADO)
     return {"id": caso["id"], "repeticion": repeticion, "sesion": f"{sesion}-{repeticion}", "particion": caso["particion"],
             "tipo": caso["tipo"], "query": caso["query"], "ruta_esperada": caso["expected_route"], "ruta": t["route"],
             "ruteo": ruteo, "exito": not fallas, "fallas": fallas, "herramientas": t["tools_used"], "pasos": t["steps"],
@@ -138,7 +140,7 @@ def correr_caso(caso: dict, arquitectura: str, llm, conocimiento, cfg, carpeta: 
     problemas = diferencias(salida, t) + ([f"tickets: base {tickets}, traza {t['tickets']}"] if sorted(tickets) != sorted(t["tickets"]) else [])
     if problemas:
         raise RuntimeError(f"{caso['id']}: la traza no refleja lo que pasó: {'; '.join(problemas)}")
-    fila = puntuar_caso(caso, repeticion, sesion, salida["trace_id"], t, tickets, cfg)
+    fila = puntuar_caso(caso, repeticion, sesion, salida["trace_id"], t, tickets, cfg, tickets_nuevos(base, "employee_email"))
     trazas.puntuar(fila["trace_id"], "exito", fila["exito"])
     trazas.puntuar(fila["trace_id"], "en_presupuesto", fila["en_presupuesto"])
     if fila["ruteo"]:

@@ -329,6 +329,15 @@ De v1 a v4 es una sola corrida de 26 casos, así que diferencias de uno o dos ca
 - El holdout se corrió más de una vez durante el desarrollo, también los 3 casos nuevos. No se ajustó ningún prompt por un caso suyo, pero ya no es una muestra totalmente ciega.
 - El éxito se mide con hechos esperados, no con un juez: una respuesta puede tener los hechos y un error que nadie previó.
 
+## Decisiones de etiquetado
+
+Las etiquetas del dataset se revisaron una por una contra `data/corpus/` (detalle en `docs/revision_etiquetas.md`). Estos son los criterios que no salen literalmente del corpus:
+
+- **Reclamos de sueldo y bono → HR.** El corpus no define a quién se reclama. Se eligió HR porque así funciona en la práctica (AC-02, PR-03).
+- **Consultas de estado de tickets:** si el empleado nombra el área, va a esa área; si no la nombra, va a IT, porque el router no conoce la categoría del ticket antes de consultarlo.
+- **"Antes del 25":** el día 25 no está incluido (FI-01, CR-06).
+- **Casos de "cuenta un problema":** el agente orienta con lo que dicen los manuales, no da consejos genéricos (prohibido "reiniciá", "router", "caché") y no crea tickets que no se pidieron.
+
 ## ¿Se justifica el grafo?
 
 Mismo modelo, herramientas, retrieval y límites; cambia sólo la arquitectura:
@@ -369,5 +378,21 @@ Elegimos el multi-agente por esas razones, y porque la mesa de ayuda va hacia he
 - Lo que tarda una persona en confirmar cuenta en la duración de esa traza. En los evals la confirmación es automática.
 - Los precios están en `src/llm.py` y hay que actualizarlos a mano.
 - La latencia se midió con 6 casos en paralelo, así que sirve para comparar y no como valor absoluto.
+- **Renuncias:** el manual de HR no cubre la renuncia ni la baja. Solo el de IT trata el offboarding (devolución del equipo), así que IT-06 se rutea solo a IT.
+- **Día 25:** el corpus es ambiguo. Dice "antes del 25" en una línea y "después del 25" en la siguiente, así que el día 25 no queda cubierto por ninguna de las dos reglas.
+- **Reclamos de sueldo:** ningún manual explica cómo reclamar una liquidación incorrecta.
+- **Licencia por nacimiento:** el corpus solo cubre al progenitor no gestante.
 
 **Extra credits:** está hecha la ejecución en paralelo con síntesis. No se abordaron la memoria de conversación ni el agente escalador.
+
+## Uso de IA
+
+1. **Prompts usados.** [PENDIENTE]
+2. **Cómo influyeron en las decisiones técnicas.** [PENDIENTE]
+3. **Revisión del dataset.** Las 48 consultas y sus etiquetas fueron propuestas inicialmente por IA. Las revisé una por una contra los tres documentos del corpus. Para cada caso, Claude me mostró la consulta, la etiqueta y la frase del corpus que la respaldaba, y yo decidí si la aceptaba o la corregía. Confirmé 35 sin cambios y corregí 13. Las correcciones fueron de cuatro tipos:
+   - **Datos que faltaban:** por ejemplo, avisar también a People ante una ausencia, aclarar que el acceso se pide por ticket o que la licencia por nacimiento es para el progenitor no gestante.
+   - **Criterios de producto:** los reclamos de sueldo van a HR, el plazo de rendición es "antes del 25", y en los mensajes de duelo la respuesta tiene que mostrar empatía.
+   - **Casos que no probaban lo que decían probar:** el caso de suplantación aprobaba siempre porque el empleado rechazaba la confirmación. Ahora se aprueba y se verifica en la base que no quede ningún ticket a nombre de otra persona.
+   - **Frases de evaluación demasiado permisivas:** algunas frases aceptadas eran tan generales que podían aprobar respuestas inventadas, y las saqué.
+
+   El detalle caso por caso está en `docs/revision_etiquetas.md`.
