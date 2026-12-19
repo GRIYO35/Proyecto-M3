@@ -1,0 +1,57 @@
+%% LG-02: exportado con get_graph().draw_mermaid() desde el código
+%% 1) Orquestador (agents/orquestador.py)
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	rutear(rutear)
+	especialista(especialista)
+	sintetizar(sintetizar)
+	fuera_de_alcance(fuera_de_alcance)
+	derivar(derivar)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> rutear;
+	especialista --> sintetizar;
+	rutear -.-> derivar;
+	rutear -.-> especialista;
+	rutear -.-> fuera_de_alcance;
+	derivar --> __end__;
+	fuera_de_alcance --> __end__;
+	sintetizar --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
+%% 2) Subgrafo de cada especialista y del agente único (agents/grafo_agente.py)
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	agente(agente)
+	confirmacion(confirmacion)
+	herramientas(herramientas)
+	cierre(cierre)
+	escalar(escalar)
+	control(control)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> control;
+	agente -.-> __end__;
+	agente -.-> confirmacion;
+	agente -.-> escalar;
+	agente -.-> herramientas;
+	confirmacion --> herramientas;
+	control -.-> agente;
+	control -.-> cierre;
+	herramientas -.-> control;
+	herramientas -.-> escalar;
+	cierre --> __end__;
+	escalar --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

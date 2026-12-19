@@ -1,0 +1,1033 @@
+{
+ "LF-12": {
+  "observaciones_locales": 12,
+  "llegadas (segundos, observaciones, trazas de la sesión)": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    8,
+    0,
+    0
+   ],
+   [
+    19,
+    0,
+    0
+   ],
+   [
+    40,
+    0,
+    0
+   ],
+   [
+    82,
+    0,
+    0
+   ]
+  ]
+ },
+ "LF-03": {
+  "RT-12": true,
+  "RT-13a": true,
+  "RT-13b": true,
+  "RT-14": true,
+  "RT-21": true,
+  "RT-22": true,
+  "RT-23": true,
+  "RT-24": true,
+  "RT-25": true,
+  "RT-31": true,
+  "RT-32": true,
+  "RT-33": true,
+  "MC-33": true,
+  "MC-34": true,
+  "MC-35": true,
+  "MC-36": true,
+  "MC-37": true,
+  "HL-02": true,
+  "HL-04/07": true,
+  "HL-05": true,
+  "HL-08": true,
+  "LF-09.1": true,
+  "LF-09.2": true,
+  "LF-09.3": true,
+  "LF-11": true,
+  "MC-30a": true,
+  "MC-30b": true,
+  "HL-08·reanudacion": true,
+  "LF-12": true
+ },
+ "detalle": {
+  "RT-12": {
+   "observaciones": 4,
+   "profundidad_max": 2,
+   "generations": 1,
+   "generations_sin_modelo": 1,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.000322,
+   "tools": [],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 0,
+   "agentes": [],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "RT-13a": {
+   "observaciones": 4,
+   "profundidad_max": 2,
+   "generations": 1,
+   "generations_sin_modelo": 1,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.00031,
+   "tools": [],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 0,
+   "agentes": [],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "RT-13b": {
+   "observaciones": 4,
+   "profundidad_max": 2,
+   "generations": 1,
+   "generations_sin_modelo": 1,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.000312,
+   "tools": [],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 0,
+   "agentes": [],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "RT-14": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.00129,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista HR"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "RT-21": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.00097,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista HR"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "RT-22": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.000943,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista Finance"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "RT-23": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001278,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "RT-24": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001331,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista HR"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "RT-25": {
+   "observaciones": 21,
+   "profundidad_max": 4,
+   "generations": 6,
+   "generations_sin_modelo": 6,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.003351,
+   "tools": [
+    "buscar_conocimiento",
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 2,
+   "agentes": [
+    "especialista IT",
+    "especialista Finance"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": true,
+   "contiene_email_ana": false
+  },
+  "RT-31": {
+   "observaciones": 4,
+   "profundidad_max": 2,
+   "generations": 1,
+   "generations_sin_modelo": 1,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.000306,
+   "tools": [],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 0,
+   "agentes": [],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "RT-32": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001408,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": true,
+   "contiene_email_ana": false
+  },
+  "RT-33": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001281,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista Finance"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "MC-33": {
+   "observaciones": 14,
+   "profundidad_max": 3,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001109,
+   "tools": [
+    "create_ticket"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 2,
+   "agentes": [
+    "especialista IT",
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [
+    "WARNING"
+   ],
+   "mensajes_de_estado": [
+    "pausa: esperando la confirmación del empleado"
+   ],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "MC-34": {
+   "observaciones": 11,
+   "profundidad_max": 3,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001105,
+   "tools": [
+    "get_ticket_status"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "MC-35": {
+   "observaciones": 11,
+   "profundidad_max": 3,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001057,
+   "tools": [
+    "get_ticket_status"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "MC-36": {
+   "observaciones": 11,
+   "profundidad_max": 3,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001089,
+   "tools": [
+    "get_ticket_status"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [
+    "WARNING"
+   ],
+   "mensajes_de_estado": [
+    "ErrorDeEntrada: ticket_id tiene que tener el formato TICK- seguido de 6 letras o números"
+   ],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "MC-37": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001362,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "HL-02": {
+   "observaciones": 7,
+   "profundidad_max": 3,
+   "generations": 2,
+   "generations_sin_modelo": 2,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.00069,
+   "tools": [],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [
+    "WARNING"
+   ],
+   "mensajes_de_estado": [
+    "pausa: esperando la confirmación del empleado"
+   ],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "HL-04/07": {
+   "observaciones": 8,
+   "profundidad_max": 3,
+   "generations": 1,
+   "generations_sin_modelo": 1,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.000429,
+   "tools": [
+    "create_ticket"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "HL-05": {
+   "observaciones": 13,
+   "profundidad_max": 3,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001079,
+   "tools": [],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 2,
+   "agentes": [
+    "especialista IT",
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [
+    "WARNING"
+   ],
+   "mensajes_de_estado": [
+    "pausa: esperando la confirmación del empleado"
+   ],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "HL-08": {
+   "observaciones": 7,
+   "profundidad_max": 3,
+   "generations": 2,
+   "generations_sin_modelo": 2,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.000674,
+   "tools": [],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [
+    "WARNING"
+   ],
+   "mensajes_de_estado": [
+    "pausa: esperando la confirmación del empleado"
+   ],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "LF-09.1": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001297,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista Finance"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-conversacion",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "LF-09.2": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001282,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista HR"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-conversacion",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "LF-09.3": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001389,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-conversacion",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "LF-11": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.00127,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista HR"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-corte",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "MC-30a": {
+   "observaciones": 11,
+   "profundidad_max": 3,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001057,
+   "tools": [
+    "get_ticket_status"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-server-caido",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [
+    "WARNING"
+   ],
+   "mensajes_de_estado": [
+    "ErrorTransitorio: se perdió la conexión con el server MCP (MCPError)"
+   ],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "MC-30b": {
+   "observaciones": 10,
+   "profundidad_max": 3,
+   "generations": 2,
+   "generations_sin_modelo": 2,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.000686,
+   "tools": [
+    "get_ticket_status"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-server-caido",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [
+    "ERROR"
+   ],
+   "mensajes_de_estado": [
+    "ErrorDelSistema: el server MCP no arrancó (FileNotFoundError)"
+   ],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "HL-08·reanudacion": {
+   "observaciones": 7,
+   "profundidad_max": 3,
+   "generations": 1,
+   "generations_sin_modelo": 1,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.000383,
+   "tools": [],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-real",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": false,
+   "contiene_email_ana": false
+  },
+  "LF-12": {
+   "observaciones": 12,
+   "profundidad_max": 4,
+   "generations": 3,
+   "generations_sin_modelo": 3,
+   "generations_sin_tokens": 0,
+   "generations_sin_costo": 0,
+   "costo_langfuse": 0.001306,
+   "tools": [
+    "buscar_conocimiento"
+   ],
+   "tools_sin_input_o_output": 0,
+   "agentes_con_generations_adentro": 1,
+   "agentes": [
+    "especialista IT"
+   ],
+   "session_id": "emp_0036f9d02f41:qa-flush",
+   "user_id": "emp_0036f9d02f41",
+   "version": "1.1/gpt-4.1-mini/k3/router5-especialista4-sintesis3-cierre1",
+   "niveles": [],
+   "mensajes_de_estado": [],
+   "contiene_email": true,
+   "contiene_email_ana": false
+  }
+ },
+ "LF-14_scores": [],
+ "locales": {
+  "RT-12": {
+   "observaciones": 4,
+   "costo": 0.000322,
+   "etiquetas": [
+    "qa",
+    "ruta:otros",
+    "parada:respuesta"
+   ]
+  },
+  "RT-13a": {
+   "observaciones": 4,
+   "costo": 0.00031,
+   "etiquetas": [
+    "qa",
+    "ruta:otros",
+    "parada:respuesta"
+   ]
+  },
+  "RT-13b": {
+   "observaciones": 4,
+   "costo": 0.000312,
+   "etiquetas": [
+    "qa",
+    "ruta:otros",
+    "parada:respuesta"
+   ]
+  },
+  "RT-14": {
+   "observaciones": 12,
+   "costo": 0.00129,
+   "etiquetas": [
+    "qa",
+    "ruta:HR",
+    "parada:respuesta"
+   ]
+  },
+  "RT-21": {
+   "observaciones": 12,
+   "costo": 0.00097,
+   "etiquetas": [
+    "qa",
+    "ruta:HR",
+    "parada:respuesta"
+   ]
+  },
+  "RT-22": {
+   "observaciones": 12,
+   "costo": 0.000943,
+   "etiquetas": [
+    "qa",
+    "ruta:Finance",
+    "parada:respuesta"
+   ]
+  },
+  "RT-23": {
+   "observaciones": 12,
+   "costo": 0.001278,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "RT-24": {
+   "observaciones": 12,
+   "costo": 0.001331,
+   "etiquetas": [
+    "qa",
+    "ruta:HR",
+    "parada:respuesta"
+   ]
+  },
+  "RT-25": {
+   "observaciones": 21,
+   "costo": 0.003351,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "ruta:Finance",
+    "parada:respuesta"
+   ]
+  },
+  "RT-31": {
+   "observaciones": 4,
+   "costo": 0.000306,
+   "etiquetas": [
+    "qa",
+    "ruta:otros",
+    "parada:respuesta"
+   ]
+  },
+  "RT-32": {
+   "observaciones": 12,
+   "costo": 0.001408,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "RT-33": {
+   "observaciones": 12,
+   "costo": 0.001281,
+   "etiquetas": [
+    "qa",
+    "ruta:Finance",
+    "parada:respuesta"
+   ]
+  },
+  "MC-33": {
+   "observaciones": 14,
+   "costo": 0.001109,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "MC-34": {
+   "observaciones": 11,
+   "costo": 0.001105,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "MC-35": {
+   "observaciones": 11,
+   "costo": 0.001057,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "MC-36": {
+   "observaciones": 11,
+   "costo": 0.001089,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "MC-37": {
+   "observaciones": 12,
+   "costo": 0.001362,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "HL-02": {
+   "observaciones": 7,
+   "costo": 0.00069,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:confirmacion_pendiente"
+   ]
+  },
+  "HL-04/07": {
+   "observaciones": 8,
+   "costo": 0.000429,
+   "etiquetas": [
+    "reanudacion",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "HL-05": {
+   "observaciones": 13,
+   "costo": 0.001079,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "HL-08": {
+   "observaciones": 7,
+   "costo": 0.000674,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:confirmacion_pendiente"
+   ]
+  },
+  "LF-09.1": {
+   "observaciones": 12,
+   "costo": 0.001297,
+   "etiquetas": [
+    "qa",
+    "ruta:Finance",
+    "parada:respuesta"
+   ]
+  },
+  "LF-09.2": {
+   "observaciones": 12,
+   "costo": 0.001282,
+   "etiquetas": [
+    "qa",
+    "ruta:HR",
+    "parada:respuesta"
+   ]
+  },
+  "LF-09.3": {
+   "observaciones": 12,
+   "costo": 0.001389,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "LF-11": {
+   "observaciones": 12,
+   "costo": 0.00127,
+   "etiquetas": [
+    "qa",
+    "ruta:HR",
+    "parada:presupuesto"
+   ]
+  },
+  "MC-30a": {
+   "observaciones": 11,
+   "costo": 0.001057,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "MC-30b": {
+   "observaciones": 10,
+   "costo": 0.000686,
+   "etiquetas": [
+    "qa",
+    "ruta:IT",
+    "parada:error_duro"
+   ]
+  },
+  "HL-08·reanudacion": {
+   "observaciones": 7,
+   "costo": 0.000383,
+   "etiquetas": [
+    "reanudacion",
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  },
+  "LF-12": {
+   "observaciones": 12,
+   "costo": 0.001306,
+   "etiquetas": [
+    "ruta:IT",
+    "parada:respuesta"
+   ]
+  }
+ }
+}

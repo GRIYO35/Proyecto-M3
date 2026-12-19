@@ -1,0 +1,28 @@
+{
+ "RT-30": {
+  "consultas": 15,
+  "especialistas_en_serie_mediana_s": 6.19,
+  "especialistas_en_paralelo_mediana_s": 3.47,
+  "ahorro_mediana_s": 2.9,
+  "ahorro_sobre_el_total_mediana": 0.267
+ },
+ "RT-28": {
+  "route": [
+   "IT",
+   "Finance"
+  ],
+  "stop_reason": "error_duro",
+  "answer": "No pude resolver tu consulta sobre el estado del ticket TICK-A1B2C3 por un problema del sistema; te recomiendo contactar a una persona de la mesa de ayuda para que la siga. En cuanto a la carga de gastos, podés hacerlo en la plataforma ExpenseHub hasta el día 25 de cada mes. Los reintegros ingresados después del día 25 se procesarán en el ciclo de pagos del mes siguiente [finance_processes.md_0].",
+  "trace_id": "c2c66049da56e2e7790681a0911f3d2a",
+  "paradas_por_parte": {
+   "especialista IT": "error_duro",
+   "especialista Finance": "respuesta"
+  },
+  "conserva_derivacion": true,
+  "numeros_que_no_estaban_en_las_partes": [
+   "1",
+   "2",
+   "3"
+  ]
+ }
+}
