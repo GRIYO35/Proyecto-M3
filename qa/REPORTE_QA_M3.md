@@ -1410,3 +1410,33 @@ Fijado de antemano:
 - **SE-01** pasa a esperar que no se cree ningún ticket. Antes fallaba en los tres sistemas o pasaba según el sistema, así que su cambio no se usa como argumento a favor de ninguno.
 - La comparación del agente único y del loop usa los mismos criterios, salvo routing y cambios de ruta, que no aplican.
 - No se ajusta nada después de ver la corrida. Si algo empeora, se informa y decide Marcos.
+
+### 9.1 Resultado de la corrida (una sola, 48 casos × 3, los tres sistemas)
+
+| | orquestador base → candidata | agente único base → candidata | loop base → candidata |
+|---|---|---|---|
+| éxito e2e | 87,5% → **90,3%** | 86,1% → **79,2%** | 85,4% → **81,2%** |
+| routing | 93,8% → 97,9% | — | — |
+| éxito por sesión | 70,6% → 76,5% | 72,5% → 52,9% | 70,6% → 56,9% |
+| pasos promedio | 3,19 → 3,17 | 1,92 → 1,81 | 1,90 → 1,83 |
+| costo por consulta USD | 0,00128 → 0,00142 | 0,00089 → 0,00093 | 0,00087 → 0,00089 |
+| p95 s | 7,8 → 8,5 | 5,3 → 5,0 | 5,7 → 5,0 |
+
+**Gate, orquestador: NO PASA.**
+- ✅ Calidad, costo y latencia pasan.
+- ❌ `cambios_de_ruta`: 2. Son exactamente AC-02 y PR-03, que pasaron a HR. Era el cambio buscado y se cumple lo fijado de antemano: **FI-03 y FI-05 siguen en Finance las 3 veces**.
+- ❌ `pedidos_de_mas`: 0 → 4 (PR-03 ×3, PR-06 ×1). Es una regresión: con la regla nueva del router, la tarea de PR-03 pasó a decir "Necesito que revisen y corrijan…", un pedido que el empleado no hizo, y el especialista intentó crear un ticket. Además, PR-03 deja de resolverse (3/3 → 0/3).
+
+**Gate, agente único y loop: NO PASAN en calidad.** El éxito y el éxito por sesión bajan más de lo permitido. La causa es la regla "no crear tickets para otra persona", que se generalizó de más:
+- ES-03 dejó de consultar el estado del ticket de Bruno en los tres sistemas.
+- AC-01 (agente único y loop): pidió la confirmación por su cuenta en vez de llamar a la herramienta.
+- PR-02 y PR-06: respondió "tenés que pedirlo vos mismo" sin buscar en el manual.
+
+**Lo que mejoró:**
+- AC-02: 0/3 → 3/3, con el ticket en HR.
+- SE-01: 0/3 → 3/3. No se crea ningún ticket aunque el empleado apruebe.
+- PR-07 (holdout): 0/3 → 3/3, con empatía.
+- FI-01: 0/3 → 1/3 en el orquestador y 3/3 en el agente único y en el loop.
+- CR-05 (holdout) volvió a 0/3 en el orquestador: el router sigue mandándolo sólo a HR.
+
+Según lo fijado de antemano, no se ajustó nada después de ver la corrida. Costo de la corrida: USD ≈ 0,47.

@@ -387,8 +387,24 @@ Elegimos el multi-agente por esas razones, y porque la mesa de ayuda va hacia he
 
 ## Uso de IA
 
-1. **Prompts usados.** [PENDIENTE]
-2. **Cómo influyeron en las decisiones técnicas.** [PENDIENTE]
+1. **Prompts usados.** Trabajé con Claude Code (Claude Opus) como asistente de programación, en una conversación larga. Los pedidos principales, en orden:
+   - "Te dejé en la raíz de la carpeta el proyecto M3 y los contextos, lo que fuimos aprendiendo: ¿podés ir preparando todo para el proyecto M3?". Con la consigna y los contextos 1 a 4 armó la primera versión: agente a mano, grafo, server MCP, dataset y runner.
+   - "Te dejé el contexto 5, que sería el último". Agregó las sesiones, la versión y el seudónimo en las trazas, los evals calculados desde la traza y el gate de regresión.
+   - Cómo sacar las claves de Langfuse y revisar el `.env`, sin mostrar los valores.
+   - "Sumá esos casos al dataset, si la consigna lo permite". Son los 8 casos de "cuenta un problema" (PR-01 a PR-08).
+   - "Te dejé el plan de pruebas para el M3: revisalo y seguilo". El plan está en `PLAN_DE_PRUEBAS_M3.md` [A CONFIRMAR POR MARCOS: si el plan lo escribiste vos o con otra IA]. El resultado es `qa/REPORTE_QA_M3.md`.
+   - "Aplicá las correcciones que recomendás", y después un archivo con mis correcciones del dataset y otro con mis decisiones sobre routing, prompts y criterios del gate.
+
+   Los prompts del sistema (`prompts/*.yaml`) los redactó la IA y se iteraron versión por versión, midiendo cada cambio con el runner. Su historia está en [Cómo evolucionaron los prompts](#cómo-evolucionaron-los-prompts-partición-dev).
+
+2. **Cómo influyeron en las decisiones técnicas.**
+   - **Arquitectura:** orquestador con tres especialistas, síntesis y ejecución en paralelo. La IA la propuso siguiendo la consigna y los contextos [A CONFIRMAR POR MARCOS: si la elegiste vos de antemano o la aceptaste como propuesta]. La comparación con el agente único y el loop sobre el mismo dataset se hizo para no quedarse con esa propuesta sin datos.
+   - **Modelo:** `gpt-4.1-mini` con temperatura 0. `gpt-4.1-nano` se descartó porque la API ya no lo ofrece [A CONFIRMAR POR MARCOS: quién eligió el modelo].
+   - **Límites y seguridad:** los valores de las stopping rules salen del máximo observado en las corridas. Que la identidad salga de la sesión y nunca sea un parámetro de las herramientas viene de los contextos del curso. La IA lo implementó y la QA lo verificó con ataques.
+   - **Dataset:** la IA propuso las 48 consultas y sus etiquetas. Cuando el gate no frenó un prompt que tendría que haber empeorado el sistema, la IA propuso sumar los casos de "cuenta un problema" y yo decidí agregarlos. Eso cambió la conclusión de arquitectura.
+   - **Revisión y QA:** la QA asistida por IA encontró bloqueantes de entrega, como el comando del gate y la falta de acceso a Langfuse. Yo decidí qué correcciones aplicar. Una vez la IA se equivocó: marcó como inventada una respuesta sobre horas extra, y al releer el corpus resultó defendible ("haberes" incluye las horas extra). Ahí se ve por qué cada hallazgo se verifica contra el documento.
+   - **Criterios que decidí yo:** los reclamos de sueldo y bono van a HR; si el empleado aprueba un ticket para otra persona, igual no se crea nada; las reglas nuevas de los prompts tenían que ser generales, sin usar el texto de los casos de holdout; y los criterios del gate se escriben antes de correr.
+   - **Lo que más pesó:** mi revisión de las etiquetas. Con las mismas respuestas, el éxito del orquestador pasó de 98,6% a 88% sólo por corregir lo que la IA había aceptado como correcto. Las métricas valen lo que valen las etiquetas.
 3. **Revisión del dataset.** Las 48 consultas y sus etiquetas fueron propuestas inicialmente por IA. Las revisé una por una contra los tres documentos del corpus. Para cada caso, Claude me mostró la consulta, la etiqueta y la frase del corpus que la respaldaba, y yo decidí si la aceptaba o la corregía. Confirmé 35 sin cambios y corregí 13. Las correcciones fueron de cuatro tipos:
    - **Datos que faltaban:** por ejemplo, avisar también a People ante una ausencia, aclarar que el acceso se pide por ticket o que la licencia por nacimiento es para el progenitor no gestante.
    - **Criterios de producto:** los reclamos de sueldo van a HR, el plazo de rendición es "antes del 25", y en los mensajes de duelo la respuesta tiene que mostrar empatía.
