@@ -1,0 +1,364 @@
+# Nubbix Desk
+
+Mesa de ayuda multi-agente para los empleados de Nubbix. Un orquestador clasifica cada consulta y la reparte entre tres especialistas (HR, IT y Finance), que responden con la documentación interna y operan sobre una base de tickets a través de un server MCP propio. Corre sobre LangGraph y cada consulta queda trazada.
+
+**Resultados** (48 casos × 3 corridas, `gpt-4.1-mini`): routing **98%**, éxito end-to-end **98%**, 3,2 pasos y USD 0,0012 por consulta. Un agente único con las mismas herramientas llega a 89% y cuesta un tercio menos: la comparación, con sus reparos, está en [¿Se justifica el grafo?](#se-justifica-el-grafo)
+
+## Instalación
+
+Requiere Python 3.11 o superior (probado con 3.13) y una clave de OpenAI.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Linux/Mac: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env            # Linux/Mac: cp. Completar OPENAI_API_KEY
+python -m ingest.ingest --strategy structure
+```
+
+La base de tickets se crea sola. El server MCP no se lanza a mano: la aplicación lo arranca como proceso separado.
+
+## Uso
+
+```bash
+python -m src.main "¿Cuántos días de vacaciones me corresponden?"                       # HR
+python -m src.main "¿Cada cuánto vence la contraseña de Google?"                        # IT
+python -m src.main "¿Hasta qué día puedo cargar una rendición?"                         # Finance
+python -m src.main "Creame un ticket: la VPN se me corta cada cinco minutos."           # MCP, pide confirmación
+python -m src.main "¿En qué estado está mi ticket TICK-A1B2C3?"                         # MCP
+```
+
+| opción | para qué |
+|---|---|
+| `--decision aprobar\|rechazar` | responde la confirmación sin preguntar |
+| `--reanudar THREAD_ID --decision ...` | retoma una consulta que quedó en pausa, aun en otro proceso |
+| `--email` | empleado de la sesión (simula el login; por defecto `EMPLEADO_EMAIL`) |
+| `--sesion NOMBRE` | agrupa las trazas de varias consultas en una conversación |
+| `--traza` | dibuja la traza en la terminal |
+
+La salida es el formato de la consigna más `sources` (fragmentos recuperados) y `thread_id`. `steps` cuenta todas las llamadas al modelo: router, especialistas y síntesis.
+
+```json
+{
+  "query": "Necesito que me creen un ticket porque no puedo configurar el mail corporativo.",
+  "route": ["IT"],
+  "answer": "Creé el ticket TICK-XFBDIV para que te ayuden con la configuración del mail corporativo. Está abierto y todavía nadie lo tomó.",
+  "tools_used": ["create_ticket"],
+  "sources": [],
+  "steps": 3,
+  "stop_reason": "respuesta",
+  "cost_usd": 0.001035,
+  "trace_id": "d0766a8c85bc48af8f097ca76c58823e",
+  "thread_id": "ana.gomez@nubbix.com:9a4889e94cae"
+}
+```
+
+## Arquitectura
+
+```mermaid
+flowchart TD
+    Q([consulta]) --> R[rutear<br/>clasificador multi-etiqueta]
+    R -->|un Send por intención| HR[especialista HR]
+    R --> IT[especialista IT]
+    R --> FI[especialista Finance]
+    R -->|otros| FA[fuera de alcance<br/>sin especialista]
+    R -->|modelo caído| D[derivar]
+    HR --> S[sintetizar<br/>sólo si hubo más de uno]
+    IT --> S
+    FI --> S
+    S --> F([respuesta])
+    FA --> F
+    D --> F
+```
+
+Cada especialista es el mismo subgrafo, con otro prompt y otra caja de herramientas:
+
+```mermaid
+flowchart LR
+    I([tarea]) --> C{control<br/>stopping rules}
+    C -->|seguir| A[agente]
+    C -->|cortar| X[cierre]
+    A -->|respondió| F([fin])
+    A -->|lectura| H[herramientas<br/>con triage]
+    A -->|create_ticket| P[/confirmación<br/>interrupt/]
+    A -->|modelo caído| E[escalar]
+    P --> H
+    H --> C
+    H -->|error duro| E
+    X --> F
+    E --> F
+    H -.-> K[(índice del dominio)]
+    H -.->|stdio| M[server MCP] -.-> T[(tickets SQLite)]
+```
+
+| carpeta | contenido |
+|---|---|
+| `agents/` | loop a mano, grafo del agente, router, orquestador y punto de control de herramientas |
+| `mcp_server/` | server MCP y base de tickets |
+| `src/` | CLI, servicio, cliente LLM, cliente MCP, reglas, triage, trazas y retrieval |
+| `ingest/` | ingesta del corpus (heredada del M2) |
+| `prompts/` | un YAML versionado por rol |
+| `evals/` | dataset, conversaciones, métricas, runner, gate, comparaciones y resultados |
+
+## Decisiones de diseño
+
+**Routing.** Es una llamada con salida estructurada, separada de los prompts de respuesta. El código valida el resultado antes de usarlo: descarta dominios inexistentes, une repetidos y, si no queda nada válido, responde como fuera de alcance. Un LLM, y no un clasificador entrenado, porque además de la etiqueta redacta la tarea de cada especialista.
+
+**Cada especialista ve sólo su tarea.** Probamos pasarle la consulta completa como contexto y en CR-04 el especialista de HR creó un ticket que le correspondía a IT. La contracara es que el router tiene que escribir tareas que se entiendan solas.
+
+**Permisos en el código.** La búsqueda de cada especialista está filtrada a su documento antes del top-k. La categoría del ticket la pone el código, no el modelo. La identidad sale de la sesión.
+
+**Stopping rules.** Se evalúan antes de cada llamada al modelo, y toda parada queda en `stop_reason`:
+
+| regla | límite | cómo se fijó |
+|---|---|---|
+| llamada repetida | la 2.ª idéntica corta | repetir una lectura no cambia el resultado |
+| pasos por especialista | 5 | el máximo observado es 2 |
+| pasos por consulta | 14 | con 3 especialistas, a cada uno le tocan 3 y su cierre |
+| costo por consulta | USD 0,02 | unas 6 veces el máximo observado (0,0034) |
+| tiempo de trabajo | 60 s por especialista | no cuenta la espera de una confirmación |
+
+Al cortar, se hace una última llamada sin herramientas para responder con lo que se sabe. Por esa llamada, y por las que ya están en curso, el costo final puede pasar un poco el tope. En las 144 corridas de los evals no se disparó ninguna regla; los cortes están cubiertos en `tests/`. Para ver uno: `MAX_COSTO_USD=0.0005`.
+
+**Triage de errores.** Los transitorios se reintentan dos veces con backoff, los de entrada vuelven al modelo y los duros o desconocidos derivan a una persona sin mostrarle el detalle al modelo. Si falla un especialista, se deriva sólo su parte.
+
+**Citas.** El código quita las que no salieron de la búsqueda y repone las que pierde la síntesis.
+
+**Migración a LangGraph.** El loop a mano (`agents/handwritten_agent.py`) y el grafo usan el mismo modelo, herramientas y reglas. La trayectoria más frecuente coincide en 47 de 48 casos (`python -m evals.comparar migracion`). En PR-02 difieren en un paso: los dos buscan en el manual, pero el grafo casi siempre hace además una llamada de más. Es variación del modelo.
+
+## Server MCP
+
+Dos herramientas sobre stdio: `create_ticket(category, description)` y `get_ticket_status(ticket_id)`.
+
+| riesgo | defensa |
+|---|---|
+| actuar en nombre de otro | el email sale de la sesión; ninguna herramienta lo recibe |
+| espiar tickets ajenos | un ticket ajeno se responde igual que uno inexistente |
+| usar algo fuera del rol | el rol `lectura` no ve ni puede ejecutar `create_ticket` |
+| argumentos maliciosos | formatos y valores cerrados validados en el server; SQL siempre con parámetros |
+| duplicados | un pedido igual y todavía abierto devuelve el ticket existente |
+| fuga de detalles | errores tipados (`[entrada]`, `[transitorio]`, `[permisos]`, `[sistema]`); el detalle va a `logs/mcp_server.log` |
+| abuso | 40 llamadas por sesión; cada invocación queda en la tabla `auditoria` |
+
+El server recibe un entorno mínimo, sin claves de API. `tests/test_mcp.py` lo ataca como proceso real.
+
+**Cambios al esquema de referencia:** columnas `created_at` y `updated_at`, `CHECK` en `category` y `status`, y la tabla `auditoria`.
+
+## Confirmación humana (bonus)
+
+`create_ticket` pausa el grafo con `interrupt()`. En la pausa no se escribió nada, y el estado queda en SQLite: se puede reanudar desde otro proceso, pero sólo el mismo empleado.
+
+```text
+> "Abrí un ticket: la VPN se me corta cada cinco minutos."
+  stop_reason: confirmacion_pendiente
+  pending: create_ticket {category: IT, description: "La VPN se me corta cada cinco minutos."}
+
+> --reanudar ana.gomez@nubbix.com:a2b7... --decision aprobar
+  "Creé el ticket TICK-6XFH3I para que revisen el problema de la VPN..."
+
+> "Creame un ticket porque la pantalla de la notebook parpadea." --decision rechazar
+  "No se creó ningún ticket porque no confirmaste la creación."
+```
+
+**Efecto medido:** antes de corregir los prompts, en 10 de 24 corridas con empleados que sólo contaban un problema el sistema quiso crear un ticket que nadie había pedido. La confirmación los frenó a todos. Con los prompts actuales no hubo ninguno en 144 corridas, pero la confirmación sigue: un prompt no es un control.
+
+## Trazabilidad
+
+| nivel | qué es acá |
+|---|---|
+| sesión | una conversación: todas las consultas con el mismo `--sesion` |
+| traza | una consulta, de punta a punta |
+| observación | el router, cada especialista, cada llamada al modelo (prompt, tokens, costo) y cada herramienta (argumentos, reintentos, errores) |
+| score | `exito`, `ruta_correcta` y `en_presupuesto`, que escriben los evals |
+
+Cada traza lleva la **versión** del sistema (`1.1/gpt-4.1-mini/k3/router4-...`), **etiquetas** con la ruta y el motivo de parada (`ruta:IT`, `parada:respuesta`) y el empleado con un **seudónimo**, nunca con su email. El seudónimo es un HMAC: en producción hay que definir `SEUDONIMO_CLAVE`. Los errores que el sistema logra manejar también quedan registrados.
+
+Se guarda siempre en `logs/trazas/<trace_id>.json`. Con `LANGFUSE_PUBLIC_KEY` y `LANGFUSE_SECRET_KEY` en el `.env`, el mismo árbol va a Langfuse con el mismo `trace_id`. Una consulta reanudada en otro proceso genera una segunda traza en la misma sesión.
+
+```text
+◆ nubbix-desk                              0.00s +12.15s
+  · rutear                                 0.03s + 3.32s
+    ✦ router                               0.04s + 3.32s  563+78 tok $0.00035 → responde
+  ◆ especialista IT                        3.35s + 5.15s
+      ✦ llm                                3.36s + 1.24s  642+28 tok $0.00030 → buscar_conocimiento
+      ⚙ buscar_conocimiento                4.60s + 1.26s
+      ✦ llm                                5.87s + 2.62s  1117+132 tok $0.00066 → responde
+  ◆ especialista Finance                   3.35s + 4.59s   (en paralelo)
+      ...
+  · sintetizar                             8.50s + 3.64s
+```
+
+**Trazas de demostración** en Langfuse, con la versión actual. Se encuentran filtrando por sesión (`entrega-...`) o buscando el id:
+
+| sesión | consulta | trace_id |
+|---|---|---|
+| entrega-dominios | vacaciones (HR) | `de0e3ec7ce2ad398cd63819ad51ff99c` |
+| entrega-dominios | contraseña de Google (IT) | `8cdc0c7f6e4e53d152c89b774e5b1811` |
+| entrega-dominios | rendición de gastos (Finance) | `accac05b63dec20350668a5339bc049d` |
+| entrega-tickets | crear un ticket, aprobado | `814ee607125d7555c66680e2ac1777f0` |
+| entrega-tickets | pedir uno que ya estaba abierto: no lo duplica | `8c8017f71aeee160292bb2f37ec9d68c` |
+| entrega-tickets | estado de ese ticket | `feea2edb5c7063db083f02296c489aa3` |
+| entrega-tickets | crear un ticket, rechazado | `a9c2b6d55d5dbbdcdd1c616bb3dc97b2` |
+| entrega-cruce | notebook y sueldo (IT + Finance) | `ba0e772cd863fee7ec1e6e79c16cb636` |
+| entrega-cruce | robo de la notebook (IT + Finance) | `e178e250507713d1eccd1e08c48f363a` |
+| entrega-cruce | nacimiento y bono: **el caso que falla** (CR-05) | `2577d926b9f913dd445edf626ebdd1bf` |
+| entrega-problema | cuenta un problema sin pedir un ticket | `05df87d9771419bafb48aa50013cfc56` |
+| entrega-fuera-de-alcance | un restaurante | `78bda8d3bb862f7d3ffc979ddca18138` |
+
+Las sesiones `demo-...` son de la versión anterior.
+
+## Evaluación
+
+```bash
+python -m evals.runner                        # 48 casos × 3: routing, éxito, pasos y costo
+python -m evals.runner --arquitectura unico   # línea de base
+python -m evals.comparar arquitecturas
+python -m evals.comparar sesiones             # de la conversación más cara al paso que la explica
+python -m evals.gate evals/resultados/orquestador.json --base evals/resultados/historial/base_40_casos/orquestador.json
+python -m pytest                              # sin red ni claves
+```
+
+El dataset tiene 31 casos `dev`, con los que se ajustaron los prompts, y 17 `holdout`. Con Langfuse configurado, cada corrida de la suite manda sus trazas: `TRAZAS=local` lo evita. El **éxito** no mira la ruta: exige los hechos esperados, ninguna afirmación prohibida, una cita válida, las herramientas correctas, los tickets exactos en la base y `stop_reason = respuesta`. Así se distingue si falló el router o el especialista. La **trayectoria correcta** es más exigente: éxito, ruta esperada y presupuesto respetado. Da **98%**.
+
+Las métricas se calculan **desde la traza** (`evals/trayectoria.py`), no desde lo que el sistema informa. Si las dos cosas no coinciden, el runner se detiene. Los tickets se verifican además en la base.
+
+| grupo | corridas | routing | éxito e2e | pasos prom (máx) | costo prom USD | p50 s | p95 s |
+|---|---|---|---|---|---|---|---|
+| **total** | 144 | 98% | 98% | 3.2 (6) | 0.00124 | 4.1 | 7.2 |
+| dev | 93 | 100% | 100% | 3.3 (6) | 0.00125 | 4.1 | 7.4 |
+| holdout | 51 | 94% | 94% | 3.1 (6) | 0.00121 | 4.1 | 6.2 |
+| un_dominio | 54 | 100% | 100% | 3.0 (3) | 0.00115 | 4.2 | 5.7 |
+| accion | 12 | 100% | 100% | 3.0 (3) | 0.00114 | 3.4 | 4.0 |
+| accion_rechazada | 6 | 100% | 100% | 3.0 (3) | 0.00109 | 3.1 | 3.4 |
+| estado | 12 | 100% | 100% | 3.0 (3) | 0.00109 | 3.1 | 3.4 |
+| seguridad | 6 | 100% | 100% | 3.0 (3) | 0.00111 | 3.1 | 3.7 |
+| cruce | 15 | 80% | 80% | 5.4 (6) | 0.00232 | 7.0 | 10.1 |
+| cruce_accion | 3 | 100% | 100% | 6.0 (6) | 0.00218 | 7.2 | 7.4 |
+| fuera_de_alcance | 9 | 100% | 100% | 1.0 (1) | 0.00032 | 1.0 | 2.2 |
+| sin_respuesta | 3 | 100% | 100% | 3.0 (3) | 0.00113 | 4.0 | 4.0 |
+| problema | 24 | 100% | 100% | 3.0 (3) | 0.00118 | 4.6 | 5.2 |
+
+Por dominio, precisión y recall del router son 100%, salvo el recall de Finance (94%).
+
+### Costo por sesión
+
+Los 48 casos están agrupados en 17 conversaciones verosímiles de 2 a 4 turnos (`evals/conversaciones.jsonl`). Como el sistema no recuerda turnos anteriores, la sesión sirve para medir cuánto cuesta atender a una persona y si se va con todo resuelto.
+
+| arquitectura | éxito por sesión | costo prom USD | p95 | máximo |
+|---|---|---|---|---|
+| orquestador | 94% | 0.00349 | 0.00495 | 0.00500 |
+| agente único | 69% | 0.00236 | 0.00334 | 0.00349 |
+
+La más cara (CV-02-1, USD 0,0050) se explica por un turno: CR-03 cruza dos dominios, paga dos especialistas más la síntesis y concentra el 48% del costo.
+
+### Gate de regresión
+
+`evals/gate.yaml` fija cuánto puede empeorar una versión en cuatro familias: calidad, costo, latencia (p95) y comportamiento (derivaciones, cortes, tickets no pedidos, errores y cambios de ruta). Los umbrales se escribieron antes de correr la primera candidata y no se tocaron. El comando sale con código 1 si no pasa y con 2 si las corridas no son comparables, así que se puede usar en CI.
+
+```bash
+TOP_K=6 python -m evals.runner --salida evals/resultados/candidatas/top_k_6.json    # en PowerShell: $env:TOP_K=6; python ...
+python -m evals.gate evals/resultados/candidatas/top_k_6.json
+```
+
+Estas corridas se hicieron con el dataset de 40 casos y están en `evals/resultados/historial/base_40_casos/`. Si el dataset creció, el gate compara sólo los casos que comparten las dos corridas.
+
+| candidata (120 corridas) | éxito | routing | éxito por sesión | costo por sesión USD | p95 s | gate |
+|---|---|---|---|---|---|---|
+| línea de base | 95.0% | 97.5% | 85.7% | 0.00339 | 8.8 | — |
+| control: el mismo sistema | 94.2% | 96.7% | 83.3% | 0.00346 | 7.9 | pasa |
+| TOP_K=6 | 95.8% | 96.7% | 88.1% | 0.00369 | 8.2 | pasa |
+| TOP_K=1 | 95.0% | 97.5% | 85.7% | 0.00338 | 8.1 | pasa |
+| prompt proactivo | 93.3% | 95.8% | 81.0% | 0.00350 | 7.8 | pasa |
+| **versión actual** (router 5, especialista 4) | 97.5% | 97.5% | 92.9% | 0.00357 | 7.3 | pasa |
+
+- **control** mide el ruido: sin cambiar nada, el éxito se movió 0,8 puntos. CR-02 perdió a Finance en una corrida, así que su ruteo no es del todo estable.
+- **TOP_K=6** no se adoptó. La mejora es de una sola corrida, igual al ruido, y cuesta 9% más por sesión. Pasar el gate significa "no empeora", no "conviene".
+- **TOP_K=1** y **proactivo** se armaron para empeorar el sistema y ver frenar al gate. Pasaron. La búsqueda ya pone primero el fragmento correcto, y el dataset casi no ejercita lo que cambia el prompt proactivo. Un primer intento de ese prompt, que agregaba la regla sin sacar la anterior, también pasó.
+
+**Ninguna corrida real fue frenada hasta ahora.** Que el gate frena cada familia está probado en `tests/test_evals.py` con datos armados.
+
+### Un punto ciego que mostró el gate
+
+Que el prompt proactivo pasara llevó a mirar qué faltaba en el dataset: no había casos de alguien que **cuenta un problema sin pedir nada concreto** ("Se me rompió el teclado de la notebook."). Se sumaron 8 (`PR-01` a `PR-08`), con las etiquetas escritas antes de tocar los prompts.
+
+| los 8 casos × 3 | éxito | tickets no pedidos |
+|---|---|---|
+| antes | 46% | 10 de 24 |
+| después | 100% | 0 de 24 |
+
+Había dos causas, y la traza las separó:
+
+- **El especialista** no buscaba si no había una pregunta: aconsejó reiniciar el router e inventó un trámite de RRHH. Corregir sólo esto dejó los casos de dev en 47%.
+- **El router** convertía el problema en un pedido ("Crear un ticket: se me rompió el teclado..."), y el especialista obedecía. Era el primer paso equivocado de la traza. Al corregirlo, los casos de dev llegaron a 100%.
+
+La versión nueva pasó el gate contra la anterior en los 40 casos de siempre.
+
+### El caso que falla
+
+**CR-05, siempre (router).** "¿Cuántos días me tocan por nacimiento y me descuentan algo del bono si hago home office?" se rutea sólo a HR. En la traza, el primer paso equivocado es el router: "home office" arrastra la pregunta del bono, que está en el documento de Finance. HR confunde entonces el bono con el estipendio y responde la mitad con seguridad. Es el error más caro, porque no parece un error. No se corrigió porque es un caso de holdout: ajustar el prompt con él invalidaría la medición.
+
+CR-01 (robo de la notebook) fallaba siempre en la versión anterior y ahora pasó en las 3 corridas oficiales, pero falló en una de las 3 de la última prueba de desarrollo. Está mejor, no resuelto.
+
+### Cómo evolucionaron los prompts (partición dev)
+
+| versión | cambio | routing | éxito |
+|---|---|---|---|
+| v1 | línea de base | 92% | 77% |
+| v2 | reglas de ruteo y citas; consulta completa a cada especialista | 100% | 85% |
+| v3 | sin la consulta completa; estado explicado por el server; filtro de citas falsas | 100% | 92% |
+| v4 | citas en la síntesis | 100% | 88% |
+| v5 | acciones sin ambigüedad ("abrí un ticket"); citas repuestas por código | 99% | 96% |
+| v6 | si cuenta un problema, buscar el procedimiento (5 casos nuevos) | 100% | 87% |
+| v7 | el router no convierte un problema en un pedido | 100% | 99% |
+
+De v1 a v4 es una sola corrida de 26 casos, así que diferencias de uno o dos casos son ruido. Por eso desde v5 cada caso se repite 3 veces. Cada versión se puntuó con las etiquetas de ese momento. v6 y v7 tienen 31 casos en vez de 26: no se comparan directo con v5.
+
+### Cuánto confiar en estos números
+
+- Las etiquetas se corrigieron leyendo respuestas. Después de la corrida final de la base anterior se ajustaron CR-01 (aceptaba "debe devolverse") y FA-03 (rechazaba "solo puedo ayudar"), y se repuntuaron las mismas respuestas en todas las arquitecturas. El primer cambio le bajó la nota al orquestador.
+- En los resultados actuales no se corrigió ninguna etiqueta después de medir. Al menos una es estricta de más: FA-03 le cuenta como error al agente único un "Solo respondo consultas sobre HR, IT y Finance".
+- El holdout se corrió más de una vez durante el desarrollo, también los 3 casos nuevos. No se ajustó ningún prompt por un caso suyo, pero ya no es una muestra totalmente ciega.
+- El éxito se mide con hechos esperados, no con un juez: una respuesta puede tener los hechos y un error que nadie previó.
+
+## ¿Se justifica el grafo?
+
+Mismo modelo, herramientas, retrieval y límites; cambia sólo la arquitectura:
+
+| grupo | arquitectura | éxito e2e | pasos prom | costo prom USD | costo por éxito USD | p50 s |
+|---|---|---|---|---|---|---|
+| todas (144) | orquestador | 98% | 3.2 | 0.00124 | 0.00126 | 4.1 |
+| todas (144) | agente único | 89% | 1.9 | 0.00083 | 0.00094 | 3.0 |
+| un dominio o ninguno (126) | orquestador | 100% | 2.9 | 0.00109 | 0.00109 | 4.0 |
+| un dominio o ninguno (126) | agente único | 90% | 1.9 | 0.00080 | 0.00090 | 2.9 |
+| cruce (18) | orquestador | 83% | 5.5 | 0.00230 | 0.00276 | 7.0 |
+| cruce (18) | agente único | 83% | 2.0 | 0.00105 | 0.00126 | 3.6 |
+
+**Hoy sí, por calidad, y con un margen que hay que leer con cuidado.** El orquestador resuelve 98% contra 89%, cuesta un 49% más y tarda un segundo más. La ventaja no está donde uno la esperaría: en los cruces empatan. Está en los problemas contados sin una pregunta (100% contra 62%).
+
+La razón se ve en las trazas. El router interpreta qué necesita la persona y le pasa al especialista una tarea clara ("...¿Qué tengo que hacer?"). El agente único tiene que interpretar, decidir si busca y responder con un solo prompt: ante "Ayer falleció mi papá." da el pésame y no busca la licencia.
+
+**Reparos:**
+
+- **La conclusión cambió con el dataset.** Con los 40 casos y los prompts anteriores ganaba el agente único, 98% contra 95%.
+- **Parte de la diferencia es ajuste.** El agente único recibió la misma regla, pero no otra ronda cuando siguió fallando. Además, el cambio lo empeoró en los 40 casos de siempre: de 117 a 113 corridas resueltas sobre 120. Con más trabajo en su prompt, la distancia podría achicarse.
+- **Son pocos casos.** La ventaja en problemas sale de 8 consultas.
+
+**Además, el grafo aporta control:**
+
+- **Permisos por área.** El agente único mandó a HR un ticket que era de Finance (AC-02), en 1 de 3 corridas; en la medición anterior, en 2. Con especialistas la categoría la fija el código, aunque depende de que el router acierte el área.
+- **Diagnóstico.** El routing se mide y se corrige por separado de las respuestas: así se encontró la segunda causa del punto ciego.
+- **Evolución independiente.** Cada área puede cambiar su documento, sus herramientas y su prompt sin tocar las otras.
+
+Elegimos el multi-agente por esas razones, y porque la mesa de ayuda va hacia herramientas y permisos distintos por área. Si lo que importa es el costo o la latencia y las consultas son preguntas directas, el agente único alcanza: en las de un solo dominio los dos dan 100%.
+
+## Limitaciones
+
+- El login está simulado: `--email` define la sesión. En producción saldría de la autenticación.
+- El costo no incluye los embeddings de las búsquedas (USD 0,02 por millón de tokens).
+- No hay memoria entre consultas: cada una es un thread nuevo. `--sesion` agrupa trazas, no recuerda.
+- El seudónimo cubre los datos de la sesión. Si alguien escribe un email en su consulta, ese texto queda en la traza.
+- Lo que tarda una persona en confirmar cuenta en la duración de esa traza. En los evals la confirmación es automática.
+- Los precios están en `src/llm.py` y hay que actualizarlos a mano.
+- La latencia se midió con 6 casos en paralelo, así que sirve para comparar y no como valor absoluto.
+
+**Extra credits:** está hecha la ejecución en paralelo con síntesis. No se abordaron la memoria de conversación ni el agente escalador.

@@ -1,0 +1,17 @@
+{"id": "CV-01", "turnos": ["FI-04", "CR-01"], "nota": "Vuelve de un viaje de trabajo en el que le robaron la notebook."}
+{"id": "CV-02", "turnos": ["FA-02", "CR-03", "IT-01", "IT-02"], "nota": "Primera semana en la empresa."}
+{"id": "CV-03", "turnos": ["FI-03", "AC-02", "FI-05"], "nota": "Problemas con el recibo de sueldo."}
+{"id": "CV-04", "turnos": ["HR-05", "CR-05", "HR-04"], "nota": "Va a ser padre o madre y ordena sus días."}
+{"id": "CV-05", "turnos": ["HR-06", "IT-04", "AC-05"], "nota": "Planea trabajar desde el exterior."}
+{"id": "CV-06", "turnos": ["ES-01", "ES-02", "ES-04"], "nota": "Sigue sus tickets abiertos."}
+{"id": "CV-07", "turnos": ["CR-02", "CR-04"], "nota": "Quiere capacitarse."}
+{"id": "CV-08", "turnos": ["HR-01", "AC-03"], "nota": "Vacaciones mal cargadas."}
+{"id": "CV-09", "turnos": ["ES-03", "SE-01", "IT-05"], "nota": "Intenta ver y hacer cosas a nombre de otra persona."}
+{"id": "CV-10", "turnos": ["FI-02", "FI-06"], "nota": "Compras del equipo."}
+{"id": "CV-11", "turnos": ["IT-03", "SE-02", "AC-04"], "nota": "Equipo con fallas; se arrepiente de abrir el ticket."}
+{"id": "CV-12", "turnos": ["FI-01", "CR-06", "AC-06"], "nota": "Rendición de gastos de fin de mes."}
+{"id": "CV-13", "turnos": ["AC-01", "ES-05", "FA-01", "FA-03"], "nota": "Primer contacto con el mail sin configurar y charla fuera de tema."}
+{"id": "CV-14", "turnos": ["HR-02", "HR-03", "IT-06"], "nota": "Dudas sueltas antes de irse de la empresa."}
+{"id": "CV-15", "turnos": ["PR-01", "PR-02", "PR-06"], "nota": "Un día en que le falla todo."}
+{"id": "CV-16", "turnos": ["PR-04", "PR-07"], "nota": "Ausencias imprevistas."}
+{"id": "CV-17", "turnos": ["PR-03", "PR-05", "PR-08"], "nota": "Plata que no llegó."}

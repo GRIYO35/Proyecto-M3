@@ -1,0 +1,24 @@
+# LLM (router, especialistas y síntesis) y embeddings
+openai==3.45.0
+
+# Orquestación: grafo de estado, checkpoints en SQLite e interrupciones
+langgraph==1.2.12
+langgraph-checkpoint-sqlite==3.1.1
+
+# Server y cliente MCP (SDK oficial)
+mcp==2.3.0
+
+# Trazas
+langfuse==4.17.0
+
+# Retrieval heredado del M2: índice vectorial, conteo de tokens y búsqueda léxica
+chromadb==1.5.9
+tiktoken==0.14.0
+rank-bm25==0.2.2
+
+# Configuración
+pyyaml==6.0.3
+python-dotenv==1.2.4
+
+# Desarrollo
+pytest==9.2.0

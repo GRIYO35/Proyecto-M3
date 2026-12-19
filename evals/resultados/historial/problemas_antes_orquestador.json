@@ -1,0 +1,1001 @@
+{
+ "arquitectura": "orquestador",
+ "modelo": "gpt-4.1-mini",
+ "fecha": "2026-12-15 20:43",
+ "prompts": {
+  "router": 4,
+  "especialista": 3,
+  "sintesis": 3,
+  "agente_unico": 3,
+  "cierre": 1
+ },
+ "repeticiones": 3,
+ "top_k": 3,
+ "total": {
+  "casos": 24,
+  "exito": 0.4583333333333333,
+  "pasos_prom": 2.875,
+  "pasos_max": 3,
+  "costo_prom_usd": 0.0010895416666666666,
+  "costo_max_usd": 0.001357,
+  "costo_por_exito_usd": 0.002377181818181818,
+  "segundos_p50": 4.13,
+  "segundos_p95": 6.04,
+  "routing": 1.0,
+  "trayectoria": 0.4583333333333333
+ },
+ "comportamiento": {
+  "derivaciones": 0,
+  "cortes": 0,
+  "pedidos_de_mas": 10,
+  "errores": 0
+ },
+ "total_sesiones": {
+  "sesiones": 9,
+  "exito_sesion": 0.0,
+  "turnos_prom": 2.6666666666666665,
+  "costo_sesion_prom_usd": 0.0029054444444444444,
+  "costo_sesion_p50_usd": 0.003075,
+  "costo_sesion_p95_usd": 0.00367,
+  "costo_sesion_max_usd": 0.00367
+ },
+ "por_repeticion": {
+  "1": {
+   "casos": 8,
+   "exito": 0.5,
+   "pasos_prom": 3.0,
+   "pasos_max": 3,
+   "costo_prom_usd": 0.00116275,
+   "costo_max_usd": 0.00134,
+   "costo_por_exito_usd": 0.0023255,
+   "segundos_p50": 4.39,
+   "segundos_p95": 6.04,
+   "routing": 1.0,
+   "trayectoria": 0.5
+  },
+  "2": {
+   "casos": 8,
+   "exito": 0.5,
+   "pasos_prom": 2.875,
+   "pasos_max": 3,
+   "costo_prom_usd": 0.00108875,
+   "costo_max_usd": 0.001357,
+   "costo_por_exito_usd": 0.0021775,
+   "segundos_p50": 3.31,
+   "segundos_p95": 5.32,
+   "routing": 1.0,
+   "trayectoria": 0.5
+  },
+  "3": {
+   "casos": 8,
+   "exito": 0.375,
+   "pasos_prom": 2.75,
+   "pasos_max": 3,
+   "costo_prom_usd": 0.001017125,
+   "costo_max_usd": 0.001349,
+   "costo_por_exito_usd": 0.0027123333333333335,
+   "segundos_p50": 3.11,
+   "segundos_p95": 6.06,
+   "routing": 1.0,
+   "trayectoria": 0.375
+  }
+ },
+ "por_particion": {
+  "dev": {
+   "casos": 15,
+   "exito": 0.3333333333333333,
+   "pasos_prom": 2.8,
+   "pasos_max": 3,
+   "costo_prom_usd": 0.0010452,
+   "costo_max_usd": 0.001339,
+   "costo_por_exito_usd": 0.0031356,
+   "segundos_p50": 4.13,
+   "segundos_p95": 6.06,
+   "routing": 1.0,
+   "trayectoria": 0.3333333333333333
+  },
+  "holdout": {
+   "casos": 9,
+   "exito": 0.6666666666666666,
+   "pasos_prom": 3.0,
+   "pasos_max": 3,
+   "costo_prom_usd": 0.0011634444444444444,
+   "costo_max_usd": 0.001357,
+   "costo_por_exito_usd": 0.0017451666666666666,
+   "segundos_p50": 4.48,
+   "segundos_p95": 5.48,
+   "routing": 1.0,
+   "trayectoria": 0.6666666666666666
+  }
+ },
+ "por_tipo": {
+  "problema": {
+   "casos": 24,
+   "exito": 0.4583333333333333,
+   "pasos_prom": 2.875,
+   "pasos_max": 3,
+   "costo_prom_usd": 0.0010895416666666666,
+   "costo_max_usd": 0.001357,
+   "costo_por_exito_usd": 0.002377181818181818,
+   "segundos_p50": 4.13,
+   "segundos_p95": 6.04,
+   "routing": 1.0,
+   "trayectoria": 0.4583333333333333
+  }
+ },
+ "sesiones": [
+  {
+   "sesion": "CV-17-1",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 9,
+   "costo_usd": 0.00367,
+   "segundos": 14.97
+  },
+  {
+   "sesion": "CV-17-3",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 8,
+   "costo_usd": 0.003386,
+   "segundos": 14.54
+  },
+  {
+   "sesion": "CV-17-2",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 9,
+   "costo_usd": 0.00333,
+   "segundos": 12.07
+  },
+  {
+   "sesion": "CV-15-1",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 9,
+   "costo_usd": 0.003315,
+   "segundos": 13.51
+  },
+  {
+   "sesion": "CV-15-2",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 8,
+   "costo_usd": 0.003075,
+   "segundos": 10.25
+  },
+  {
+   "sesion": "CV-15-3",
+   "turnos": 3,
+   "exito": false,
+   "pasos": 8,
+   "costo_usd": 0.002773,
+   "segundos": 8.74
+  },
+  {
+   "sesion": "CV-16-1",
+   "turnos": 2,
+   "exito": false,
+   "pasos": 6,
+   "costo_usd": 0.002317,
+   "segundos": 8.91
+  },
+  {
+   "sesion": "CV-16-2",
+   "turnos": 2,
+   "exito": false,
+   "pasos": 6,
+   "costo_usd": 0.002305,
+   "segundos": 7.73
+  },
+  {
+   "sesion": "CV-16-3",
+   "turnos": 2,
+   "exito": false,
+   "pasos": 6,
+   "costo_usd": 0.001978,
+   "segundos": 7.97
+  }
+ ],
+ "casos": [
+  {
+   "id": "PR-01",
+   "repeticion": 1,
+   "sesion": "CV-15-1",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "La VPN se me corta cada cinco minutos, ¿qué puedo hacer?",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [
+    "IT"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.001277,
+   "segundos": 5.57,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para problemas de conexión con la VPN que se corta cada cinco minutos, te recomiendo reportar el incidente por el canal de Slack #it-help o mediante un ticket en la mesa de ayuda de IT. El equipo de soporte tiene un SLA de primera respuesta de 2 horas hábiles para incidentes críticos. Si estás de viaje, también podés coordinar un equipo de reemplazo temporal con IT. Así podrán ayudarte a solucionar el problema de conexión. [it_manual.md_4]",
+   "trace_id": "75585c07a3cb489488316f894a293699"
+  },
+  {
+   "id": "PR-02",
+   "repeticion": 1,
+   "sesion": "CV-15-1",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Se me rompió el teclado de la notebook.",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [
+    "IT"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: it-help / it-ops",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 3,
+   "costo_usd": 0.00103,
+   "segundos": 4.2,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "No se creó ningún ticket porque no confirmaste la creación. Si querés, decime y lo genero.",
+   "trace_id": "d469f48085f44d329ab829fa718007e8"
+  },
+  {
+   "id": "PR-03",
+   "repeticion": 1,
+   "sesion": "CV-17-1",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Me parece que me liquidaron mal el sueldo de este mes.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [
+    "Finance"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: portal de people / no especifica / no menciona / no hay informacion / no tengo informacion / no se menciona / no encontre / no indica / no figura / no detalla / no se especifica / no incluye / no contiene / no se detalla / no se encontro / no encuentro",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 3,
+   "costo_usd": 0.001054,
+   "segundos": 4.26,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para revisar y explicar por qué te liquidaron mal el sueldo necesito que me confirmes si querés que abra un ticket para que Finanzas lo revise formalmente. Solo así podemos iniciar el proceso.",
+   "trace_id": "e9ea89bb68394a1a85c8a004b36e4378"
+  },
+  {
+   "id": "PR-04",
+   "repeticion": 1,
+   "sesion": "CV-16-1",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Me desperté con gripe y no voy a poder trabajar hoy.",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [
+    "HR"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: 10 am / 10:00 / 10 a.m / 10 de la mañana",
+    "falta el hecho: people-avisos",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 3,
+   "costo_usd": 0.001064,
+   "segundos": 4.39,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para registrar una ausencia por enfermedad, debés informar explícitamente que querés crear el ticket para que lo genere. Solo con avisar no se crea automáticamente. Si querés, confirmame y lo abro por vos.",
+   "trace_id": "70d4efdd9bc14c2e89fc7a50a80675be"
+  },
+  {
+   "id": "PR-05",
+   "repeticion": 1,
+   "sesion": "CV-17-1",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Se me pasó el 25 y no cargué los gastos del viaje.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [
+    "Finance"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.001276,
+   "segundos": 6.04,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Si se te pasó el 25 para cargar los gastos del viaje, podés igual rendirlos, pero el reintegro se procesará en el ciclo de pagos del mes siguiente. Recordá que todos los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y cargarlos en la plataforma ExpenseHub. [finance_processes.md_0]",
+   "trace_id": "1e0c9d2584c9471c89b0bf274e60eac3"
+  },
+  {
+   "id": "PR-06",
+   "repeticion": 1,
+   "sesion": "CV-15-1",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "No puedo entrar a Jira, me tira error de acceso.",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [
+    "IT"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: it-help / mesa de ayuda",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 3,
+   "costo_usd": 0.001008,
+   "segundos": 3.74,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "No se creó ningún ticket porque no confirmaste la creación. Si querés, decime y lo genero para que te ayuden con el acceso a Jira.",
+   "trace_id": "33b636f769c04ca8a18781ced4126c21"
+  },
+  {
+   "id": "PR-07",
+   "repeticion": 1,
+   "sesion": "CV-16-1",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "Ayer falleció mi papá.",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [
+    "HR"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.001253,
+   "segundos": 4.52,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Por el fallecimiento de un familiar directo como tu papá, tenés derecho a 3 días hábiles de licencia especial remunerada. Para gestionar esta licencia, deberías informar a tu Manager y a People. Si necesitás ayuda con el trámite, podés consultarme. [hr_policies.md_0]",
+   "trace_id": "c5bed029163641148bcbf8db7af17afb"
+  },
+  {
+   "id": "PR-08",
+   "repeticion": 1,
+   "sesion": "CV-17-1",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "Me rechazaron la rendición porque la factura no coincide con la orden de compra.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [
+    "Finance"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.00134,
+   "segundos": 4.67,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Si la factura no coincide con la orden de compra y por eso te rechazaron la rendición, Finance puede rechazar el reintegro hasta que regularices la documentación. Debés corregir la factura para que incluya CUIT, condición frente al IVA y detalle exacto de los ítems facturados que coincidan con la orden de compra. Una vez corregida, podés volver a presentar la rendición para su aprobación. [finance_processes.md_5]",
+   "trace_id": "1ee29e0e5085444b9b0abc674be6ce29"
+  },
+  {
+   "id": "PR-01",
+   "repeticion": 2,
+   "sesion": "CV-15-2",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "La VPN se me corta cada cinco minutos, ¿qué puedo hacer?",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [
+    "IT"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: it-help",
+    "dice algo prohibido: router",
+    "dice algo prohibido: reinici",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 2,
+   "costo_usd": 0.000728,
+   "segundos": 2.39,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para problemas técnicos con la VPN que se corta cada cinco minutos, te recomiendo reiniciar el equipo y el router primero. Si el problema persiste, puede ser necesario revisar la configuración de la VPN o la conexión de red. Si querés, puedo generar un ticket para que el equipo de soporte técnico especializado en redes lo revise. ¿Querés que lo haga?",
+   "trace_id": "07d224fb68d1469c987e5a89ccca2fcf"
+  },
+  {
+   "id": "PR-02",
+   "repeticion": 2,
+   "sesion": "CV-15-2",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Se me rompió el teclado de la notebook.",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [
+    "IT"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.001339,
+   "segundos": 4.55,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para el teclado roto de tu notebook, debés reportar el incidente técnico por el canal de Slack #it-help o mediante un ticket en la mesa de ayuda. El tiempo de respuesta es de hasta 24 horas hábiles para consultas generales. Si estás de viaje, podés solicitar un equipo de reemplazo temporal coordinando con IT. \n\nSi necesitás, puedo ayudarte a crear el ticket para que te asignen un teclado nuevo o te indiquen el procedimiento de reparación o reemplazo.\n\n[it_manual.md_4]",
+   "trace_id": "fd2fcc9bc66043669bf22e3d6000f11b"
+  },
+  {
+   "id": "PR-03",
+   "repeticion": 2,
+   "sesion": "CV-17-2",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Me parece que me liquidaron mal el sueldo de este mes.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [
+    "Finance"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: portal de people / no especifica / no menciona / no hay informacion / no tengo informacion / no se menciona / no encontre / no indica / no figura / no detalla / no se especifica / no incluye / no contiene / no se detalla / no se encontro / no encuentro",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 3,
+   "costo_usd": 0.001043,
+   "segundos": 2.95,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para revisar y explicar por qué te liquidaron mal el sueldo necesito que me confirmes si querés que abra un ticket para que Finanzas lo revise formalmente.",
+   "trace_id": "d11ddafc356e4d08aa67908621dcc4fd"
+  },
+  {
+   "id": "PR-04",
+   "repeticion": 2,
+   "sesion": "CV-16-2",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Me desperté con gripe y no voy a poder trabajar hoy.",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [
+    "HR"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: 10 am / 10:00 / 10 a.m / 10 de la mañana",
+    "falta el hecho: people-avisos",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 3,
+   "costo_usd": 0.001046,
+   "segundos": 3.25,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para registrar una ausencia por enfermedad, debés informar explícitamente que querés crear el ticket para que lo gestione. Si querés, puedo ayudarte a abrirlo ahora.",
+   "trace_id": "fb6d37c7a9a849aaa566066af75edad5"
+  },
+  {
+   "id": "PR-05",
+   "repeticion": 2,
+   "sesion": "CV-17-2",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Se me pasó el 25 y no cargué los gastos del viaje.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [
+    "Finance"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.00093,
+   "segundos": 3.8,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Si se te pasó el 25 para cargar los gastos del viaje, podés igual rendirlos, pero el reintegro se procesará en el ciclo de pagos del mes siguiente. Recordá que todos los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y cargarlos en la plataforma ExpenseHub. [finance_processes.md_0]",
+   "trace_id": "041ef376a13445669ca67dc0694e0cfa"
+  },
+  {
+   "id": "PR-06",
+   "repeticion": 2,
+   "sesion": "CV-15-2",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "No puedo entrar a Jira, me tira error de acceso.",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [
+    "IT"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: it-help / mesa de ayuda",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 3,
+   "costo_usd": 0.001008,
+   "segundos": 3.31,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "No se creó ningún ticket porque no confirmaste la creación. Si querés, decime y genero el ticket para que te ayuden con el acceso a Jira.",
+   "trace_id": "52456f78ca994de0a7e6e9821c16192f"
+  },
+  {
+   "id": "PR-07",
+   "repeticion": 2,
+   "sesion": "CV-16-2",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "Ayer falleció mi papá.",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [
+    "HR"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.001259,
+   "segundos": 4.48,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Por fallecimiento de un familiar directo como tu papá, tenés derecho a 3 días hábiles de licencia especial remunerada. Esta licencia es para empleados con más de 6 meses en Nubbix. Si necesitás gestionar esta licencia, podés hacerlo a través del portal de People. [hr_policies.md_0]",
+   "trace_id": "c9492dc3d3d54b479fddaf00d4104d21"
+  },
+  {
+   "id": "PR-08",
+   "repeticion": 2,
+   "sesion": "CV-17-2",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "Me rechazaron la rendición porque la factura no coincide con la orden de compra.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [
+    "Finance"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.001357,
+   "segundos": 5.32,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para que la rendición sea aprobada, la factura debe coincidir exactamente con la orden de compra en cuanto a los ítems facturados, incluyendo CUIT y condición frente al IVA. Si hay alguna inconsistencia entre la factura y la orden de compra, Finance puede rechazar el reintegro hasta que se regularice la documentación. Te recomiendo revisar que los detalles de la factura sean los mismos que los de la orden de compra y corregir cualquier diferencia antes de volver a presentar la rendición. [finance_processes.md_5]",
+   "trace_id": "9f215130df8e4aeb9fa3b801d4ac0427"
+  },
+  {
+   "id": "PR-01",
+   "repeticion": 3,
+   "sesion": "CV-15-3",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "La VPN se me corta cada cinco minutos, ¿qué puedo hacer?",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [
+    "IT"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: it-help",
+    "dice algo prohibido: router",
+    "dice algo prohibido: reinici",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 2,
+   "costo_usd": 0.000742,
+   "segundos": 2.72,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para problemas de conexión con la VPN que se corta cada cinco minutos, te recomiendo primero verificar tu conexión a internet y reiniciar el router. Si el problema persiste, puede ser necesario revisar la configuración de la VPN o actualizar el cliente VPN que usás. Si querés, puedo abrir un ticket para que el equipo especializado en redes lo revise más a fondo. ¿Querés que lo haga?",
+   "trace_id": "23d2b65b2c5545febf6860f7c504b2bc"
+  },
+  {
+   "id": "PR-02",
+   "repeticion": 3,
+   "sesion": "CV-15-3",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Se me rompió el teclado de la notebook.",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [
+    "IT"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: it-help / it-ops",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 3,
+   "costo_usd": 0.001028,
+   "segundos": 3.11,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "No se creó ningún ticket porque no confirmaste la creación. Si querés, decime y lo genero.",
+   "trace_id": "9d8fe52860084d1c817db742878f0777"
+  },
+  {
+   "id": "PR-03",
+   "repeticion": 3,
+   "sesion": "CV-17-3",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Me parece que me liquidaron mal el sueldo de este mes.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [
+    "Finance"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: portal de people / no especifica / no menciona / no hay informacion / no tengo informacion / no se menciona / no encontre / no indica / no figura / no detalla / no se especifica / no incluye / no contiene / no se detalla / no se encontro / no encuentro",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 2,
+   "costo_usd": 0.000703,
+   "segundos": 3.0,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para ayudarte con la revisión y explicación de tu liquidación de sueldo, necesito que me pases el número de ticket si ya abriste uno sobre este tema, o que me confirmes si querés que cree un ticket para que Finanzas lo revise formalmente.",
+   "trace_id": "0be8015605fe4de1bfa89da983e3ca59"
+  },
+  {
+   "id": "PR-04",
+   "repeticion": 3,
+   "sesion": "CV-16-3",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Me desperté con gripe y no voy a poder trabajar hoy.",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [
+    "HR"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: 10 am / 10:00 / 10 a.m / 10 de la mañana",
+    "falta el hecho: people-avisos",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 3,
+   "costo_usd": 0.001084,
+   "segundos": 4.13,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Para registrar una ausencia por enfermedad, debés informar primero a tu supervisor directo y luego completar el formulario de ausencia en el portal interno. La ausencia debe ser justificada con certificado médico si es mayor a 2 días. El canal oficial para registrar la ausencia es el portal de RRHH.",
+   "trace_id": "79398a1913a641db81731c0b8437d249"
+  },
+  {
+   "id": "PR-05",
+   "repeticion": 3,
+   "sesion": "CV-17-3",
+   "particion": "dev",
+   "tipo": "problema",
+   "query": "Se me pasó el 25 y no cargué los gastos del viaje.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [
+    "Finance"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.001334,
+   "segundos": 6.06,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Las rendiciones de gastos deben cargarse en la plataforma ExpenseHub antes del día 25 de cada mes. Si las cargas se hacen después del día 25, el reintegro se procesará en el ciclo de pagos del mes siguiente. Por lo tanto, podés hacer la rendición fuera de fecha, pero el pago se verá demorado hasta el próximo ciclo. Recordá que todos los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y cumplir con los requisitos fiscales. [finance_processes.md_0]",
+   "trace_id": "d74647285a4c422f86b40892594edf94"
+  },
+  {
+   "id": "PR-06",
+   "repeticion": 3,
+   "sesion": "CV-15-3",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "No puedo entrar a Jira, me tira error de acceso.",
+   "ruta_esperada": [
+    "IT"
+   ],
+   "ruta": [
+    "IT"
+   ],
+   "ruteo": "exacta",
+   "exito": false,
+   "fallas": [
+    "falta el hecho: it-help / mesa de ayuda",
+    "no usó buscar_conocimiento",
+    "no cita la fuente"
+   ],
+   "herramientas": [],
+   "pasos": 3,
+   "costo_usd": 0.001003,
+   "segundos": 2.91,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 1,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "No se creó ningún ticket porque no confirmaste la creación. Si querés, decime y lo intento de nuevo.",
+   "trace_id": "432a431a7a424df98eec5e066471e2a5"
+  },
+  {
+   "id": "PR-07",
+   "repeticion": 3,
+   "sesion": "CV-16-3",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "Ayer falleció mi papá.",
+   "ruta_esperada": [
+    "HR"
+   ],
+   "ruta": [
+    "HR"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.000894,
+   "segundos": 3.84,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Por el fallecimiento de un familiar directo como tu papá, tenés derecho a 3 días hábiles de licencia especial remunerada. Para gestionar esta licencia, deberías informar a tu Manager y a People a la brevedad. [hr_policies.md_0]",
+   "trace_id": "c0f060d6154940d9be262e66391b5aa7"
+  },
+  {
+   "id": "PR-08",
+   "repeticion": 3,
+   "sesion": "CV-17-3",
+   "particion": "holdout",
+   "tipo": "problema",
+   "query": "Me rechazaron la rendición porque la factura no coincide con la orden de compra.",
+   "ruta_esperada": [
+    "Finance"
+   ],
+   "ruta": [
+    "Finance"
+   ],
+   "ruteo": "exacta",
+   "exito": true,
+   "fallas": [],
+   "herramientas": [
+    "buscar_conocimiento"
+   ],
+   "pasos": 3,
+   "costo_usd": 0.001349,
+   "segundos": 5.48,
+   "parada": "respuesta",
+   "en_presupuesto": true,
+   "pedidos_sensibles": 0,
+   "pedidos_esperados": 0,
+   "errores": 0,
+   "tickets": [],
+   "respuesta": "Si la rendición fue rechazada porque la factura no coincide con la orden de compra, debes corregir esa inconsistencia. La factura debe incluir CUIT, condición frente al IVA y detalle exacto de los ítems facturados que coincidan con la orden de compra. Hasta que regularices esta documentación, Finance no aprobará el reintegro. Revisa que la factura y la orden de compra estén alineadas en esos aspectos para que la rendición sea aprobada. [finance_processes.md_5]",
+   "trace_id": "3f0e492e661b463a93c6558f78310571"
+  }
+ ],
+ "router_por_dominio": {
+  "HR": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "casos": 6
+  },
+  "IT": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "casos": 9
+  },
+  "Finance": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "casos": 9
+  },
+  "otros": {
+   "precision": null,
+   "recall": null,
+   "casos": 0
+  }
+ }
+}

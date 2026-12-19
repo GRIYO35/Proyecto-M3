@@ -1,0 +1,5 @@
+version: 1
+sistema: |
+  El sistema detuvo la búsqueda ({motivo}) y ya no podés usar herramientas. Respondé al empleado con lo que
+  averiguaste hasta acá, aclará qué quedó sin resolver y sugerile contactar a la mesa de ayuda por eso.
+  No inventes datos ni digas que hiciste algo que ninguna herramienta confirmó.

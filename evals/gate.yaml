@@ -1,0 +1,24 @@
+# Criterios del gate. Se escribieron el 2026-12-15, antes de correr la primera versión candidata.
+# Si hay que cambiarlos, se cambian antes de medir, nunca después de ver los números.
+#
+# tipo: baja_max / sube_max  diferencia absoluta contra la línea de base
+#       sube_max_pct         diferencia relativa
+#       tope                 valor fijo, no mira la línea de base
+# Con 120 corridas, un caso que falla siempre mueve el éxito 2,5 puntos: el margen tolera uno solo.
+
+calidad:
+  exito: {baja_max: 0.03}
+  routing: {baja_max: 0.03}
+  trayectoria: {baja_max: 0.03}
+  exito_sesion: {baja_max: 0.08}      # con 14 conversaciones, una es 7 puntos
+costo:
+  costo_sesion_prom_usd: {sube_max_pct: 0.15}
+  pasos_prom: {sube_max_pct: 0.10}
+latencia:
+  segundos_p95: {tope: 12}
+comportamiento:
+  derivaciones: {sube_max: 1}         # consultas que terminaron derivadas a una persona
+  cortes: {sube_max: 1}               # consultas cortadas por una stopping rule
+  pedidos_de_mas: {sube_max: 1}       # consultas donde quiso crear un ticket que no correspondía
+  errores: {sube_max: 2}              # herramientas o agentes que fallaron, aunque se haya recuperado
+  cambios_de_ruta: {tope: 1}          # casos cuya ruta más frecuente cambió, para bien o para mal
