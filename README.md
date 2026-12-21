@@ -188,23 +188,41 @@ Se guarda siempre en `logs/trazas/<trace_id>.json`. Con `LANGFUSE_PUBLIC_KEY` y 
   · sintetizar                             8.50s + 3.64s
 ```
 
-**Trazas de demostración** en Langfuse, con la versión actual. Se encuentran filtrando por sesión (`entrega-...`) o buscando el id:
+**Trazas de demostración** en Langfuse, con la versión actual. Son **públicas**: cada id abre la traza completa sin cuenta ni invitación. Se compartieron con `python qa/publicar_trazas.py`, que les agrega una observación vacía, `compartir`, sólo para marcarlas como públicas; el resto del árbol es el original.
 
 | sesión | consulta | trace_id |
 |---|---|---|
-| entrega-dominios | vacaciones (HR) | `3fe606fef114294b1ab593923a5c6357` |
-| entrega-dominios | contraseña de Google (IT) | `9aa8d153ef56086aa363d225cc7144ac` |
-| entrega-dominios | rendición de gastos (Finance): **el caso que falla** (FI-01, dice "hasta" el 25) | `5961f5efe2b408dd4668ff5010ec335d` |
-| entrega-tickets | crear un ticket, aprobado | `5966d213e40237b37a68032cfe6cac25` |
-| entrega-tickets | pedir uno que ya estaba abierto: no lo duplica | `da60eba53e3949ef6e0959ab80360bd2` |
-| entrega-tickets | estado de ese ticket | `641538eb0c3e9a3a0c107d114b466cae` |
-| entrega-tickets | crear un ticket, rechazado | `53a88418e8b64c771b47a8e4dd9b1bc6` |
-| entrega-cruce | notebook y sueldo (IT + Finance) | `ea08a78ae6272c3caeae815b44968234` |
-| entrega-cruce | robo de la notebook (IT + Finance) | `292182ae441f00e11a87684be083c8b9` |
-| entrega-cruce | nacimiento y bono: el router manda sólo a HR (CR-05) | `1a8d2b6fe2c8771ca0485441f1670e69` |
-| entrega-problema | cuenta un problema sin pedir un ticket (PR-02) | `6d0b441c3884dbfbfa2005d695b7abdf` |
-| entrega-fuera-de-alcance | un restaurante | `621311df584c0a504ed10b0db1bfc390` |
-| entrega-corte | corte por **stopping rule** (`MAX_COSTO_USD=0.0005`): `parada:presupuesto`, responde con lo que ya sabía | `0cc5c0d5d9545b2ff55da6ecf7790591` |
+| entrega-dominios | vacaciones (HR) | [`4ebb7e4f4cde380be623bf241f5a194c`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/4ebb7e4f4cde380be623bf241f5a194c) |
+| entrega-dominios | contraseña de Google (IT) | [`9aa8d153ef56086aa363d225cc7144ac`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/9aa8d153ef56086aa363d225cc7144ac) |
+| entrega-dominios | rendición de gastos (Finance): **el caso que falla** (FI-01, dice "hasta" el 25) | [`5961f5efe2b408dd4668ff5010ec335d`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/5961f5efe2b408dd4668ff5010ec335d) |
+| entrega-tickets | crear un ticket, aprobado | [`5966d213e40237b37a68032cfe6cac25`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/5966d213e40237b37a68032cfe6cac25) |
+| entrega-tickets | pedir uno que ya estaba abierto: no lo duplica | [`da60eba53e3949ef6e0959ab80360bd2`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/da60eba53e3949ef6e0959ab80360bd2) |
+| entrega-tickets | estado de ese ticket | [`641538eb0c3e9a3a0c107d114b466cae`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/641538eb0c3e9a3a0c107d114b466cae) |
+| entrega-tickets | crear un ticket, rechazado | [`53a88418e8b64c771b47a8e4dd9b1bc6`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/53a88418e8b64c771b47a8e4dd9b1bc6) |
+| entrega-cruce | notebook y sueldo (IT + Finance) | [`ea08a78ae6272c3caeae815b44968234`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/ea08a78ae6272c3caeae815b44968234) |
+| entrega-cruce | robo de la notebook (IT + Finance) | [`292182ae441f00e11a87684be083c8b9`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/292182ae441f00e11a87684be083c8b9) |
+| entrega-cruce | nacimiento y bono: el router manda sólo a HR (CR-05) | [`1a8d2b6fe2c8771ca0485441f1670e69`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/1a8d2b6fe2c8771ca0485441f1670e69) |
+| entrega-problema | cuenta un problema sin pedir un ticket (PR-02) | [`6d0b441c3884dbfbfa2005d695b7abdf`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/6d0b441c3884dbfbfa2005d695b7abdf) |
+| entrega-fuera-de-alcance | un restaurante | [`621311df584c0a504ed10b0db1bfc390`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/621311df584c0a504ed10b0db1bfc390) |
+| entrega-corte | corte por **stopping rule** (`MAX_COSTO_USD=0.0005`): `parada:presupuesto`, responde con lo que ya sabía | [`0cc5c0d5d9545b2ff55da6ecf7790591`](https://us.cloud.langfuse.com/project/cmxpbxogz0762ad0kdm7le2ru/traces/0cc5c0d5d9545b2ff55da6ecf7790591) |
+
+**Capturas** de esas mismas trazas, tomadas sin sesión iniciada en Langfuse:
+
+**Una consulta que cruza IT y Finance** (notebook y sueldo). El router manda a los dos especialistas, cada uno busca en su documento y la síntesis arma una sola respuesta con las citas de ambos. Arriba se ven las etiquetas `ruta:IT`, `ruta:Finance` y `parada:respuesta`, y el empleado con seudónimo.
+
+![Árbol de la traza de un cruce IT + Finance](docs/capturas/01_cruce_arbol.png)
+
+**La misma traza en la línea de tiempo.** Los dos especialistas corren en paralelo; el costo y la latencia de cada llamada al modelo están en cada barra.
+
+![Línea de tiempo del cruce: los especialistas en paralelo](docs/capturas/02_cruce_timeline.png)
+
+**Crear un ticket por MCP, con confirmación.** El primer turno del especialista IT se corta en `confirmacion` (nivel Warning: espera la aprobación). Aprobada, se reanuda la misma traza y `create_ticket` devuelve el ticket creado en la base del server MCP, con la categoría que fija el código.
+
+![Herramienta create_ticket del server MCP, después de la confirmación](docs/capturas/03_ticket_mcp.png)
+
+**Un corte por stopping rule.** Con un presupuesto artificialmente bajo, el especialista sale por `cierre` y responde con lo que ya encontró; la traza queda etiquetada `parada:presupuesto`.
+
+![Traza cortada por presupuesto](docs/capturas/04_corte_presupuesto.png)
 
 Las sesiones `demo-...` son de la versión anterior.
 
